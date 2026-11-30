@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { rankRules } = require("../classification-engine.js");
+const { rankRules, normalize, tokens } = require("../classification-engine.js");
 
 const rules = [
   { number: "150", heading: "Psychology", keywords: ["psychology", "cognitive psychology"] },
@@ -46,4 +46,15 @@ test("ranked results are deterministic when scores tie", () => {
     { number: "330", heading: "Economics B", keywords: ["economics"] }
   ], { subject: "economics" });
   assert.deepEqual(result.map(x => x.number), ["330", "330.1"]);
+});
+
+test("Malayalam words keep their vowel signs and stay whole", () => {
+  assert.equal(normalize("മലയാള കവിത"), "മലയാള കവിത");
+  assert.deepEqual(tokens("മലയാള കവിത"), ["മലയാള", "കവിത"]);
+});
+
+test("a Malayalam keyword does not match a different Malayalam word", () => {
+  const malayalamRules = [{ number: "894.8121", heading: "Malayalam poetry", keywords: ["മലയാള കവിത"] }];
+  assert.equal(rankRules(malayalamRules, { subject: "മലയാള കവിത" })[0].number, "894.8121");
+  assert.deepEqual(rankRules(malayalamRules, { subject: "കലാ വിതരണം" }), []);
 });
