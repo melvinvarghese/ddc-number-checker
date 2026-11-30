@@ -18,7 +18,7 @@
   function normalize(value) {
     return String(value || "").toLocaleLowerCase()
       .replace(/[’']/g, "'")
-      .replace(/[^\p{L}\p{N}\s.-]/gu, " ")
+      .replace(/[^\p{L}\p{M}\p{N}\s.-]/gu, " ")
       .replace(/\s+/g, " ").trim();
   }
 
