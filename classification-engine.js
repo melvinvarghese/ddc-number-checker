@@ -65,7 +65,36 @@
       .sort((a, b) => b.score - a.score || String(a.number).localeCompare(String(b.number), undefined, { numeric: true }));
   }
 
-  const api = { normalize, tokens, scoreRule, rankRules };
+  function parseSummaryRules(markdown) {
+    const rules = new Map();
+    for (const line of markdown.split(/\r?\n/)) {
+      if (!line.startsWith("|")) continue;
+      const cells = line.split("|").slice(1, -1).map(cell => cell.trim());
+      for (let index = 0; index < cells.length; index++) {
+        const entry = /^(\d{3})(?:\s+(.+))?$/.exec(cells[index]);
+        if (!entry) continue;
+        const [, number, inlineHeading] = entry;
+        const heading = inlineHeading || cells[++index];
+        if (!heading || /^\s*(?:\\?\[|[-:]+$)/.test(heading)) continue;
+        const keywords = [heading, ...heading.split(/\s*[&,;()]\s*/)].filter(Boolean);
+        const previous = rules.get(number);
+        rules.set(number, {
+          number, heading, keywords: [...new Set([...(previous?.keywords || []), ...keywords])],
+          description: "Broad class from OCLC Dewey Summaries (DDC 22). Verify against a current authorised schedule."
+        });
+      }
+    }
+    return [...rules.values()];
+  }
+
+  function rankSummaryRules(rules, subject) {
+    const minimumMatch = Math.min(new Set(tokens(subject)).size, 2);
+    return rankRules(rules, { subject }).filter(rule =>
+      rule.matched.some(term => new Set(tokens(term)).size >= minimumMatch)
+    );
+  }
+
+  const api = { normalize, tokens, scoreRule, rankRules, parseSummaryRules, rankSummaryRules };
   root.DDCClassification = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -148,7 +148,7 @@ function renderEmpty(message, detail, shouldScroll = true) {
 function renderResults(book, ranked, sourceNote = "", options = {}) {
   const best = ranked[0];
   const alternatives = ranked.slice(1, 4);
-  const title = escapeHtml(book.title);
+  const title = book.title ? '<span class="meta-chip">Book: ' + escapeHtml(book.title) + '</span>' : "";
   const author = book.author ? '<span class="meta-chip">Author: ' + escapeHtml(book.author) + '</span>' : "";
   const subject = book.subject ? '<span class="meta-chip">Subject details supplied</span>' : '<span class="meta-chip">Title-based match</span>';
   const isbn = book.isbn ? '<span class="meta-chip">ISBN: ' + escapeHtml(book.isbn) + '</span>' : "";
@@ -159,16 +159,21 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     ? '<div class="result-divider"></div><h3 class="result-subtitle">Other possible subject areas</h3><ul class="alternatives">' +
       alternatives.map(item => '<li><span>' + escapeHtml(item.heading) + '</span><strong>' + escapeHtml(item.number) + '</strong></li>').join("") + '</ul>'
     : "";
+  const summaryMatches = options.summaryMatches || [];
+  const summaryHtml = summaryMatches.length
+    ? '<div class="result-divider"></div><h3 class="result-subtitle">OCLC Dewey Summaries (DDC 22)</h3><ul class="alternatives">' +
+      summaryMatches.map(item => '<li><span>' + escapeHtml(item.heading) + '</span><strong>' + escapeHtml(item.number) + '</strong></li>').join("") + '</ul>'
+    : "";
   results.innerHTML = '<article class="result-card">' +
     '<div class="result-top"><span class="result-label">Preliminary DDC suggestion</span><span class="confidence">' + confidenceLabel + '</span></div>' +
     '<div class="ddc-number">' + escapeHtml(best.number) + '</div>' +
     '<h2 class="ddc-heading">' + escapeHtml(best.heading) + '</h2>' +
     '<p class="result-description">' + escapeHtml(best.description) + '</p>' + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") +
-    '<div class="result-meta"><span class="meta-chip">Book: ' + title + '</span>' + author + language + subject + isbn + contextMeta + '</div>' +
+    '<div class="result-meta">' + title + author + language + subject + isbn + contextMeta + '</div>' +
     '<div class="result-divider"></div><h3 class="result-subtitle">Why this was suggested</h3>' +
     '<p class="result-reason">Matched guide terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.</p>' +
     '<p class="result-reason"><strong>Classification context:</strong> DDC classification depends on the work’s subject, disciplinary focus and, where relevant, its approach or form. A title alone is not enough to settle the number.</p>' +
-    alternativeHtml +
+    alternativeHtml + summaryHtml +
     '<div class="decision-box"><h3 class="result-subtitle">Record your cataloguing decision</h3><p class="result-reason">Choose the number you decide to use after checking the book and your authorised DDC source.</p><label class="decision-label" for="decision-number">Final number selected</label><select id="decision-number">' + ranked.slice(0, 4).map(item => '<option value="' + escapeHtml(item.number) + '">' + escapeHtml(item.number + ' — ' + item.heading) + '</option>').join("") + '</select><label class="decision-label" for="decision-note">Cataloguer’s note <span>(optional)</span></label><textarea id="decision-note" rows="2" maxlength="500" placeholder="Why did you choose this number? Note local policy or edition details…"></textarea><button class="copy-button decision-save" type="button" id="save-decision">Save decision on this device</button><p class="field-hint">Saved locally in this browser only. No account or cloud storage.</p></div>' +
     '<div class="result-actions"><button class="copy-button" type="button" id="copy-number">Copy DDC number</button><button class="copy-button" type="button" id="copy-summary">Copy result summary</button></div>' +
     '<p class="result-caveat">Please verify this suggestion using an authorised DDC schedule and the actual content of the book. The tool may miss context, genre, audience and special classification instructions.</p>' +
@@ -177,11 +182,28 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
   document.querySelector("#copy-number").addEventListener("click", event => copyText(best.number, event.currentTarget, "DDC number copied"));
   document.querySelector("#save-decision").addEventListener("click", () => saveDecision(book, ranked));
   document.querySelector("#copy-summary").addEventListener("click", event => {
-    const summary = book.title + (book.author ? " — " + book.author : "") + (book.isbn ? "\nISBN: " + book.isbn : "") + (book.language ? "\nLanguage: " + book.language : "") + (book.workTypeLabel ? "\nWork type: " + book.workTypeLabel : "") + (book.audienceLabel ? "\nAudience: " + book.audienceLabel : "") + (book.approachLabel ? "\nApproach: " + book.approachLabel : "") + "\nSuggested DDC: " + best.number + " — " + best.heading + "\nPreliminary suggestion; verify before cataloguing.";
+    const summary = (book.title || book.subject) + (book.author ? " — " + book.author : "") + (book.isbn ? "\nISBN: " + book.isbn : "") + (book.language ? "\nLanguage: " + book.language : "") + (book.workTypeLabel ? "\nWork type: " + book.workTypeLabel : "") + (book.audienceLabel ? "\nAudience: " + book.audienceLabel : "") + (book.approachLabel ? "\nApproach: " + book.approachLabel : "") + "\nSuggested DDC: " + best.number + " — " + best.heading + "\nPreliminary suggestion; verify before cataloguing.";
     copyText(summary, event.currentTarget, "Summary copied");
   });
   results.hidden = false;
   if (options.scroll !== false && !window.ddcBatchMode) results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+let deweySummariesPromise;
+function loadDeweySummaries() {
+  if (!deweySummariesPromise) {
+    deweySummariesPromise = fetch("./docs/deweysummaries.md")
+      .then(response => {
+        if (!response.ok) throw new Error("Could not load Dewey Summaries");
+        return response.text();
+      })
+      .then(DDCClassification.parseSummaryRules)
+      .catch(() => {
+        deweySummariesPromise = undefined;
+        return [];
+      });
+  }
+  return deweySummariesPromise;
 }
 
 let catalogueDatasetPromise;
@@ -722,13 +744,8 @@ form.addEventListener("submit", async event => {
     isbn: isbnInput.value.trim()
   };
   let cleanIsbn = book.isbn.replace(/[\s-]/g, "");
-  if (!window.ddcBatchMode && !cleanIsbn && !book.title) {
-    renderEmpty("Book title required", "Enter a book title or provide an ISBN so the book's bibliographic record can be found.");
-    titleInput.focus();
-    return;
-  }
   if (!window.ddcBatchMode && !cleanIsbn && !book.subject) {
-    renderEmpty("Subject / Topic required", "For a title-only search, enter a subject or topic. If you have an ISBN, you can search with the ISBN alone.");
+    renderEmpty("Subject / Topic required", "Enter a subject or topic, or search using an ISBN.");
     subjectInput.focus();
     return;
   }
@@ -909,7 +926,7 @@ form.addEventListener("submit", async event => {
     fallbackText: book.subject ? "" : book.title,
     hints: languageHints
   };
-  if (!book.title) {
+  if (!book.title && !book.subject) {
     titleInput.focus();
     return;
   }
@@ -959,15 +976,20 @@ form.addEventListener("submit", async event => {
   }
 
   const ranked = DDCClassification.rankRules(SUBJECT_RULES, classificationInput);
+  const summaryMatches = book.subject && !window.ddcBatchMode
+    ? DDCClassification.rankSummaryRules(await loadDeweySummaries(), book.subject).slice(0, 3)
+    : [];
 
-  if (!ranked.length) {
+  if (!ranked.length && !summaryMatches.length) {
     renderEmpty(
       "We couldn't find a clear subject match.",
       "Try adding a short description or the book's main subject. This first version has a limited subject guide, so an unmatched title does not mean the book cannot be classified."
     );
     return;
   }
-  renderResults(book, ranked);
+  renderResults(book, ranked.length ? ranked : summaryMatches, "", {
+    summaryMatches: ranked.length ? summaryMatches : []
+  });
 });
 
 document.querySelector('.top-link[href="#about"]').addEventListener("click", () => {
