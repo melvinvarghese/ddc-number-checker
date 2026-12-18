@@ -2151,6 +2151,49 @@ input:invalid:not(:placeholder-shown), select:invalid:not(:placeholder-shown) {
   margin: 8px 0 32px;
 }
 
+.edition-trap-box {
+  background: var(--amber-soft);
+  border: 1.5px solid var(--amber-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 18px 0 24px;
+}
+
+.edition-trap-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+
+.cluster-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.cluster-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.cluster-pill:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+}
+
 /* Compact cataloguing workspace */
 .hero { margin: 0 auto; padding: 24px 0 20px; }
 .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
