@@ -1,10 +1,11 @@
 // DDC Finder Service Worker — Offline Support Cache
-const CACHE_NAME = "ddc-finder-v17";
+const CACHE_NAME = "ddc-finder-v18";
 
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./theme.js",
   "./app.js",
   "./subject-rules-extra.js",
   "./fdc.txt",

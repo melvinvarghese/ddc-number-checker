@@ -104,22 +104,27 @@
   <script src="classification-engine.js" defer></script>
   <script src="app.js" defer></script>
   <script src="subject-rules-extra.js" defer></script>
+  <script src="theme.js"></script>
 </head>
 <body>
   <div class="page-shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="DDC Finder home">
+      <a class="brand" href="./">
         <span class="brand-mark" aria-hidden="true">D</span>
         <span class="brand-text">DDC // <strong>FINDER</strong></span>
         <span class="brand-tag">v2.0</span>
       </a>
-      <nav class="top-links" aria-label="Helpful links">
+      <button id="menu-toggle" class="copy-button" type="button" aria-expanded="false" aria-controls="workspace-nav">Menu</button>
+      <nav id="workspace-nav" class="top-links" aria-label="Helpful links">
+        <a class="top-link" href="#search-form">Find</a>
+        <a class="top-link" href="#decision-history">History</a>
         <a class="top-link" href="./guides/">Guides</a>
         <a class="top-link" href="https://melvinvarghese.in/dewey-decimal-classification-list-ddc-codes/?utm_source=ddc-finder&utm_medium=referral&utm_campaign=complete-ddc-list" target="_blank" rel="noopener noreferrer">Complete DDC number list <span class="arrow-ext" aria-hidden="true">↗</span></a>
         <a class="top-link" href="#class-browser">000–900 Browser</a>
         <a class="top-link" href="#batch-section">Batch cataloguing</a>
         <a class="top-link" href="#about">About</a>
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+      </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn">
           <span id="theme-icon" aria-hidden="true">🌙</span>
           <span id="theme-text" class="theme-label">Dark</span>
         </button>
@@ -128,39 +133,32 @@
 
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> SWISS TECHNICAL CLASSIFICATION AID</div>
-        <h1 id="page-title">Find a possible place<br>for <em>every book.</em></h1>
-        <p class="hero-copy">Explore Dewey Decimal Classification suggestions using a book's title, subject, author, edition language, and ISBN. A high-precision discovery aid for cataloguers and librarians.</p>
+        <h1 id="page-title">Find a <em>Dewey Decimal number</em></h1>
+        <p class="hero-copy">Get a preliminary classification by title, subject or ISBN.</p>
       </section>
 
       <!-- Workspace container: allows side-by-side view on desktop -->
       <div class="workspace-grid">
         <section class="search-card" aria-label="Book details">
-          <div class="card-header">
-            <span class="section-kicker">CATALOGUE ENTRY</span>
-            <h2>Book details</h2>
-            <p class="card-subtitle">Provide title and subject to query the classification tables.</p>
-          </div>
-
-          <!-- Quick Try Sample Pills -->
-          <div class="sample-pills-bar" aria-label="Sample book queries">
-            <span class="sample-pills-label">Quick try:</span>
-            <button type="button" class="sample-pill" data-title="Aadujeevitham" data-author="Benyamin" data-language="Malayalam" data-subject="Desert survival of an immigrant worker, Malayalam novel" data-worktype="fiction">Aadujeevitham (Malayalam)</button>
-            <button type="button" class="sample-pill" data-title="The Psychology of Money" data-author="Morgan Housel" data-language="English" data-subject="Personal finance, behavioral psychology, investing mindset" data-worktype="practical">Psychology of Money</button>
-            <button type="button" class="sample-pill" data-title="Agnichirakukal" data-author="A.P.J. Abdul Kalam" data-language="Malayalam" data-subject="Autobiography of APJ Abdul Kalam, translated edition" data-worktype="biography">Agnichirakukal (Kalam)</button>
-          </div>
-
+          <p id="connection-status" class="field-hint" role="status" hidden></p>
           <form id="search-form">
             <div class="field">
               <div class="field-label-row">
                 <label for="book-title">Book title</label>
                 <span class="kbd-hint" aria-hidden="true">Press <kbd>/</kbd> to focus</span>
               </div>
-              <input id="book-title" name="title" type="text" placeholder="Optional for Subject/Topic or ISBN searches" autocomplete="off" maxlength="180">
+              <input id="book-title" name="title" type="text" placeholder="e.g. The Psychology of Money" autocomplete="off" maxlength="180">
               <span class="field-hint">Enter the full or main title as printed on the book cover or title page.</span>
             </div>
 
-            <div class="field-grid">
+            <div class="field">
+              <label for="book-subject">Subject / Topic</label>
+              <input id="book-subject" name="subject" type="text" placeholder="e.g. Personal finance" maxlength="300">
+            </div>
+            <p class="field-hint">Add a subject for a more precise suggestion.</p>
+            <details class="context-details">
+              <summary>ISBN and book details</summary>
+              <div class="field-grid">
               <div class="field">
                 <label for="book-language">Edition language <span class="optional">Optional</span></label>
                 <select id="book-language" name="language">
@@ -226,11 +224,7 @@
                 <span class="field-hint">Primary author, editor, translator, or corporate creator.</span>
               </div>
 
-              <div class="field field-span-2">
-                <label for="book-subject">Subject / Topic <span class="required">*</span></label>
-                <input id="book-subject" name="subject" type="text" placeholder="e.g. Personal finance, behavioral psychology, investing mindset" maxlength="300">
-                <span class="field-hint">Search by subject alone, or add a book title for context. You can also search by ISBN.</span>
-              </div>
+
 
               <div class="field field-span-2">
                 <div class="field-label-row">
@@ -240,13 +234,14 @@
                   </button>
                 </div>
                 <input id="book-isbn" name="isbn" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 978-0-14-345357-4 or 0143453579" maxlength="17" aria-describedby="isbn-help">
-                <span class="field-hint" id="isbn-help">10 or 13-digit ISBN printed on the book; checksum validated with Open Library / Google Books.</span>
+                <span class="field-hint" id="isbn-help">10 or 13-digit ISBN printed on the book. The finder checks the checksum before looking up metadata.</span>
               </div>
             </div>
 
+            </details>
             <details class="context-details">
               <summary>
-                <span>Refine classification context</span>
+                <span>Advanced classification options</span>
                 <span class="summary-sub">Optional · resolves ambiguous topics</span>
               </summary>
               <div class="context-grid">
@@ -294,11 +289,20 @@
             </details>
 
             <button class="submit-button" type="submit">
-              <span>Find suggested DDC number</span>
+              <span>Find DDC number</span>
               <span class="button-arrow" aria-hidden="true">→</span>
             </button>
             <p class="form-note"><span aria-hidden="true">✳</span> Title and Subject/Topic together yield the most accurate preliminary classification.</p>
           </form>
+          <!-- Quick Try Sample Pills -->
+          <div class="sample-pills-bar" aria-label="Sample book queries">
+            <span class="sample-pills-label">Run an example:</span>
+            <button type="button" class="sample-pill" data-title="Aadujeevitham" data-author="Benyamin" data-language="Malayalam" data-subject="Desert survival of an immigrant worker, Malayalam novel" data-worktype="fiction">Aadujeevitham (Malayalam)</button>
+            <button type="button" class="sample-pill" data-title="The Psychology of Money" data-author="Morgan Housel" data-language="English" data-subject="Personal finance, behavioral psychology, investing mindset" data-worktype="practical">Psychology of Money</button>
+            <button type="button" class="sample-pill" data-title="Agnichirakukal" data-author="A.P.J. Abdul Kalam" data-language="Malayalam" data-subject="Autobiography of APJ Abdul Kalam, translated edition" data-worktype="biography">Agnichirakukal (Kalam)</button>
+          </div>
+
+
         </section>
 
         <!-- Live Results Container -->
@@ -306,7 +310,7 @@
       </div>
 
       <!-- Responsive AdSense placement -->
-      <div class="ad-container" aria-label="Advertisement">
+      <div class="ad-container" role="region" aria-label="Advertisement">
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="ca-pub-9405350258891799"
@@ -370,11 +374,11 @@
       </section>
 
       <!-- Decision History / Local Work Log -->
-      <section id="decision-history" class="decision-history" aria-labelledby="history-title" hidden>
+      <section id="decision-history" class="decision-history" aria-labelledby="history-title">
         <div class="history-heading">
           <div>
             <div class="section-kicker">IN-BROWSER WORK LOG</div>
-            <h2 id="history-title">Cataloguing decisions</h2>
+            <h2 id="history-title">Saved classifications</h2>
           </div>
           <div class="history-actions">
             <button class="copy-button" type="button" id="export-decisions">Export CSV</button>

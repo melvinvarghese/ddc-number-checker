@@ -142,7 +142,7 @@ function escapeHtml(value) {
 function renderEmpty(message, detail, shouldScroll = true) {
   results.hidden = false;
   results.innerHTML = '<div class="empty-state"><h2>' + escapeHtml(message) + '</h2><p>' + escapeHtml(detail) + '</p></div>';
-  if (shouldScroll && !window.ddcBatchMode) results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (shouldScroll && !window.ddcBatchMode) results.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
 }
 
 function renderResults(book, ranked, sourceNote = "", options = {}) {
@@ -166,19 +166,25 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     : "";
   results.innerHTML = '<article class="result-card">' +
     '<div class="result-top"><span class="result-label">Preliminary DDC suggestion</span><span class="confidence">' + confidenceLabel + '</span></div>' +
-    '<div class="ddc-number">' + escapeHtml(best.number) + '</div>' +
+    '<div class="result-number-row"><div class="ddc-number">' + escapeHtml(best.number) + '</div><button class="copy-button" type="button" id="copy-number">Copy DDC number</button></div>' +
     '<h2 class="ddc-heading">' + escapeHtml(best.heading) + '</h2>' +
     '<p class="result-description">' + escapeHtml(best.description) + '</p>' + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") +
     '<div class="result-meta">' + title + author + language + subject + isbn + contextMeta + '</div>' +
-    '<div class="result-divider"></div><h3 class="result-subtitle">Why this was suggested</h3>' +
+    '<details class="result-evidence"><summary>Why this was suggested</summary>' +
     '<p class="result-reason">Matched guide terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.</p>' +
     '<p class="result-reason"><strong>Classification context:</strong> DDC classification depends on the work’s subject, disciplinary focus and, where relevant, its approach or form. A title alone is not enough to settle the number.</p>' +
-    alternativeHtml + summaryHtml +
+    '</details>' + alternativeHtml + summaryHtml +
     '<div class="decision-box"><h3 class="result-subtitle">Record your cataloguing decision</h3><p class="result-reason">Choose the number you decide to use after checking the book and your authorised DDC source.</p><label class="decision-label" for="decision-number">Final number selected</label><select id="decision-number">' + ranked.slice(0, 4).map(item => '<option value="' + escapeHtml(item.number) + '">' + escapeHtml(item.number + ' — ' + item.heading) + '</option>').join("") + '</select><label class="decision-label" for="decision-note">Cataloguer’s note <span>(optional)</span></label><textarea id="decision-note" rows="2" maxlength="500" placeholder="Why did you choose this number? Note local policy or edition details…"></textarea><button class="copy-button decision-save" type="button" id="save-decision">Save decision on this device</button><p class="field-hint">Saved locally in this browser only. No account or cloud storage.</p></div>' +
-    '<div class="result-actions"><button class="copy-button" type="button" id="copy-number">Copy DDC number</button><button class="copy-button" type="button" id="copy-summary">Copy result summary</button></div>' +
+    '<div class="result-actions"><button class="copy-button" type="button" id="new-search">New search</button><button class="copy-button" type="button" id="copy-summary">Copy result summary</button></div>' +
     '<p class="result-caveat">Please verify this suggestion using an authorised DDC schedule and the actual content of the book. The tool may miss context, genre, audience and special classification instructions.</p>' +
     '</article>';
 
+  document.querySelector("#new-search").addEventListener("click", () => {
+    form.reset();
+    form.querySelectorAll("details").forEach(details => { details.open = false; });
+    results.hidden = true;
+    titleInput.focus();
+  });
   document.querySelector("#copy-number").addEventListener("click", event => copyText(best.number, event.currentTarget, "DDC number copied"));
   document.querySelector("#save-decision").addEventListener("click", () => saveDecision(book, ranked));
   document.querySelector("#copy-summary").addEventListener("click", event => {
@@ -186,7 +192,7 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     copyText(summary, event.currentTarget, "Summary copied");
   });
   results.hidden = false;
-  if (options.scroll !== false && !window.ddcBatchMode) results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (options.scroll !== false && !window.ddcBatchMode) results.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
 }
 
 let deweySummariesPromise;
@@ -285,10 +291,11 @@ function renderDecisionHistory() {
   const list = document.querySelector("#decision-list");
   const records = readDecisions();
   if (!records.length) {
-    section.hidden = true;
+    list.textContent = "No saved classifications yet. Save a decision from a search result.";
+    section.querySelectorAll("button").forEach(button => { button.disabled = true; });
     return;
   }
-  section.hidden = false;
+  section.querySelectorAll("button").forEach(button => { button.disabled = false; });
   list.innerHTML = records.slice(0, 30).map(record => {
     const date = new Date(record.savedAt);
     const dateText = Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
@@ -642,13 +649,24 @@ async function processBatch() {
   try { books = parseBatchRows(input.value); }
   catch (error) {
     status.textContent = error.message;
-    output.hidden = true;
     return;
   }
+  if (form.querySelector('button[type="submit"]').disabled) {
+    status.textContent = "Wait for the ISBN lookup to finish, then process the batch.";
+    return;
+  }
+  const source = input.value;
+  const edited = [...output.querySelectorAll("input, textarea")].some(field => field.value);
+  if (edited && source !== batchSource && !window.confirm("Replace this batch and its edits? Export the current batch first if you need a copy.")) return;
+  const savedEdits = source === batchSource ? readBatchEdits(output) : [];
+  const previousResults = [...results.childNodes];
+  const resultsWereHidden = results.hidden;
   button.disabled = true;
+  input.readOnly = true;
+  form.closest(".search-card").inert = true;
   button.textContent = "Processing…";
   window.ddcBatchMode = true;
-  subjectInput.required = false;
+
   const original = {
     title: titleInput.value, author: authorInput.value, subject: subjectInput.value,
     language: languageInput.value, workType: workTypeInput.value,
@@ -688,19 +706,64 @@ async function processBatch() {
     approachInput.value = original.approach;
     isbnInput.value = original.isbn;
     button.disabled = false;
+    input.readOnly = false;
+    form.closest(".search-card").inert = false;
+    results.replaceChildren(...previousResults);
+    results.hidden = resultsWereHidden;
     button.textContent = "Process book list";
     window.ddcBatchMode = false;
-    subjectInput.required = true;
+
   }
+  renderBatch(resultsList, source, savedEdits);
+}
+
+const batchDraftKey = "ddcFinderBatchDraft";
+let batchSource = "";
+function readBatchEdits(output) {
+  return [...output.querySelectorAll(".batch-table tbody tr")].map(row =>
+    [...row.querySelectorAll("input, textarea")].map(field => field.value)
+  );
+}
+
+function renderBatch(resultsList, source, edits) {
+  const output = document.querySelector("#batch-results");
+  const status = document.querySelector("#batch-status");
+  batchSource = source;
   window.ddcBatchResults = resultsList;
   output.innerHTML = '<div class="batch-summary"><strong>' + resultsList.filter(item => item.number).length + ' of ' + resultsList.length + ' books received preliminary suggestions.</strong><button class="copy-button" type="button" id="export-batch">Export results CSV</button></div>' +
     '<div class="batch-table-wrap"><table class="batch-table"><thead><tr><th>Book</th><th>Suggested DDC</th><th>Other candidates</th><th>Your final number</th><th>Cataloguer note</th><th>Status</th></tr></thead><tbody>' +
     resultsList.map((item, index) => '<tr><td><strong>' + escapeHtml(item.title) + '</strong>' + (item.author ? '<span>' + escapeHtml(item.author) + '</span>' : '') + '</td><td>' + (item.number ? '<strong>' + escapeHtml(item.number) + '</strong><span>' + escapeHtml(item.heading) + '</span>' : '—') + '</td><td>' + escapeHtml(item.alternatives.join(", ") || "—") + '</td><td><input class="batch-final-number" data-index="' + index + '" type="text" inputmode="decimal" maxlength="24" placeholder="Not decided" aria-label="Final DDC number for ' + escapeHtml(item.title) + '"></td><td><textarea class="batch-cataloguer-note" data-index="' + index + '" rows="2" maxlength="300" placeholder="Optional note" aria-label="Cataloguer note for ' + escapeHtml(item.title) + '"></textarea></td><td>' + escapeHtml(item.status) + '</td></tr>').join("") +
     '</tbody></table></div><p class="field-hint">Use the final-number field only after checking the book and an authorised DDC source. Leaving it blank means no final decision has been recorded.</p>';
   output.hidden = false;
-  results.hidden = true;
-  status.textContent = "Finished processing " + resultsList.length + " books.";
+  output.querySelectorAll(".batch-table tbody tr").forEach((row, index) => {
+    row.querySelectorAll("td").forEach((cell, column) => {
+      cell.dataset.label = output.querySelectorAll("th")[column].textContent;
+    });
+    row.querySelectorAll("input, textarea").forEach((field, column) => {
+      field.value = edits[index]?.[column] || "";
+    });
+  });
+  saveBatchDraft();
+  function saveBatchDraft() {
+    try {
+      localStorage.setItem(batchDraftKey, JSON.stringify({ source, resultsList, edits: readBatchEdits(output) }));
+      status.textContent = resultsList.length + " books processed. Draft saved in this browser.";
+    } catch (_) {
+      status.textContent = resultsList.length + " books processed. Export CSV to keep your edits.";
+    }
+  }
+  output.oninput = saveBatchDraft;
   document.querySelector("#export-batch").addEventListener("click", exportBatchResults);
+}
+
+try {
+  const draft = JSON.parse(localStorage.getItem(batchDraftKey));
+  if (draft && Array.isArray(draft.resultsList) && Array.isArray(draft.edits)) {
+    document.querySelector("#batch-input").value = draft.source;
+    renderBatch(draft.resultsList, draft.source, draft.edits);
+  }
+} catch (_) {
+  // Storage may be disabled or the previous draft may be unreadable.
 }
 
 function exportBatchResults() {
@@ -744,8 +807,8 @@ form.addEventListener("submit", async event => {
     isbn: isbnInput.value.trim()
   };
   let cleanIsbn = book.isbn.replace(/[\s-]/g, "");
-  if (!window.ddcBatchMode && !cleanIsbn && !book.subject) {
-    renderEmpty("Subject / Topic required", "Enter a subject or topic, or search using an ISBN.");
+  if (!window.ddcBatchMode && !cleanIsbn && !book.subject && !book.title) {
+    renderEmpty("Enter book details", "Search by title, subject or ISBN.");
     subjectInput.focus();
     return;
   }
@@ -753,8 +816,13 @@ form.addEventListener("submit", async event => {
   // must never prevent the primary title + subject classification workflow.
   if (cleanIsbn && !isValidIsbn(cleanIsbn)) {
     console.warn("Ignoring invalid ISBN; continuing with title and subject search.");
+    if (!book.subject) {
+      renderEmpty("Check the ISBN", "Enter a valid 10- or 13-character ISBN, or search by subject.");
+      isbnInput.closest("details").open = true;
+      isbnInput.focus();
+      return;
+    }
     cleanIsbn = "";
-    isbnInput.setCustomValidity("");
   }
   book.isbn = cleanIsbn;
   const submitButton = form.querySelector('button[type="submit"]');
@@ -849,6 +917,10 @@ form.addEventListener("submit", async event => {
         }
       }
     } catch (error) {
+      if (!book.subject) {
+        renderEmpty("Catalogue lookup unavailable", "Try the ISBN again or enter a subject to search the local guide.");
+        return;
+      }
       console.warn("ISBN metadata lookup failed; using local subject guide.", error);
     } finally {
       submitButton.disabled = false;
@@ -993,11 +1065,14 @@ form.addEventListener("submit", async event => {
 });
 
 document.querySelector('.top-link[href="#about"]').addEventListener("click", () => {
-  document.querySelector("#about").scrollIntoView({ behavior: "smooth" });
+  document.querySelector("#about").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 });
 
 document.querySelectorAll(".sample-pill").forEach(button => {
   button.addEventListener("click", () => {
+    if (form.querySelector('button[type="submit"]').disabled) return;
+    form.reset();
+    isbnInput.setCustomValidity("");
     titleInput.value = button.dataset.title || "";
     authorInput.value = button.dataset.author || "";
     languageInput.value = button.dataset.language || "";
@@ -1021,35 +1096,6 @@ if ("serviceWorker" in navigator) {
 }
 
 // -----------------------------------------------------------------------------
-// Theme Management (Swiss Technical Light / Dark Mode)
-// -----------------------------------------------------------------------------
-const themeToggle = document.querySelector("#theme-toggle");
-const themeIcon = document.querySelector("#theme-icon");
-const themeText = document.querySelector("#theme-text");
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  const isDark = theme === "dark";
-  if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
-  if (themeText) themeText.textContent = isDark ? "Light" : "Dark";
-  try {
-    localStorage.setItem("ddcFinderTheme", theme);
-  } catch (_) {}
-}
-
-const savedTheme = (() => {
-  try { return localStorage.getItem("ddcFinderTheme"); } catch (_) { return null; }
-})();
-const initialTheme = savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-applyTheme(initialTheme);
-
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-    applyTheme(currentTheme === "dark" ? "light" : "dark");
-  });
-}
-
 // -----------------------------------------------------------------------------
 // -----------------------------------------------------------------------------
 // Three-level decimal subject browser — sourced from the public-domain FDC dataset.
@@ -1230,7 +1276,9 @@ function playScanBeep() {
   } catch (_) {}
 }
 
+let scannerAttempt = 0;
 function stopScanner() {
+  scannerAttempt++;
   if (scannerLoopId) {
     cancelAnimationFrame(scannerLoopId);
     scannerLoopId = null;
@@ -1240,16 +1288,23 @@ function stopScanner() {
     activeScannerStream = null;
   }
   if (scannerVideo) scannerVideo.srcObject = null;
-  if (scannerModal) {
+  if (scannerModal && !scannerModal.hidden) {
+    document.querySelector(".page-shell").inert = false;
     scannerModal.hidden = true;
     scannerModal.style.display = "none";
+    scanIsbnBtn.focus();
   }
 }
 
+if (scannerModal) document.body.append(scannerModal);
+
 async function startScanner() {
   if (!scannerModal || !scannerVideo) return;
+  const attempt = ++scannerAttempt;
   scannerModal.hidden = false;
   scannerModal.style.display = "grid";
+  document.querySelector(".page-shell").inert = true;
+  closeScannerBtn.focus();
   if (scannerStatus) scannerStatus.textContent = "Accessing camera…";
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -1261,9 +1316,14 @@ async function startScanner() {
     const stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } }
     });
+    if (attempt !== scannerAttempt) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
     activeScannerStream = stream;
     scannerVideo.srcObject = stream;
     await scannerVideo.play();
+    if (attempt !== scannerAttempt) return;
     if (scannerStatus) scannerStatus.textContent = "Align ISBN barcode within the frame…";
 
     if ("BarcodeDetector" in window) {
@@ -1272,15 +1332,13 @@ async function startScanner() {
         if (!activeScannerStream) return;
         try {
           const barcodes = await detector.detect(scannerVideo);
+          if (attempt !== scannerAttempt) return;
           if (barcodes && barcodes.length > 0) {
             const rawVal = barcodes[0].rawValue.replace(/[\s-]/g, "");
             if (rawVal) {
               playScanBeep();
               isbnInput.value = rawVal;
               stopScanner();
-              if (subjectInput && !subjectInput.value.trim()) {
-                subjectInput.value = "General topic";
-              }
               form.requestSubmit();
               return;
             }
@@ -1293,6 +1351,7 @@ async function startScanner() {
       if (scannerStatus) scannerStatus.textContent = "Camera active. Native BarcodeDetector not available in this browser.";
     }
   } catch (err) {
+    if (attempt !== scannerAttempt) return;
     console.warn("Camera access denied or unavailable:", err);
     if (scannerStatus) scannerStatus.textContent = "Camera permission denied or camera not found.";
   }
@@ -1302,11 +1361,16 @@ if (scanIsbnBtn) scanIsbnBtn.addEventListener("click", startScanner);
 if (closeScannerBtn) closeScannerBtn.addEventListener("click", stopScanner);
 
 window.addEventListener("keydown", event => {
+  if (event.key === "Tab" && scannerModal && !scannerModal.hidden) {
+    event.preventDefault();
+    closeScannerBtn.focus();
+    return;
+  }
   if (event.key === "Escape" && scannerModal && !scannerModal.hidden) {
     stopScanner();
     return;
   }
-  if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+  if (event.key === "/" && document.activeElement === document.body) {
     event.preventDefault();
     titleInput.focus();
     titleInput.select();
@@ -1318,3 +1382,21 @@ window.addEventListener("keydown", event => {
 });
 
 renderDecisionHistory();
+
+const workspaceMenu = document.querySelector("#menu-toggle");
+workspaceMenu.addEventListener("click", () => {
+  workspaceMenu.setAttribute("aria-expanded", String(workspaceMenu.getAttribute("aria-expanded") !== "true"));
+});
+document.querySelector("#workspace-nav").addEventListener("click", event => {
+  if (event.target.closest("a")) workspaceMenu.setAttribute("aria-expanded", "false");
+});
+
+
+const connectionStatus = document.querySelector("#connection-status");
+function updateConnectionStatus() {
+  connectionStatus.hidden = navigator.onLine;
+  connectionStatus.textContent = navigator.onLine ? "" : "Offline. Subject search is available. Catalogue lookup needs a connection.";
+}
+window.addEventListener("online", updateConnectionStatus);
+window.addEventListener("offline", updateConnectionStatus);
+updateConnectionStatus();
