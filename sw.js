@@ -15,7 +15,7 @@ const PRECACHE_ASSETS = [
   "./catalogue-config.js",
   "./sample-batch.csv",
   "./manifest.json",
-  "./og-image.svg",
+  "./og-image.png",
   "./favicon.svg",
   "./favicon.ico",
   "./favicon-32x32.png",
