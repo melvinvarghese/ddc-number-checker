@@ -94,7 +94,42 @@
     );
   }
 
-  const api = { normalize, tokens, scoreRule, rankRules, parseSummaryRules, rankSummaryRules };
+  // Allow a single missing, extra or substituted character in longer words.
+  function closeWord(left, right) {
+    if (Math.min(left.length, right.length) < 5 || Math.abs(left.length - right.length) > 1) return false;
+    let i = 0;
+    while (i < left.length && left[i] === right[i]) i++;
+    if (left.length === right.length) return left.slice(i + 1) === right.slice(i + 1);
+    if (left.length > right.length) return left.slice(i + 1) === right.slice(i);
+    return left.slice(i) === right.slice(i + 1);
+  }
+
+  function relatedTopics(rules, subject) {
+    const query = [...new Set(tokens(subject))];
+    if (!query.length) return [];
+    const candidates = new Map();
+    for (const rule of rules) {
+      for (const term of [rule.heading, ...rule.keywords]) {
+        const words = [...new Set(tokens(term))];
+        if (!words.length) continue;
+        let score = 0;
+        for (const word of query) {
+          if (words.includes(word)) score += 4;
+          else if (words.some(other => closeWord(word, other))) score++;
+        }
+        if (!score || (query.length >= 3 && score <= 4)) continue;
+        const key = normalize(rule.heading);
+        const weight = score / Math.sqrt(words.length);
+        if (!candidates.has(key) || candidates.get(key).weight < weight) {
+          candidates.set(key, { rule, weight });
+        }
+      }
+    }
+    return [...candidates.values()].sort((a, b) => b.weight - a.weight)
+      .slice(0, 5).map(candidate => candidate.rule);
+  }
+
+  const api = { relatedTopics, normalize, tokens, scoreRule, rankRules, parseSummaryRules, rankSummaryRules };
   root.DDCClassification = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

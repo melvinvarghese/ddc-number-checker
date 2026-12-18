@@ -1,5 +1,5 @@
 // DDC Finder Service Worker — Offline Support Cache
-const CACHE_NAME = "ddc-finder-v20";
+const CACHE_NAME = "ddc-finder-v23";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -9,6 +9,7 @@ const PRECACHE_ASSETS = [
   "./app.js",
   "./subject-rules-extra.js",
   "./fdc.txt",
+  "./docs/deweysummaries.md",
   "./ddc-validation.js",
   "./classification-engine.js",
   "./catalogue-config.js",
@@ -61,6 +62,7 @@ self.addEventListener("fetch", event => {
   // For local files: Stale-while-revalidate or Cache-first
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {
+      if (cachedResponse && url.pathname.includes("/semantic/")) return cachedResponse;
       if (cachedResponse) {
         // Fetch in background to update cache
         fetch(event.request).then(networkResponse => {

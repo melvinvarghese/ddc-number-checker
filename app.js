@@ -154,7 +154,7 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
   const isbn = book.isbn ? '<span class="meta-chip">ISBN: ' + escapeHtml(book.isbn) + '</span>' : "";
   const language = book.language ? '<span class="meta-chip">Language: ' + escapeHtml(book.language) + '</span>' : "";
   const contextMeta = [book.workTypeLabel, book.audienceLabel, book.approachLabel].filter(Boolean).map(value => '<span class="meta-chip">' + escapeHtml(value) + '</span>').join("");
-  const confidenceLabel = sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
+  const confidenceLabel = options.selectedTopic ? "Selected topic" : sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
   const alternativeHtml = alternatives.length
     ? '<div class="result-divider"></div><h3 class="result-subtitle">Other possible subject areas</h3><ul class="alternatives">' +
       alternatives.map(item => '<li><span>' + escapeHtml(item.heading) + '</span><strong>' + escapeHtml(item.number) + '</strong></li>').join("") + '</ul>'
@@ -193,6 +193,83 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
   });
   results.hidden = false;
   if (options.scroll !== false && !window.ddcBatchMode) results.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
+}
+
+function appendTopicButtons(panel, book, topics) {
+  const choices = document.createElement("div");
+  choices.className = "related-topics";
+  for (const rule of topics) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-button";
+    button.textContent = rule.heading;
+    button.addEventListener("click", () => {
+      subjectInput.value = rule.heading;
+      const selectedBook = { ...book, subject: rule.heading };
+      const choice = { ...rule, matched: [rule.heading] };
+      renderResults(selectedBook, [choice], "", { selectedTopic: true });
+      results.querySelector("#copy-number").focus({ preventScroll: true });
+    });
+    choices.append(button);
+  }
+  panel.append(choices);
+}
+
+let semanticWorker;
+let semanticRequest = 0;
+function suggestByMeaning(book, rules, excluded) {
+  const panel = results.querySelector(".empty-state, .result-card");
+  const status = document.createElement("p");
+  status.className = "field-hint semantic-status";
+  status.textContent = "Finding related topics by meaning…";
+  panel.append(status);
+  const id = ++semanticRequest;
+  function unavailable() {
+    semanticWorker?.terminate();
+    semanticWorker = null;
+    status.textContent = "Semantic search unavailable. Keyword search still works.";
+  }
+  try {
+    semanticWorker ??= new Worker("./semantic/worker.js", { type: "module" });
+    semanticWorker.onerror = unavailable;
+    semanticWorker.onmessage = ({ data }) => {
+      if (data.id !== id || !panel.isConnected) return;
+      if (data.error) return unavailable();
+      const headings = new Set(excluded.map(rule => DDCClassification.normalize(rule.heading)));
+      const topics = [];
+      for (const match of data.matches) {
+        const key = DDCClassification.normalize(match.heading);
+        if (headings.has(key)) continue;
+        const rule = rules.find(item => item.number === match.number && item.heading === match.heading);
+        if (!rule) continue;
+        headings.add(key);
+        topics.push(rule);
+        if (topics.length === 4) break;
+      }
+      if (!topics.length) {
+        status.remove();
+        return;
+      }
+      if (panel.matches(".empty-state") && !panel.querySelector(".related-topics")) {
+        panel.querySelector("p").textContent = "Choose a related topic to see its suggested DDC number.";
+      }
+      status.textContent = "Related topics by meaning";
+      appendTopicButtons(panel, book, topics);
+    };
+    semanticWorker.postMessage({ id, subject: book.subject });
+  } catch {
+    unavailable();
+  }
+}
+
+function renderRelatedTopics(book, topics) {
+  const detail = topics.length
+    ? "Choose a related topic to see its suggested DDC number."
+    : "Try a broader subject, a different spelling or another term.";
+  renderEmpty("No direct match for “" + book.subject + "”", detail, false);
+  const panel = results.querySelector(".empty-state");
+  if (topics.length) appendTopicButtons(panel, book, topics);
+  results.scrollIntoView({ block: "nearest" });
 }
 
 let deweySummariesPromise;
@@ -1048,20 +1125,31 @@ form.addEventListener("submit", async event => {
   }
 
   const ranked = DDCClassification.rankRules(SUBJECT_RULES, classificationInput);
-  const summaryMatches = book.subject && !window.ddcBatchMode
-    ? DDCClassification.rankSummaryRules(await loadDeweySummaries(), book.subject).slice(0, 3)
-    : [];
-
-  if (!ranked.length && !summaryMatches.length) {
-    renderEmpty(
-      "We couldn't find a clear subject match.",
-      "Try adding a short description or the book's main subject. This first version has a limited subject guide, so an unmatched title does not mean the book cannot be classified."
-    );
+  const summaries = book.subject && !window.ddcBatchMode ? await loadDeweySummaries() : [];
+  const summaryMatches = DDCClassification.rankSummaryRules(summaries, book.subject).slice(0, 3);
+  if (!ranked.length && !summaryMatches.length && window.ddcBatchMode) {
+    renderEmpty("No local match", "Review this subject.");
     return;
+  }
+  if (!ranked.length && !window.ddcBatchMode) {
+    const direct = summaryMatches.some(rule =>
+      DDCClassification.normalize(rule.heading) === DDCClassification.normalize(book.subject)
+    );
+    if (!direct) {
+      const related = DDCClassification.relatedTopics([...SUBJECT_RULES, ...summaries], book.subject);
+      if (!summaryMatches.length || related.length > 1) {
+        renderRelatedTopics(book, related);
+        suggestByMeaning(book, [...SUBJECT_RULES, ...summaries], related);
+        return;
+      }
+    }
   }
   renderResults(book, ranked.length ? ranked : summaryMatches, "", {
     summaryMatches: ranked.length ? summaryMatches : []
   });
+  if (!window.ddcBatchMode) {
+    suggestByMeaning(book, [...SUBJECT_RULES, ...summaries], [...ranked, ...summaryMatches]);
+  }
 });
 
 document.querySelector('.top-link[href="#about"]').addEventListener("click", () => {

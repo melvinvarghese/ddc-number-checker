@@ -2196,3 +2196,17 @@ input::placeholder, textarea::placeholder { color: var(--ink-faint); opacity: 1;
 [data-theme="dark"] .top-link,
 [data-theme="dark"] .back-to-top,
 [data-theme="dark"] .theme-toggle-btn { color: var(--cobalt); }
+
+.related-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.related-topics button, .empty-state h2 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.semantic-status { margin: 20px 0 8px; text-align: center; }
