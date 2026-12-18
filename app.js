@@ -270,7 +270,7 @@ async function suggestByMeaning(book, rules, excluded) {
 function renderRelatedTopics(book, topics) {
   const detail = topics.length
     ? "Choose a related topic to see its suggested DDC number."
-    : "Try a broader subject, a different spelling or another term.";
+    : "No relevant suggestions found. Try a broader subject or a different spelling.";
   renderEmpty("No direct match for “" + book.subject + "”", detail, false);
   const panel = results.querySelector(".empty-state");
   if (topics.length) appendTopicButtons(panel, book, topics);
