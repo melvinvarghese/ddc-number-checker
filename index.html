@@ -134,7 +134,7 @@
     <main>
       <section class="hero" aria-labelledby="page-title">
         <h1 id="page-title">Find a <em>Dewey Decimal number</em></h1>
-        <p class="hero-copy">Enter a book title to get a preliminary classification. You can also add a subject or ISBN.</p>
+        <p class="hero-copy">Enter a subject or topic to get a preliminary classification. You can also add a book title or ISBN.</p>
       </section>
 
       <!-- Workspace container: allows side-by-side view on desktop -->
@@ -144,18 +144,17 @@
           <form id="search-form">
             <div class="field">
               <div class="field-label-row">
-                <label for="book-title">Book title <span class="required">(required)</span></label>
+                <label for="book-title">Book title <span class="optional">(optional)</span></label>
                 <span class="kbd-hint" aria-hidden="true">Press <kbd>/</kbd> to focus</span>
               </div>
-              <input id="book-title" name="title" type="text" required placeholder="e.g. The Psychology of Money" autocomplete="off" maxlength="180">
+              <input id="book-title" name="title" type="text" placeholder="e.g. The Psychology of Money" autocomplete="off" maxlength="180">
               <span class="field-hint">Enter the full or main title as printed on the book cover or title page.</span>
             </div>
 
             <div class="field">
-              <label for="book-subject">Subject / Topic</label>
-              <input id="book-subject" name="subject" type="text" placeholder="e.g. Personal finance" maxlength="300">
+              <label for="book-subject">Subject / Topic <span class="required">(required)</span></label>
+              <input id="book-subject" name="subject" type="text" required placeholder="e.g. Personal finance" maxlength="300">
             </div>
-            <p class="field-hint">Add a subject for a more precise suggestion.</p>
             <details class="context-details">
               <summary>ISBN and book details</summary>
               <div class="field-grid">
@@ -297,9 +296,9 @@
           <!-- Quick Try Sample Pills -->
           <div class="sample-pills-bar" aria-label="Sample book queries">
             <span class="sample-pills-label">Run an example:</span>
-            <button type="button" class="sample-pill" data-title="Aadujeevitham" data-author="Benyamin" data-language="Malayalam" data-subject="Desert survival of an immigrant worker, Malayalam novel" data-worktype="fiction">Aadujeevitham (Malayalam)</button>
-            <button type="button" class="sample-pill" data-title="The Psychology of Money" data-author="Morgan Housel" data-language="English" data-subject="Personal finance, behavioral psychology, investing mindset" data-worktype="practical">Psychology of Money</button>
-            <button type="button" class="sample-pill" data-title="Agnichirakukal" data-author="A.P.J. Abdul Kalam" data-language="Malayalam" data-subject="Autobiography of APJ Abdul Kalam, translated edition" data-worktype="biography">Agnichirakukal (Kalam)</button>
+            <button type="button" class="sample-pill" data-title="Pride and Prejudice" data-author="Jane Austen" data-language="English" data-subject="English fiction" data-worktype="fiction">Pride and Prejudice</button>
+            <button type="button" class="sample-pill" data-title="Sapiens" data-author="Yuval Noah Harari" data-language="English" data-subject="Human history and civilization" data-worktype="">Sapiens</button>
+            <button type="button" class="sample-pill" data-title="A Brief History of Time" data-author="Stephen Hawking" data-language="English" data-subject="Cosmology and the universe" data-worktype="">A Brief History of Time</button>
           </div>
 
 

@@ -684,7 +684,7 @@ async function processBatch() {
       audienceInput.value = "";
       approachInput.value = "";
       isbnInput.value = "";
-      form.requestSubmit();
+      form.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true }));
       const number = document.querySelector("#results .ddc-number")?.textContent.trim() || "";
       const heading = document.querySelector("#results .ddc-heading")?.textContent.trim() || "";
       const alternatives = [...document.querySelectorAll("#results .alternatives li strong")].map(node => node.textContent.trim());
@@ -807,9 +807,9 @@ form.addEventListener("submit", async event => {
     isbn: isbnInput.value.trim()
   };
   let cleanIsbn = book.isbn.replace(/[\s-]/g, "");
-  if (!book.title) {
-    renderEmpty("Book title required", "Enter the title as it appears on the book.");
-    titleInput.focus();
+  if (!window.ddcBatchMode && !book.subject) {
+    renderEmpty("Subject / Topic required", "Enter the main subject of the book.");
+    subjectInput.focus();
     return;
   }
   // ISBN is optional supporting metadata. An invalid or unrecognised ISBN

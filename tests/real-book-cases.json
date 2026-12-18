@@ -12,7 +12,7 @@
       "input": {
         "title": "Wings of Fire",
         "author": "A. P. J. Abdul Kalam",
-        "subject": "",
+        "subject": "Scientists biography",
         "isbn": "",
         "language": "English"
       },
@@ -156,7 +156,7 @@
       "input": {
         "title": "The Alchemist",
         "author": "Paulo Coelho",
-        "subject": "",
+        "subject": "Fiction",
         "isbn": "",
         "language": "English",
         "workType": "fiction"
@@ -209,7 +209,7 @@
       "input": {
         "title": "Aadujeevitham",
         "author": "Benyamin",
-        "subject": "",
+        "subject": "Malayalam fiction",
         "isbn": "",
         "language": "Malayalam",
         "workType": "fiction"
@@ -242,7 +242,7 @@
       "input": {
         "title": "Ente Katha",
         "author": "Madhavikutty",
-        "subject": "",
+        "subject": "Malayalam autobiography",
         "isbn": "",
         "language": "Malayalam",
         "workType": "biography"
@@ -269,7 +269,7 @@
       "input": {
         "title": "Uyarnna Pratheekshakal",
         "author": "Charles Dickens",
-        "subject": "",
+        "subject": "Malayalam literature",
         "isbn": "",
         "language": "Malayalam",
         "workType": "translation"
