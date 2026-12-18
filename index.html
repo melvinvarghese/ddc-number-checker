@@ -8,7 +8,7 @@
   <title>DDC Finder — Dewey Decimal Classification Helper</title>
 
   <!-- Canonical & PWA Manifest -->
-  <link rel="canonical" href="https://melvinvarghese.github.io/ddc-number-checker/">
+  <link rel="canonical" href="https://ddcfinder.melvinvarghese.in/">
   <link rel="author" href="https://melvinvarghese.in/">
   <link rel="manifest" href="manifest.json">
 
@@ -24,9 +24,9 @@
   <meta property="og:site_name" content="DDC Finder">
   <meta property="og:title" content="DDC Finder — Dewey Decimal Classification Helper">
   <meta property="og:description" content="Find suggested Dewey Decimal Classification (DDC) numbers for books by title, subject, author, or ISBN. Classify multiple books at once with a CSV file.">
-  <meta property="og:url" content="https://melvinvarghese.github.io/ddc-number-checker/">
+  <meta property="og:url" content="https://ddcfinder.melvinvarghese.in/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://melvinvarghese.github.io/ddc-number-checker/og-image.svg">
+  <meta property="og:image" content="https://ddcfinder.melvinvarghese.in/og-image.svg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DDC Finder — Swiss Technical Classification Aid">
@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DDC Finder — Dewey Decimal Classification Helper">
   <meta name="twitter:description" content="Find suggested Dewey Decimal Classification (DDC) numbers for books by title, subject, author, or ISBN. Classify multiple books at once with a CSV file.">
-  <meta name="twitter:image" content="https://melvinvarghese.github.io/ddc-number-checker/og-image.svg">
+  <meta name="twitter:image" content="https://ddcfinder.melvinvarghese.in/og-image.svg">
 
   <!-- Schema.org JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -44,9 +44,9 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "@id": "https://melvinvarghese.github.io/ddc-number-checker/#webapp",
+        "@id": "https://ddcfinder.melvinvarghese.in/#webapp",
         "name": "DDC Finder",
-        "url": "https://melvinvarghese.github.io/ddc-number-checker/",
+        "url": "https://ddcfinder.melvinvarghese.in/",
         "description": "Find suggested Dewey Decimal Classification (DDC) numbers for books by title, subject, author, or ISBN. Classify multiple books at once with a CSV file.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
@@ -75,8 +75,8 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://melvinvarghese.github.io/ddc-number-checker/#website",
-        "url": "https://melvinvarghese.github.io/ddc-number-checker/",
+        "@id": "https://ddcfinder.melvinvarghese.in/#website",
+        "url": "https://ddcfinder.melvinvarghese.in/",
         "name": "DDC Finder",
         "publisher": {
           "@type": "Person",
@@ -91,7 +91,8 @@
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="styles.css">
 
   <!-- Google AdSense -->
@@ -113,6 +114,7 @@
         <span class="brand-tag">v2.0</span>
       </a>
       <nav class="top-links" aria-label="Helpful links">
+        <a class="top-link" href="./guides/">Guides</a>
         <a class="top-link" href="https://melvinvarghese.in/dewey-decimal-classification-list-ddc-codes/?utm_source=ddc-finder&utm_medium=referral&utm_campaign=complete-ddc-list" target="_blank" rel="noopener noreferrer">Complete DDC number list <span class="arrow-ext" aria-hidden="true">↗</span></a>
         <a class="top-link" href="#class-browser">000–900 Browser</a>
         <a class="top-link" href="#batch-section">Batch cataloguing</a>
@@ -449,11 +451,9 @@
         </div>
       </details>
       <div class="kofi-support">
-        <script type="text/javascript" src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
-        <script type="text/javascript">
-          kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'J3J3489LP');
-          kofiwidget2.draw();
-        </script>
+        <a class="kofi-link-btn" href="https://ko-fi.com/J3J3489LP" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">☕</span> Support me on Ko-fi
+        </a>
       </div>
       <a class="back-to-top" href="#page-title">Back to top ↑</a>
     </footer>
