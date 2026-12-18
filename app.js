@@ -807,9 +807,9 @@ form.addEventListener("submit", async event => {
     isbn: isbnInput.value.trim()
   };
   let cleanIsbn = book.isbn.replace(/[\s-]/g, "");
-  if (!window.ddcBatchMode && !cleanIsbn && !book.subject && !book.title) {
-    renderEmpty("Enter book details", "Search by title, subject or ISBN.");
-    subjectInput.focus();
+  if (!book.title) {
+    renderEmpty("Book title required", "Enter the title as it appears on the book.");
+    titleInput.focus();
     return;
   }
   // ISBN is optional supporting metadata. An invalid or unrecognised ISBN

@@ -116,7 +116,7 @@
       </a>
       <button id="menu-toggle" class="copy-button" type="button" aria-expanded="false" aria-controls="workspace-nav">Menu</button>
       <nav id="workspace-nav" class="top-links" aria-label="Helpful links">
-        <a class="top-link" href="#search-form">Find</a>
+        <a class="top-link" href="#search-form">Search</a>
         <a class="top-link" href="#decision-history">History</a>
         <a class="top-link" href="./guides/">Guides</a>
         <a class="top-link" href="https://melvinvarghese.in/dewey-decimal-classification-list-ddc-codes/?utm_source=ddc-finder&utm_medium=referral&utm_campaign=complete-ddc-list" target="_blank" rel="noopener noreferrer">Complete DDC number list <span class="arrow-ext" aria-hidden="true">↗</span></a>
@@ -134,7 +134,7 @@
     <main>
       <section class="hero" aria-labelledby="page-title">
         <h1 id="page-title">Find a <em>Dewey Decimal number</em></h1>
-        <p class="hero-copy">Get a preliminary classification by title, subject or ISBN.</p>
+        <p class="hero-copy">Enter a book title to get a preliminary classification. You can also add a subject or ISBN.</p>
       </section>
 
       <!-- Workspace container: allows side-by-side view on desktop -->
@@ -144,10 +144,10 @@
           <form id="search-form">
             <div class="field">
               <div class="field-label-row">
-                <label for="book-title">Book title</label>
+                <label for="book-title">Book title <span class="required">(required)</span></label>
                 <span class="kbd-hint" aria-hidden="true">Press <kbd>/</kbd> to focus</span>
               </div>
-              <input id="book-title" name="title" type="text" placeholder="e.g. The Psychology of Money" autocomplete="off" maxlength="180">
+              <input id="book-title" name="title" type="text" required placeholder="e.g. The Psychology of Money" autocomplete="off" maxlength="180">
               <span class="field-hint">Enter the full or main title as printed on the book cover or title page.</span>
             </div>
 

@@ -1,7 +1,9 @@
 # DDC Finder — Dewey Decimal Classification Helper
 > Free, browser-based preliminary Dewey Decimal Classification discovery aid with Indian regional literature intelligence, ISBN validation, and batch accession cataloguing.
 
-- **Website:** https://melvinvarghese.github.io/ddc-number-checker/
+- **Website:** https://ddcfinder.melvinvarghese.in/
+- **DDC Subject Guides (2,000+ Topics):** https://ddcfinder.melvinvarghese.in/guides/
+- **Sitemap:** https://ddcfinder.melvinvarghese.in/sitemap.xml
 - **Repository:** https://github.com/melvinvarghese/ddc-number-checker
 - **Author:** Melvin Varghese (https://melvinvarghese.in)
 - **License:** Open Source / Independent Library Science Utility
