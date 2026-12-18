@@ -1,5 +1,5 @@
 // DDC Finder Service Worker — Offline Support Cache
-const CACHE_NAME = "ddc-finder-v23";
+const CACHE_NAME = "ddc-finder-v24";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -62,7 +62,6 @@ self.addEventListener("fetch", event => {
   // For local files: Stale-while-revalidate or Cache-first
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {
-      if (cachedResponse && url.pathname.includes("/semantic/")) return cachedResponse;
       if (cachedResponse) {
         // Fetch in background to update cache
         fetch(event.request).then(networkResponse => {

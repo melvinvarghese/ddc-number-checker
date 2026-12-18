@@ -1,0 +1,14 @@
+name = "ddc-finder-semantic"
+main = "worker.js"
+compatibility_date = "2026-12-18"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://ddcfinder.melvinvarghese.in,https://melvinvarghese.github.io"
+
+[ai]
+binding = "AI"
+
+[[vectorize]]
+binding = "TOPICS"
+index_name = "ddc-subjects"

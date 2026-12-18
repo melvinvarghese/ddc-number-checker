@@ -215,50 +215,55 @@ function appendTopicButtons(panel, book, topics) {
   panel.append(choices);
 }
 
-let semanticWorker;
-let semanticRequest = 0;
-function suggestByMeaning(book, rules, excluded) {
+let semanticRequest;
+async function suggestByMeaning(book, rules, excluded) {
+  const endpoint = window.DDC_SEMANTIC_API;
+  if (!endpoint || !navigator.onLine) return;
+  semanticRequest?.abort();
+  const request = new AbortController();
+  semanticRequest = request;
+  const timeout = setTimeout(() => request.abort(), 8000);
   const panel = results.querySelector(".empty-state, .result-card");
   const status = document.createElement("p");
   status.className = "field-hint semantic-status";
   status.textContent = "Finding related topics by meaning…";
   panel.append(status);
-  const id = ++semanticRequest;
-  function unavailable() {
-    semanticWorker?.terminate();
-    semanticWorker = null;
-    status.textContent = "Semantic search unavailable. Keyword search still works.";
-  }
   try {
-    semanticWorker ??= new Worker("./semantic/worker.js", { type: "module" });
-    semanticWorker.onerror = unavailable;
-    semanticWorker.onmessage = ({ data }) => {
-      if (data.id !== id || !panel.isConnected) return;
-      if (data.error) return unavailable();
-      const headings = new Set(excluded.map(rule => DDCClassification.normalize(rule.heading)));
-      const topics = [];
-      for (const match of data.matches) {
-        const key = DDCClassification.normalize(match.heading);
-        if (headings.has(key)) continue;
-        const rule = rules.find(item => item.number === match.number && item.heading === match.heading);
-        if (!rule) continue;
-        headings.add(key);
-        topics.push(rule);
-        if (topics.length === 4) break;
-      }
-      if (!topics.length) {
-        status.remove();
-        return;
-      }
-      if (panel.matches(".empty-state") && !panel.querySelector(".related-topics")) {
-        panel.querySelector("p").textContent = "Choose a related topic to see its suggested DDC number.";
-      }
-      status.textContent = "Related topics by meaning";
-      appendTopicButtons(panel, book, topics);
-    };
-    semanticWorker.postMessage({ id, subject: book.subject });
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subject: book.subject }),
+      signal: request.signal
+    });
+    if (!response.ok) throw new Error("Semantic search unavailable");
+    const data = await response.json();
+    if (semanticRequest !== request || !panel.isConnected) return;
+    const headings = new Set(excluded.map(rule => DDCClassification.normalize(rule.heading)));
+    const topics = [];
+    for (const match of data.matches) {
+      const key = DDCClassification.normalize(match.heading);
+      if (headings.has(key)) continue;
+      const rule = rules.find(item => item.number === match.number && item.heading === match.heading);
+      if (!rule) continue;
+      headings.add(key);
+      topics.push(rule);
+      if (topics.length === 4) break;
+    }
+    if (!topics.length) {
+      status.remove();
+      return;
+    }
+    if (panel.matches(".empty-state") && !panel.querySelector(".related-topics")) {
+      panel.querySelector("p").textContent = "Choose a related topic to see its suggested DDC number.";
+    }
+    status.textContent = "Related topics by meaning";
+    appendTopicButtons(panel, book, topics);
   } catch {
-    unavailable();
+    if (semanticRequest === request && panel.isConnected) {
+      status.textContent = "Semantic search unavailable. Keyword search still works.";
+    }
+  } finally {
+    clearTimeout(timeout);
   }
 }
 

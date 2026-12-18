@@ -1,8 +1,6 @@
-// Run from the repository root with @huggingface/transformers@3.8.1 installed.
-// Model from Xenova/all-MiniLM-L6-v2 (quantized sentence-transformers/all-MiniLM-L6-v2).
 const fs = require("node:fs");
 const vm = require("node:vm");
-const { pipeline, env } = require("@huggingface/transformers");
+const { createHash } = require("node:crypto");
 const { parseSummaryRules } = require("../classification-engine.js");
 
 async function build() {
@@ -20,22 +18,39 @@ async function build() {
     "630": "Farming, growing food, raising livestock and cultivating land"
   };
   const topics = [...rules, ...summaries];
-  env.allowRemoteModels = false;
-  const embed = await pipeline("feature-extraction", "./semantic/model", { dtype: "q8" });
-  const texts = topics.map(rule => [rule.heading, ...rule.keywords.slice(0, 10)].join(". "));
+  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  const output = process.argv[2];
+  if (!account || !token || !output) {
+    throw new Error("Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN, then pass an output NDJSON path.");
+  }
+  const inputs = topics.map(rule => [rule, [rule.heading, ...rule.keywords].join(". ")]);
   for (const [number, text] of Object.entries(descriptions)) {
     const rule = topics.find(topic => topic.number === number);
     if (!rule) throw new Error("Missing topic " + number);
-    topics.push(rule);
-    texts.push(text);
+    inputs.push([rule, text]);
   }
   const vectors = [];
-  for (let i = 0; i < texts.length; i += 16) {
-    const batch = await embed(texts.slice(i, i + 16), { pooling: "mean", normalize: true });
-    vectors.push(Buffer.from(batch.data.buffer, batch.data.byteOffset, batch.data.byteLength));
+  for (let i = 0; i < inputs.length; i += 32) {
+    const batch = inputs.slice(i, i + 32);
+    const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/@cf/baai/bge-small-en-v1.5`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ text: batch.map(([, text]) => text) })
+    });
+    const payload = await response.json();
+    const embeddings = payload.result?.data;
+    if (!response.ok || embeddings?.length !== batch.length || embeddings.some(vector => vector.length !== 384)) {
+      throw new Error("Workers AI embedding request failed at batch " + i + " (HTTP " + response.status + ")");
+    }
+    for (const [index, [rule, text]] of batch.entries()) {
+      const id = createHash("sha256").update(JSON.stringify([rule.number, rule.heading, text])).digest("hex");
+      vectors.push(JSON.stringify({ id, values: embeddings[index], metadata: {
+        number: rule.number, heading: rule.heading
+      } }));
+    }
   }
-  fs.writeFileSync("semantic/topics.f32", Buffer.concat(vectors));
-  fs.writeFileSync("semantic/topics.json", JSON.stringify(topics.map(({number, heading}) => [number, heading])));
-  console.log("Indexed", topics.length, "vectors for", rules.length + summaries.length, "topics");
+  fs.writeFileSync(output, vectors.join("\n") + "\n");
+  console.log("Generated", vectors.length, "vectors for", topics.length, "topics");
 }
 build().catch(error => { console.error(error); process.exitCode = 1; });
