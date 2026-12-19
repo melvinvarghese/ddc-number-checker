@@ -2253,3 +2253,17 @@ input::placeholder, textarea::placeholder { color: var(--ink-faint); opacity: 1;
 }
 
 .semantic-status { margin: 20px 0 8px; text-align: center; }
+
+#install-app { margin-top: 12px; }
+#install-app[hidden] { display: none; }
+#install-help {
+  width: min(90vw, 360px);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+}
+#install-help h2 { margin-top: 0; font-size: 1.2rem; }
+#install-help::backdrop { background: rgba(15, 20, 28, .55); }

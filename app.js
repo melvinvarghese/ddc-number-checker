@@ -1180,6 +1180,55 @@ document.querySelectorAll(".sample-pill").forEach(button => {
 // -----------------------------------------------------------------------------
 // Service Worker Registration (PWA Offline Support)
 // -----------------------------------------------------------------------------
+const installButton = document.querySelector("#install-app");
+const installHelp = document.querySelector("#install-help");
+const appleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const mobileVisitor = appleMobile || /Android|Mobile/i.test(navigator.userAgent) ||
+  navigator.userAgentData?.mobile === true;
+const standalone = matchMedia("(display-mode: standalone)");
+
+if (installButton && mobileVisitor && !standalone.matches && !navigator.standalone) {
+  let installPrompt;
+  installButton.hidden = false;
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = undefined;
+    installButton.hidden = true;
+  });
+  standalone.addEventListener("change", event => {
+    if (event.matches) installButton.hidden = true;
+  });
+
+  const showInstallHelp = () => {
+    installHelp.querySelector("#install-help-steps").textContent = appleMobile
+      ? "In Safari, tap Share, then Add to Home Screen. If you see Open as Web App, leave it on, then tap Add."
+      : "Open your browser menu and choose Install app or Add to Home screen.";
+    installHelp.showModal();
+  };
+  installButton.addEventListener("click", async () => {
+    if (!installPrompt) {
+      showInstallHelp();
+      return;
+    }
+    const prompt = installPrompt;
+    installPrompt = undefined;
+    installButton.disabled = true;
+    try {
+      await prompt.prompt();
+      const { outcome } = await prompt.userChoice;
+      if (outcome === "accepted") installButton.hidden = true;
+    } catch {
+      showInstallHelp();
+    } finally {
+      installButton.disabled = false;
+    }
+  });
+}
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(err => {
