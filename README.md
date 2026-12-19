@@ -6,27 +6,26 @@ A simple **Dewey Decimal Classification (DDC) look-up tool** for exploring possi
 
 ## See it in action
 
-Get a quick look at DDC Number Checker, followed by a few book examples.
+[![Full 18-second DDC Finder demo showing a subject search and a suggested Dewey number](assets/ddc-finder-demo-preview.gif)](assets/ddc-finder-promo-reel.mp4)
 
-### Introducing DDC Number Checker
+[Open the original MP4](assets/ddc-finder-promo-reel.mp4)
 
-<video src="https://raw.githubusercontent.com/melvinvarghese/ddc-number-checker/main/assets/ddc-finder-promo-reel.mp4" controls playsinline width="100%"></video>
+1. Enter the book's main subject in **Subject / Topic**. Add the title and author if they help identify the book.
+2. Select **Find DDC number** to see a suggested class or choose from related topics.
+3. Review the suggested number before using it in your catalogue.
 
 ### Book look-up examples
 
-**Atomic Habits**
-
-<video src="https://raw.githubusercontent.com/melvinvarghese/ddc-number-checker/main/assets/ddc-pin-01-atomic-habits.mp4" controls playsinline width="100%"></video>
-
-**The Psychology of Money**
-
-<video src="https://raw.githubusercontent.com/melvinvarghese/ddc-number-checker/main/assets/ddc-pin-02-psychology-of-money.mp4" controls playsinline width="100%"></video>
-
-**Sapiens**
-
-<video src="https://raw.githubusercontent.com/melvinvarghese/ddc-number-checker/main/assets/ddc-pin-03-sapiens.mp4" controls playsinline width="100%"></video>
-
-More examples: [A Brief History of Time](assets/ddc-pin-04-brief-history-of-time.mp4) · [Deep Learning](assets/ddc-pin-05-deep-learning.mp4) · [Thinking, Fast and Slow](assets/ddc-pin-06-thinking-fast-and-slow.mp4) · [Pride and Prejudice](assets/ddc-pin-07-pride-and-prejudice.mp4) · [To Kill a Mockingbird](assets/ddc-pin-08-to-kill-a-mockingbird.mp4) · [The Sixth Extinction](assets/ddc-pin-09-sixth-extinction.mp4) · [Designing Data-Intensive Applications](assets/ddc-pin-10-designing-data-intensive-apps.mp4).
+- [Atomic Habits](assets/ddc-pin-01-atomic-habits.mp4)
+- [The Psychology of Money](assets/ddc-pin-02-psychology-of-money.mp4)
+- [Sapiens](assets/ddc-pin-03-sapiens.mp4)
+- [A Brief History of Time](assets/ddc-pin-04-brief-history-of-time.mp4)
+- [Deep Learning](assets/ddc-pin-05-deep-learning.mp4)
+- [Thinking, Fast and Slow](assets/ddc-pin-06-thinking-fast-and-slow.mp4)
+- [Pride and Prejudice](assets/ddc-pin-07-pride-and-prejudice.mp4)
+- [To Kill a Mockingbird](assets/ddc-pin-08-to-kill-a-mockingbird.mp4)
+- [The Sixth Extinction](assets/ddc-pin-09-sixth-extinction.mp4)
+- [Designing Data-Intensive Applications](assets/ddc-pin-10-designing-data-intensive-apps.mp4)
 
 ## Important note
 
