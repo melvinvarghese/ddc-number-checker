@@ -1,5 +1,5 @@
 // DDC Finder Service Worker — Offline Support Cache
-const CACHE_NAME = "ddc-finder-v25";
+const CACHE_NAME = "ddc-finder-v26";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -19,6 +19,8 @@ const PRECACHE_ASSETS = [
   "./favicon.svg",
   "./favicon.ico",
   "./favicon-32x32.png",
+  "./favicon-16x16.png",
+  "./favicon-96x96.png",
   "./apple-touch-icon.png"
 ];
 
