@@ -6,26 +6,27 @@ A simple **Dewey Decimal Classification (DDC) look-up tool** for exploring possi
 
 ## See it in action
 
-Watch the short introduction to DDC Number Checker:
+Get a quick look at DDC Number Checker, followed by a few book examples.
 
-<video src="assets/ddc-finder-promo-reel.mp4" controls playsinline width="100%"></video>
+### Introducing DDC Number Checker
 
-## Preview
+<video src="https://raw.githubusercontent.com/melvinvarghese/ddc-number-checker/main/assets/ddc-finder-promo-reel.mp4" controls playsinline width="100%"></video>
 
-A few examples of the tool in use:
+### Book look-up examples
 
-| Example | Demo |
-| --- | --- |
-| *Atomic Habits* | [Watch demo](assets/ddc-pin-01-atomic-habits.mp4) |
-| *The Psychology of Money* | [Watch demo](assets/ddc-pin-02-psychology-of-money.mp4) |
-| *Sapiens* | [Watch demo](assets/ddc-pin-03-sapiens.mp4) |
-| *A Brief History of Time* | [Watch demo](assets/ddc-pin-04-brief-history-of-time.mp4) |
-| *Deep Learning* | [Watch demo](assets/ddc-pin-05-deep-learning.mp4) |
-| *Thinking, Fast and Slow* | [Watch demo](assets/ddc-pin-06-thinking-fast-and-slow.mp4) |
-| *Pride and Prejudice* | [Watch demo](assets/ddc-pin-07-pride-and-prejudice.mp4) |
-| *To Kill a Mockingbird* | [Watch demo](assets/ddc-pin-08-to-kill-a-mockingbird.mp4) |
-| *The Sixth Extinction* | [Watch demo](assets/ddc-pin-09-sixth-extinction.mp4) |
-| *Designing Data-Intensive Applications* | [Watch demo](assets/ddc-pin-10-designing-data-intensive-apps.mp4) |
+**Atomic Habits**
+
+<video src="https://raw.githubusercontent.com/melvinvarghese/ddc-number-checker/main/assets/ddc-pin-01-atomic-habits.mp4" controls playsinline width="100%"></video>
+
+**The Psychology of Money**
+
+<video src="https://raw.githubusercontent.com/melvinvarghese/ddc-number-checker/main/assets/ddc-pin-02-psychology-of-money.mp4" controls playsinline width="100%"></video>
+
+**Sapiens**
+
+<video src="https://raw.githubusercontent.com/melvinvarghese/ddc-number-checker/main/assets/ddc-pin-03-sapiens.mp4" controls playsinline width="100%"></video>
+
+More examples: [A Brief History of Time](assets/ddc-pin-04-brief-history-of-time.mp4) · [Deep Learning](assets/ddc-pin-05-deep-learning.mp4) · [Thinking, Fast and Slow](assets/ddc-pin-06-thinking-fast-and-slow.mp4) · [Pride and Prejudice](assets/ddc-pin-07-pride-and-prejudice.mp4) · [To Kill a Mockingbird](assets/ddc-pin-08-to-kill-a-mockingbird.mp4) · [The Sixth Extinction](assets/ddc-pin-09-sixth-extinction.mp4) · [Designing Data-Intensive Applications](assets/ddc-pin-10-designing-data-intensive-apps.mp4).
 
 ## Important note
 
