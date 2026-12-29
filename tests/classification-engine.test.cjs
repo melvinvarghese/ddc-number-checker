@@ -58,3 +58,14 @@ test("a Malayalam keyword does not match a different Malayalam word", () => {
   assert.equal(rankRules(malayalamRules, { subject: "മലയാള കവിത" })[0].number, "894.8121");
   assert.deepEqual(rankRules(malayalamRules, { subject: "കലാ വിതരണം" }), []);
 });
+
+test("related topics require more than one shared word for multi-word queries", () => {
+  const { relatedTopics } = require("../classification-engine.js");
+  const topics = [
+    { number: "155.4", heading: "Child psychology", keywords: ["childhood development"] },
+    { number: "614.47", heading: "Vaccination", keywords: ["childhood vaccination"] },
+    { number: "006.3", heading: "Artificial intelligence", keywords: ["machine learning"] }
+  ];
+  assert.deepEqual(relatedTopics(topics, "childhood vaccination").map(rule => rule.number), ["614.47"]);
+  assert.deepEqual(relatedTopics(topics, "intelligense").map(rule => rule.number), ["006.3"]);
+});

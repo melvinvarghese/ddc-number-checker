@@ -115,9 +115,9 @@
         let score = 0;
         for (const word of query) {
           if (words.includes(word)) score += 4;
-          else if (words.some(other => closeWord(word, other))) score++;
+          else if (query.length === 1 && words.some(other => closeWord(word, other))) score++;
         }
-        if (!score || (query.length >= 3 && score <= 4)) continue;
+        if (score < (query.length === 1 ? 1 : 8)) continue;
         const key = normalize(rule.heading);
         const weight = score / Math.sqrt(words.length);
         if (!candidates.has(key) || candidates.get(key).weight < weight) {

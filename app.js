@@ -1,32 +1,33 @@
 const SUBJECT_RULES = [
   { number: "020", heading: "Library & information sciences", keywords: ["library science", "librarianship", "cataloguing", "cataloging", "classification", "dewey", "ddc", "library management", "library automation", "bibliography", "information science"], description: "The supplied terms point towards library and information science." },
-  { number: "005.1", heading: "Programming", keywords: ["programming", "computer programming", "software development", "coding", "javascript", "python programming"], description: "The terms suggest computer programming or software development." },
-  { number: "006.3", heading: "Artificial intelligence", keywords: ["artificial intelligence", "machine learning", "deep learning", "neural network", "generative ai"], description: "The terms suggest artificial intelligence and related computational methods." },
+  { number: "005.1", heading: "Programming", keywords: ["programming", "software testing", "software tests", "computer programming", "software development", "coding", "javascript", "python programming"], description: "The terms suggest computer programming or software development." },
+  { number: "006.3", heading: "Artificial intelligence", keywords: ["artificial intelligence", "machine learning", "machines learn", "computers learn", "deep learning", "neural network", "generative ai"], description: "The terms suggest artificial intelligence and related computational methods." },
   { number: "004", heading: "Computer science", keywords: ["computer science", "computers", "computing", "computer technology"], description: "The terms suggest general computer science or computing." },
   { number: "150", heading: "Psychology", keywords: ["psychology", "psychological", "cognitive psychology", "social psychology"], description: "The terms suggest the study of psychology." },
   { number: "158.1", heading: "Applied psychology & personal development", keywords: ["self help", "self-help", "personal development", "personal growth", "habits", "habit formation", "motivation", "self improvement", "self-improvement"], description: "The terms suggest applied psychology, self-improvement or personal development." },
   { number: "100", heading: "Philosophy", keywords: ["philosophy", "philosophical", "metaphysics", "epistemology"], description: "The terms suggest general philosophical questions or thought." },
   { number: "170", heading: "Ethics", keywords: ["ethics", "morality", "moral philosophy"], description: "The terms suggest ethical questions and moral philosophy." },
-  { number: "200", heading: "Religion", keywords: ["religion", "religious studies", "comparative religion", "theology"], description: "The terms suggest religion or religious studies." },
-  { number: "230", heading: "Christianity", keywords: ["christianity", "christian theology", "bible study", "christian faith"], description: "The terms suggest Christianity or Christian theology." },
-  { number: "294.5", heading: "Hinduism", keywords: ["hinduism", "hindu philosophy", "vedanta", "bhagavad gita"], description: "The terms suggest Hinduism or a related tradition." },
-  { number: "297", heading: "Islam", keywords: ["islam", "islamic studies", "quran", "muslim"], description: "The terms suggest Islam or Islamic studies." },
-  { number: "294.3", heading: "Buddhism", keywords: ["buddhism", "buddhist", "zen buddhism"], description: "The terms suggest Buddhism or Buddhist traditions." },
+  { number: "200", heading: "Religion", keywords: ["religion", "religious studies", "theology"], description: "The terms suggest religion or religious studies." },
+  { number: "230", heading: "Christianity", keywords: ["christianity", "christian theology", "christian faith", "christian beliefs", "christian doctrines"], description: "The terms suggest Christianity or Christian theology." },
+  { number: "294.5", heading: "Hinduism", keywords: ["hinduism", "hindu religious practices", "hindu philosophy", "vedanta", "bhagavad gita", "hindu scriptures", "hindu sacred texts"], description: "The terms suggest Hinduism or a related tradition." },
+  { number: "297", heading: "Islam", keywords: ["islam", "islamic faith", "islamic studies", "quran", "muslim", "islamic prayer", "muslim prayer"], description: "The terms suggest Islam or Islamic studies." },
+  { number: "294.3", heading: "Buddhism", keywords: ["buddhism", "buddhist", "buddhist philosophy", "zen buddhism"], description: "The terms suggest Buddhism or Buddhist traditions." },
   { number: "300", heading: "Social sciences", keywords: ["social science", "society", "social issues"], description: "The terms suggest a broad social-science subject." },
   { number: "320", heading: "Political science", keywords: ["politics", "political science", "government", "democracy", "international relations"], description: "The terms suggest politics, government or political systems." },
   { number: "330", heading: "Economics", keywords: ["economics", "economy", "economic theory", "macroeconomics", "microeconomics"], description: "The terms suggest economics or economic systems." },
-  { number: "340", heading: "Law", keywords: ["law", "legal studies", "jurisprudence", "constitution"], description: "The terms suggest law or legal studies." },
+  { number: "340", heading: "Law", keywords: ["law", "legal studies", "jurisprudence", "constitution", "legal systems", "introduction to legal systems"], description: "The terms suggest law or legal studies." },
   { number: "370", heading: "Education", keywords: ["education", "teaching", "pedagogy", "educational psychology", "curriculum"], description: "The terms suggest education, teaching or educational practice." },
   { number: "400", heading: "Language", keywords: ["linguistics", "language study", "grammar", "phonetics"], description: "The terms suggest language or linguistics." },
   { number: "500", heading: "Natural sciences", keywords: ["science", "natural science"], description: "The terms suggest a broad natural-science subject. More detail is needed to narrow it down." },
   { number: "510", heading: "Mathematics", keywords: ["mathematics", "maths", "algebra", "geometry", "calculus", "statistics"], description: "The terms suggest mathematics or a mathematical discipline." },
   { number: "530", heading: "Physics", keywords: ["physics", "mechanics", "thermodynamics", "quantum physics", "electricity"], description: "The terms suggest physics or a branch of physics." },
-  { number: "540", heading: "Chemistry", keywords: ["chemistry", "chemical science", "organic chemistry", "inorganic chemistry"], description: "The terms suggest chemistry." },
+  { number: "540", heading: "Chemistry", keywords: ["chemistry", "chemical science", "inorganic chemistry"], description: "The terms suggest chemistry." },
   { number: "570", heading: "Biology", keywords: ["biology", "life science", "genetics", "microbiology", "ecology"], description: "The terms suggest biology or life sciences." },
-  { number: "590", heading: "Animals", keywords: ["animals", "zoology", "wildlife", "animal behaviour"], description: "The terms suggest zoology or the study of animals." },
-  { number: "610", heading: "Medicine & health", keywords: ["medicine", "medical", "health", "healthcare", "nursing", "disease"], description: "The terms suggest medicine, health or healthcare." },
+  { number: "590", heading: "Animals", keywords: ["animals", "zoology", "wildlife"], description: "The terms suggest zoology or the study of animals." },
+  { number: "610", heading: "Medicine & health", keywords: ["medicine", "medical", "health", "healthcare", "disease"], description: "The terms suggest medicine, health or healthcare." },
   { number: "630", heading: "Agriculture", keywords: ["agriculture", "farming", "agronomy", "crop science"], description: "The terms suggest agriculture or farming." },
-  { number: "635", heading: "Garden crops", keywords: ["gardening", "horticulture", "vegetable gardening"], description: "The terms suggest gardening or horticulture." },
+  { number: "635", heading: "Garden crops", keywords: ["gardening", "horticulture", "vegetable gardening", "growing vegetables"], description: "The terms suggest gardening or horticulture." },
+  { number: "664", heading: "Food technology", keywords: ["food processing", "food preservation technology", "food manufacturing"], description: "The terms suggest industrial food processing or preservation." },
   { number: "641.5", heading: "Cooking", keywords: ["cooking", "cookbook", "recipes", "culinary"], description: "The terms suggest cooking and food preparation." },
   { number: "650", heading: "Management & public relations", keywords: ["management", "business management", "leadership", "administration"], description: "The terms suggest management or business administration." },
   { number: "658.8", heading: "Marketing", keywords: ["marketing", "advertising", "brand management", "digital marketing"], description: "The terms suggest marketing, advertising or brand management." },
@@ -41,15 +42,15 @@ const SUBJECT_RULES = [
   { number: "954", heading: "History of India", keywords: ["indian history", "history of india", "india history"], description: "The terms suggest the history of India." },
   { number: "023", heading: "Library operations", keywords: ["library operations", "library administration", "library planning", "library finance"], description: "The terms suggest the administration and operation of libraries." },
   { number: "025.1", heading: "Library administration", keywords: ["library administration", "library management", "library policy", "library planning"], description: "The terms suggest management and administration of library services." },
-  { number: "025.3", heading: "Cataloguing & classification", keywords: ["descriptive cataloguing", "subject cataloguing", "bibliographic description", "authority control", "cataloguing rules", "cataloging rules"], description: "The terms suggest the organisation and description of library materials." },
-  { number: "025.4", heading: "Subject analysis & classification", keywords: ["subject classification", "knowledge organization", "knowledge organisation", "subject indexing", "indexing languages"], description: "The terms suggest subject analysis, indexing or classification systems." },
+  { number: "025.3", heading: "Cataloguing & classification", keywords: ["descriptive cataloguing", "descriptive cataloging", "subject cataloguing", "bibliographic description", "library cataloguing", "library cataloging", "authority control", "cataloguing rules", "cataloging rules"], description: "The terms suggest the organisation and description of library materials." },
+  { number: "025.4", heading: "Subject analysis & classification", keywords: ["subject classification", "classify books", "book classification", "knowledge organization", "knowledge organisation", "subject indexing", "indexing languages", "indexing library materials", "subject indexing library materials"], description: "The terms suggest subject analysis, indexing or classification systems." },
   { number: "025.5", heading: "Library reference services", keywords: ["reference services", "reference work", "information services", "reader advisory"], description: "The terms suggest reference and information services in libraries." },
   { number: "025.6", heading: "Circulation & access services", keywords: ["library circulation", "library lending", "interlibrary loan", "document delivery"], description: "The terms suggest lending, circulation or access services." },
   { number: "025.8", heading: "Library materials preservation", keywords: ["library preservation", "book preservation", "book conservation", "document preservation", "archival preservation"], description: "The terms suggest preservation and conservation of library materials." },
   { number: "027", heading: "General libraries", keywords: ["public libraries", "academic libraries", "college libraries", "school libraries", "special libraries", "university libraries"], description: "The terms suggest a type of library or library service setting." },
   { number: "028", heading: "Reading & use of information", keywords: ["reading habits", "reading promotion", "reading skills", "information literacy", "media literacy"], description: "The terms suggest reading, information use or information literacy." },
   { number: "005.74", heading: "Databases", keywords: ["database", "databases", "database management", "sql", "relational database"], description: "The terms suggest database design or management." },
-  { number: "005.8", heading: "Computer security", keywords: ["cybersecurity", "cyber security", "computer security", "information security", "network security", "data privacy"], description: "The terms suggest computer, network or information security." },
+  { number: "005.8", heading: "Computer security", keywords: ["cybersecurity", "cyber security", "database security", "computer security", "information security", "network security", "data privacy"], description: "The terms suggest computer, network or information security." },
   { number: "006.7", heading: "Web design & development", keywords: ["web development", "web design", "html", "css", "website development"], description: "The terms suggest creating and developing websites." },
   { number: "150.19", heading: "Psychological schools & systems", keywords: ["psychoanalysis", "behaviourism", "behaviorism", "cognitive science"], description: "The terms suggest a school or theoretical system in psychology." },
   { number: "155.2", heading: "Individual psychology", keywords: ["personality", "personality psychology", "individual differences"], description: "The terms suggest personality and individual psychological differences." },
@@ -58,27 +59,27 @@ const SUBJECT_RULES = [
   { number: "158.2", heading: "Interpersonal relations", keywords: ["interpersonal relationships", "communication skills", "conflict resolution", "friendship"], description: "The terms suggest personal relationships and interpersonal skills." },
   { number: "158.3", heading: "Counselling", keywords: ["counselling", "counseling", "guidance", "psychotherapy"], description: "The terms suggest counselling or guidance. Clinical works may require a more specific class." },
   { number: "158.7", heading: "Industrial & organisational psychology", keywords: ["industrial psychology", "organizational psychology", "organisational psychology", "workplace psychology"], description: "The terms suggest psychological aspects of work and organisations." },
-  { number: "305", heading: "Social groups", keywords: ["social groups", "gender studies", "men's studies", "women's studies", "identity studies"], description: "The terms suggest the study of social groups and identity." },
+  { number: "305", heading: "Social groups", keywords: ["social groups", "gender and society", "gender studies", "men's studies", "women's studies", "identity studies"], description: "The terms suggest the study of social groups and identity." },
   { number: "306", heading: "Culture & institutions", keywords: ["culture", "cultural studies", "customs", "popular culture", "social institutions"], description: "The terms suggest culture, customs or social institutions." },
   { number: "324", heading: "Political processes", keywords: ["elections", "voting", "political campaigns", "political parties"], description: "The terms suggest elections and political processes." },
-  { number: "327", heading: "International relations", keywords: ["foreign policy", "diplomacy", "international security", "international politics"], description: "The terms suggest relations between states and international affairs." },
+  { number: "327", heading: "International relations", keywords: ["foreign policy", "diplomacy", "international diplomatic relations", "international security", "international politics"], description: "The terms suggest relations between states and international affairs." },
   { number: "338", heading: "Production & economics", keywords: ["economic development", "industrial economics", "economic growth", "development economics"], description: "The terms suggest economic development or production." },
   { number: "341", heading: "International law", keywords: ["international law", "humanitarian law", "law of nations"], description: "The terms suggest international law." },
-  { number: "345", heading: "Criminal law", keywords: ["criminal law", "criminal justice", "penal law"], description: "The terms suggest criminal law and justice." },
-  { number: "362", heading: "Social problems & services", keywords: ["social work", "social welfare", "child welfare", "community services"], description: "The terms suggest social welfare, social work or community services." },
+  { number: "345", heading: "Criminal law", keywords: ["criminal law", "criminal justice", "penal law", "criminal procedure", "criminal court procedure"], description: "The terms suggest criminal law and justice." },
+  { number: "362", heading: "Social problems & services", keywords: ["social work", "social welfare", "child welfare", "community services", "social services for older people", "elderly social services", "older adults social welfare"], description: "The terms suggest social welfare, social work or community services." },
   { number: "363", heading: "Other social problems", keywords: ["environmental policy", "pollution", "public safety", "disaster management"], description: "The terms suggest public social problems, safety or environmental policy." },
-  { number: "371", heading: "Schools & teaching", keywords: ["school education", "classroom teaching", "inclusive education", "special education", "teacher training"], description: "The terms suggest school education, teaching or special education." },
-  { number: "372", heading: "Primary education", keywords: ["primary education", "elementary education", "primary school teaching"], description: "The terms suggest primary or elementary education." },
-  { number: "378", heading: "Higher education", keywords: ["higher education", "university education", "college education", "higher educational institutions"], description: "The terms suggest colleges, universities or higher education." },
-  { number: "410", heading: "Linguistics", keywords: ["linguistics", "historical linguistics", "sociolinguistics", "applied linguistics"], description: "The terms suggest the scientific study of language." },
-  { number: "420", heading: "English language", keywords: ["english grammar", "english language", "english vocabulary", "english linguistics"], description: "The terms suggest the English language. Literature in English belongs to a different area." },
-  { number: "519.5", heading: "Statistical mathematics", keywords: ["statistics", "statistical analysis", "probability theory", "regression analysis"], description: "The terms suggest statistical methods or probability." },
+  { number: "371", heading: "Schools & teaching", keywords: ["school education", "classroom teaching", "classroom management", "inclusive education", "special education", "teacher training"], description: "The terms suggest school education, teaching or special education." },
+  { number: "372", heading: "Primary education", keywords: ["primary education", "elementary education", "primary school teaching", "elementary mathematics teaching"], description: "The terms suggest primary or elementary education." },
+  { number: "378", heading: "Higher education", keywords: ["higher education", "university administration", "university education", "college education", "higher educational institutions", "management of universities", "university management"], description: "The terms suggest colleges, universities or higher education." },
+  { number: "410", heading: "Linguistics", keywords: ["linguistics", "linguistic theory", "human language", "historical linguistics", "sociolinguistics", "applied linguistics", "origins of spoken language", "origin of human language"], description: "The terms suggest the scientific study of language." },
+  { number: "420", heading: "English language", keywords: ["english language", "learning english", "english vocabulary", "english linguistics"], description: "The terms suggest the English language. Literature in English belongs to a different area." },
+  { number: "519.5", heading: "Statistical mathematics", keywords: ["statistics", "statistical analysis", "probability theory", "regression analysis", "statistical hypothesis testing", "hypothesis testing in statistics"], description: "The terms suggest statistical methods or probability." },
   { number: "550", heading: "Earth sciences", keywords: ["geology", "earth science", "geophysics", "mineralogy"], description: "The terms suggest geology or the study of the Earth." },
   { number: "560", heading: "Paleontology", keywords: ["paleontology", "palaeontology", "fossils", "prehistoric life"], description: "The terms suggest fossils and prehistoric life." },
-  { number: "580", heading: "Plants", keywords: ["botany", "plant science", "plant biology", "plants"], description: "The terms suggest botany or the study of plants." },
-  { number: "612", heading: "Human physiology", keywords: ["human physiology", "anatomy and physiology", "human anatomy"], description: "The terms suggest the structure or functioning of the human body." },
-  { number: "615", heading: "Pharmacology & therapeutics", keywords: ["pharmacology", "pharmacy", "drug therapy", "medicinal drugs"], description: "The terms suggest medicines, pharmacology or therapeutic use of drugs." },
-  { number: "641", heading: "Food & drink", keywords: ["food science", "nutrition", "food and nutrition", "food studies"], description: "The terms suggest food, nutrition or food science." },
+  { number: "580", heading: "Plants", keywords: ["botany", "plant science", "plant biology", "plants", "plant classification", "classification of plants"], description: "The terms suggest botany or the study of plants." },
+  { number: "612", heading: "Human physiology", keywords: ["human physiology", "anatomy and physiology", "functioning of the human body", "how the human body functions"], description: "The terms suggest the structure or functioning of the human body." },
+  { number: "615", heading: "Pharmacology & therapeutics", keywords: ["pharmacology", "pharmacy", "pharmaceutical chemistry", "drug therapy", "medicinal drugs", "how medicines work", "drug action"], description: "The terms suggest medicines, pharmacology or therapeutic use of drugs." },
+  { number: "641", heading: "Food & drink", keywords: ["food science", "food studies"], description: "The terms suggest food, nutrition or food science." },
   { number: "658.4", heading: "Executive management", keywords: ["strategic management", "project management", "operations management", "quality management"], description: "The terms suggest organisational strategy, operations or executive management." },
   { number: "741.5", heading: "Comics & graphic novels", keywords: ["comics", "comic books", "graphic novels", "manga"], description: "The terms suggest comics or graphic storytelling; fiction and national-literature treatment may vary." },
   { number: "746", heading: "Textile arts & crafts", keywords: ["embroidery", "weaving", "knitting", "textile crafts", "sewing"], description: "The terms suggest textile-based arts and crafts." },
@@ -168,7 +169,8 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     '<div class="result-top"><span class="result-label">Preliminary DDC suggestion</span><span class="confidence">' + confidenceLabel + '</span></div>' +
     '<div class="result-number-row"><div class="ddc-number">' + escapeHtml(best.number) + '</div><button class="copy-button" type="button" id="copy-number">Copy DDC number</button></div>' +
     '<h2 class="ddc-heading">' + escapeHtml(best.heading) + '</h2>' +
-    '<p class="result-description">' + escapeHtml(best.description) + '</p>' + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") +
+    '<p class="result-description">' + escapeHtml(best.description) + '</p>' +
+    (best.sourceUrl ? '<p class="result-reason"><a href="' + escapeHtml(best.sourceUrl) + '" target="_blank" rel="noopener noreferrer">View the library catalogue record</a></p>' : "") + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") +
     '<div class="result-meta">' + title + author + language + subject + isbn + contextMeta + '</div>' +
     '<details class="result-evidence"><summary>Why this was suggested</summary>' +
     '<p class="result-reason">Matched guide terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.</p>' +
@@ -270,10 +272,20 @@ async function suggestByMeaning(book, rules, excluded) {
 function renderRelatedTopics(book, topics) {
   const detail = topics.length
     ? "Choose a related topic to see its suggested DDC number."
-    : "No relevant suggestions found. Try a broader subject or a different spelling.";
+    : "The local guide has limited coverage. Try a broader subject, or add the exact book title and an ISBN if you have one.";
   renderEmpty("No direct match for “" + book.subject + "”", detail, false);
   const panel = results.querySelector(".empty-state");
   if (topics.length) appendTopicButtons(panel, book, topics);
+  const catalogue = document.createElement("a");
+  const search = new URL("https://openlibrary.org/search");
+  search.searchParams.set("q", book.isbn || [book.title, book.author].filter(Boolean).join(" ") || book.subject);
+  catalogue.href = search.href;
+  catalogue.target = "_blank";
+  catalogue.rel = "noopener noreferrer";
+  catalogue.textContent = "Look up this book or topic in Open Library";
+  const catalogueOption = document.createElement("p");
+  catalogueOption.append(catalogue);
+  panel.append(catalogueOption);
   results.scrollIntoView({ block: "nearest" });
 }
 

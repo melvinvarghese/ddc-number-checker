@@ -47,3 +47,13 @@ test("a number that exists under a different heading is left alone", () => {
   assert.equal(same.length, 1);
   assert.deepEqual(same[0].keywords, ["other"]);
 });
+
+test("legal drafting and pleadings match procedure and courts without catching drafting alone", () => {
+  const { rankRules } = require("../classification-engine.js");
+  const { EXTRA_SUBJECT_RULES } = loadWith([]);
+  for (const subject of ["drafting and pleading", "Pleadings, Drafting and Conveyancing", "legal drafting"]) {
+    assert.equal(rankRules(EXTRA_SUBJECT_RULES, { subject })[0]?.number, "347", subject);
+  }
+  assert.ok(!rankRules(EXTRA_SUBJECT_RULES, { subject: "engineering drafting" })
+    .some(rule => rule.number === "347"));
+});
