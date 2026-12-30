@@ -1,5 +1,5 @@
 // DDC Finder Service Worker — Offline Support Cache
-const CACHE_NAME = "ddc-finder-v35";
+const CACHE_NAME = "ddc-finder-v37";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -12,6 +12,8 @@ const PRECACHE_ASSETS = [
   "./docs/deweysummaries.md",
   "./ddc-validation.js",
   "./classification-engine.js",
+  "./historical-search.js",
+  "./docs/ddc19-subject-index.json",
   "./catalogue-config.js",
   "./sample-batch.csv",
   "./manifest.json",

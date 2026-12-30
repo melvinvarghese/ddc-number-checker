@@ -8,9 +8,9 @@ const SUBJECT_RULES = [
   { number: "100", heading: "Philosophy", keywords: ["philosophy", "philosophical", "metaphysics", "epistemology"], description: "The terms suggest general philosophical questions or thought." },
   { number: "170", heading: "Ethics", keywords: ["ethics", "morality", "moral philosophy"], description: "The terms suggest ethical questions and moral philosophy." },
   { number: "200", heading: "Religion", keywords: ["religion", "religious studies", "theology"], description: "The terms suggest religion or religious studies." },
-  { number: "230", heading: "Christianity", keywords: ["christianity", "christian theology", "christian faith", "christian beliefs", "christian doctrines"], description: "The terms suggest Christianity or Christian theology." },
+  { number: "230", heading: "Christianity", keywords: ["christianity", "christian theology", "christian faith", "christian beliefs", "christian doctrines", "christian religious doctrine"], description: "The terms suggest Christianity or Christian theology." },
   { number: "294.5", heading: "Hinduism", keywords: ["hinduism", "hindu religious practices", "hindu philosophy", "vedanta", "bhagavad gita", "hindu scriptures", "hindu sacred texts"], description: "The terms suggest Hinduism or a related tradition." },
-  { number: "297", heading: "Islam", keywords: ["islam", "islamic faith", "islamic studies", "quran", "muslim", "islamic prayer", "muslim prayer"], description: "The terms suggest Islam or Islamic studies." },
+  { number: "297", heading: "Islam", keywords: ["islam", "islamic faith", "islamic studies", "quran", "muslim", "islamic prayer", "muslim prayer", "islamic religious law"], description: "The terms suggest Islam or Islamic studies." },
   { number: "294.3", heading: "Buddhism", keywords: ["buddhism", "buddhist", "buddhist philosophy", "zen buddhism"], description: "The terms suggest Buddhism or Buddhist traditions." },
   { number: "300", heading: "Social sciences", keywords: ["social science", "society", "social issues"], description: "The terms suggest a broad social-science subject." },
   { number: "320", heading: "Political science", keywords: ["politics", "political science", "government", "democracy", "international relations"], description: "The terms suggest politics, government or political systems." },
@@ -59,26 +59,26 @@ const SUBJECT_RULES = [
   { number: "158.2", heading: "Interpersonal relations", keywords: ["interpersonal relationships", "communication skills", "conflict resolution", "friendship"], description: "The terms suggest personal relationships and interpersonal skills." },
   { number: "158.3", heading: "Counselling", keywords: ["counselling", "counseling", "guidance", "psychotherapy"], description: "The terms suggest counselling or guidance. Clinical works may require a more specific class." },
   { number: "158.7", heading: "Industrial & organisational psychology", keywords: ["industrial psychology", "organizational psychology", "organisational psychology", "workplace psychology"], description: "The terms suggest psychological aspects of work and organisations." },
-  { number: "305", heading: "Social groups", keywords: ["social groups", "gender and society", "gender studies", "men's studies", "women's studies", "identity studies"], description: "The terms suggest the study of social groups and identity." },
+  { number: "305", heading: "Social groups", keywords: ["social groups", "gender and society", "gender studies", "men's studies", "women's studies", "identity studies", "ethnic groups and society"], description: "The terms suggest the study of social groups and identity." },
   { number: "306", heading: "Culture & institutions", keywords: ["culture", "cultural studies", "customs", "popular culture", "social institutions"], description: "The terms suggest culture, customs or social institutions." },
-  { number: "324", heading: "Political processes", keywords: ["elections", "voting", "political campaigns", "political parties"], description: "The terms suggest elections and political processes." },
+  { number: "324", heading: "Political processes", keywords: ["elections", "voting", "political campaigns", "political parties", "election campaigns"], description: "The terms suggest elections and political processes." },
   { number: "327", heading: "International relations", keywords: ["foreign policy", "diplomacy", "international diplomatic relations", "international security", "international politics"], description: "The terms suggest relations between states and international affairs." },
   { number: "338", heading: "Production & economics", keywords: ["economic development", "industrial economics", "economic growth", "development economics"], description: "The terms suggest economic development or production." },
   { number: "341", heading: "International law", keywords: ["international law", "humanitarian law", "law of nations"], description: "The terms suggest international law." },
   { number: "345", heading: "Criminal law", keywords: ["criminal law", "criminal justice", "penal law", "criminal procedure", "criminal court procedure"], description: "The terms suggest criminal law and justice." },
-  { number: "362", heading: "Social problems & services", keywords: ["social work", "social welfare", "child welfare", "community services", "social services for older people", "elderly social services", "older adults social welfare"], description: "The terms suggest social welfare, social work or community services." },
+  { number: "362", heading: "Social problems & services", keywords: ["social work", "social welfare", "child welfare", "community services", "social services for older people", "elderly social services", "older adults social welfare", "disability support services"], description: "The terms suggest social welfare, social work or community services." },
   { number: "363", heading: "Other social problems", keywords: ["environmental policy", "pollution", "public safety", "disaster management"], description: "The terms suggest public social problems, safety or environmental policy." },
   { number: "371", heading: "Schools & teaching", keywords: ["school education", "classroom teaching", "classroom management", "inclusive education", "special education", "teacher training"], description: "The terms suggest school education, teaching or special education." },
-  { number: "372", heading: "Primary education", keywords: ["primary education", "elementary education", "primary school teaching", "elementary mathematics teaching"], description: "The terms suggest primary or elementary education." },
-  { number: "378", heading: "Higher education", keywords: ["higher education", "university administration", "university education", "college education", "higher educational institutions", "management of universities", "university management"], description: "The terms suggest colleges, universities or higher education." },
-  { number: "410", heading: "Linguistics", keywords: ["linguistics", "linguistic theory", "human language", "historical linguistics", "sociolinguistics", "applied linguistics", "origins of spoken language", "origin of human language"], description: "The terms suggest the scientific study of language." },
+  { number: "372", heading: "Primary education", keywords: ["primary education", "elementary education", "primary school teaching", "elementary mathematics teaching", "elementary school science instruction"], description: "The terms suggest primary or elementary education." },
+  { number: "378", heading: "Higher education", keywords: ["higher education", "university administration", "university education", "college education", "higher educational institutions", "management of universities", "university management", "college student services"], description: "The terms suggest colleges, universities or higher education." },
+  { number: "410", heading: "Linguistics", keywords: ["linguistics", "linguistic theory", "human language", "historical linguistics", "sociolinguistics", "applied linguistics", "origins of spoken language", "origin of human language", "the scientific study of languages", "comparative linguistics"], description: "The terms suggest the scientific study of language." },
   { number: "420", heading: "English language", keywords: ["english language", "learning english", "english vocabulary", "english linguistics"], description: "The terms suggest the English language. Literature in English belongs to a different area." },
-  { number: "519.5", heading: "Statistical mathematics", keywords: ["statistics", "statistical analysis", "probability theory", "regression analysis", "statistical hypothesis testing", "hypothesis testing in statistics"], description: "The terms suggest statistical methods or probability." },
+  { number: "519.5", heading: "Statistical mathematics", keywords: ["statistics", "statistical analysis", "probability theory", "regression analysis", "statistical hypothesis testing", "hypothesis testing in statistics", "mathematical statistics"], description: "The terms suggest statistical methods or probability." },
   { number: "550", heading: "Earth sciences", keywords: ["geology", "earth science", "geophysics", "mineralogy"], description: "The terms suggest geology or the study of the Earth." },
   { number: "560", heading: "Paleontology", keywords: ["paleontology", "palaeontology", "fossils", "prehistoric life"], description: "The terms suggest fossils and prehistoric life." },
   { number: "580", heading: "Plants", keywords: ["botany", "plant science", "plant biology", "plants", "plant classification", "classification of plants"], description: "The terms suggest botany or the study of plants." },
   { number: "612", heading: "Human physiology", keywords: ["human physiology", "anatomy and physiology", "functioning of the human body", "how the human body functions"], description: "The terms suggest the structure or functioning of the human body." },
-  { number: "615", heading: "Pharmacology & therapeutics", keywords: ["pharmacology", "pharmacy", "pharmaceutical chemistry", "drug therapy", "medicinal drugs", "how medicines work", "drug action"], description: "The terms suggest medicines, pharmacology or therapeutic use of drugs." },
+  { number: "615", heading: "Pharmacology & therapeutics", keywords: ["pharmacology", "pharmacy", "pharmaceutical chemistry", "drug therapy", "medicinal drugs", "how medicines work", "drug action", "medical pharmacology"], description: "The terms suggest medicines, pharmacology or therapeutic use of drugs." },
   { number: "641", heading: "Food & drink", keywords: ["food science", "food studies"], description: "The terms suggest food, nutrition or food science." },
   { number: "658.4", heading: "Executive management", keywords: ["strategic management", "project management", "operations management", "quality management"], description: "The terms suggest organisational strategy, operations or executive management." },
   { number: "741.5", heading: "Comics & graphic novels", keywords: ["comics", "comic books", "graphic novels", "manga"], description: "The terms suggest comics or graphic storytelling; fiction and national-literature treatment may vary." },
@@ -155,7 +155,7 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
   const isbn = book.isbn ? '<span class="meta-chip">ISBN: ' + escapeHtml(book.isbn) + '</span>' : "";
   const language = book.language ? '<span class="meta-chip">Language: ' + escapeHtml(book.language) + '</span>' : "";
   const contextMeta = [book.workTypeLabel, book.audienceLabel, book.approachLabel].filter(Boolean).map(value => '<span class="meta-chip">' + escapeHtml(value) + '</span>').join("");
-  const confidenceLabel = options.selectedTopic ? "Selected topic" : sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
+  const confidenceLabel = best.historical ? "Historical reference · DDC 19" : options.selectedTopic ? "Selected topic" : sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
   const alternativeHtml = alternatives.length
     ? '<div class="result-divider"></div><h3 class="result-subtitle">Other possible subject areas</h3><ul class="alternatives">' +
       alternatives.map(item => '<li><span>' + escapeHtml(item.heading) + '</span><strong>' + escapeHtml(item.number) + '</strong></li>').join("") + '</ul>'
@@ -165,6 +165,10 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     ? '<div class="result-divider"></div><h3 class="result-subtitle">OCLC Dewey Summaries (DDC 22)</h3><ul class="alternatives">' +
       summaryMatches.map(item => '<li><span>' + escapeHtml(item.heading) + '</span><strong>' + escapeHtml(item.number) + '</strong></li>').join("") + '</ul>'
     : "";
+  const historicalHtml = options.historicalMatches?.length
+    ? '<div class="result-divider"></div><h3 class="result-subtitle">Historical references · DDC 19 (1979)</h3><p class="result-reason">These older-edition matches may differ from current DDC. Check the cited schedule before use.</p><ul class="alternatives">' +
+      options.historicalMatches.slice(0, 6).map(item => '<li><span>' + escapeHtml(item.heading) + '<br><small>' + escapeHtml(item.sources.map(source => 'Vol. ' + source.volume + ', PDF p. ' + source.page).join('; ')) + '</small></span><strong>' + escapeHtml(item.number) + '</strong></li>').join('') + '</ul>'
+    : '';
   results.innerHTML = '<article class="result-card">' +
     '<div class="result-top"><span class="result-label">Preliminary DDC suggestion</span><span class="confidence">' + confidenceLabel + '</span></div>' +
     '<div class="result-number-row"><div class="ddc-number">' + escapeHtml(best.number) + '</div><button class="copy-button" type="button" id="copy-number">Copy DDC number</button></div>' +
@@ -173,9 +177,9 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     (best.sourceUrl ? '<p class="result-reason"><a href="' + escapeHtml(best.sourceUrl) + '" target="_blank" rel="noopener noreferrer">View the library catalogue record</a></p>' : "") + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") +
     '<div class="result-meta">' + title + author + language + subject + isbn + contextMeta + '</div>' +
     '<details class="result-evidence"><summary>Why this was suggested</summary>' +
-    '<p class="result-reason">Matched guide terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.</p>' +
+    '<p class="result-reason">Matched guide terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. ' + (best.historical ? 'Your complete subject phrase matched the historical DDC 19 reference index. The edition and source PDF pages are cited above.' : 'The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.') + '</p>' +
     '<p class="result-reason"><strong>Classification context:</strong> DDC classification depends on the work’s subject, disciplinary focus and, where relevant, its approach or form. A title alone is not enough to settle the number.</p>' +
-    '</details>' + alternativeHtml + summaryHtml +
+    '</details>' + alternativeHtml + summaryHtml + historicalHtml +
     '<div class="decision-box"><h3 class="result-subtitle">Record your cataloguing decision</h3><p class="result-reason">Choose the number you decide to use after checking the book and your authorised DDC source.</p><label class="decision-label" for="decision-number">Final number selected</label><select id="decision-number">' + ranked.slice(0, 4).map(item => '<option value="' + escapeHtml(item.number) + '">' + escapeHtml(item.number + ' — ' + item.heading) + '</option>').join("") + '</select><label class="decision-label" for="decision-note">Cataloguer’s note <span>(optional)</span></label><textarea id="decision-note" rows="2" maxlength="500" placeholder="Why did you choose this number? Note local policy or edition details…"></textarea><button class="copy-button decision-save" type="button" id="save-decision">Save decision on this device</button><p class="field-hint">Saved locally in this browser only. No account or cloud storage.</p></div>' +
     '<div class="result-actions"><button class="copy-button" type="button" id="new-search">New search</button><button class="copy-button" type="button" id="copy-summary">Copy result summary</button></div>' +
     '<p class="result-caveat">Please verify this suggestion using an authorised DDC schedule and the actual content of the book. The tool may miss context, genre, audience and special classification instructions.</p>' +
@@ -290,6 +294,21 @@ function renderRelatedTopics(book, topics) {
 }
 
 let deweySummariesPromise;
+let historicalIndexPromise;
+let historicalIndexEntries = [];
+function loadHistoricalIndex() {
+  if (!historicalIndexPromise) {
+    historicalIndexPromise = fetch('./docs/ddc19-subject-index.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Historical reference index unavailable');
+        return response.json();
+      })
+      .then(data => historicalIndexEntries = Array.isArray(data.entries) ? data.entries : [])
+      .catch(() => { historicalIndexPromise = undefined; return []; });
+  }
+  return historicalIndexPromise;
+}
+
 function loadDeweySummaries() {
   if (!deweySummariesPromise) {
     deweySummariesPromise = fetch("./docs/deweysummaries.md")
@@ -768,6 +787,7 @@ async function processBatch() {
   };
   const resultsList = [];
   try {
+    await loadHistoricalIndex();
     for (let index = 0; index < books.length; index++) {
       const book = books[index];
       titleInput.value = book.title;
@@ -783,9 +803,10 @@ async function processBatch() {
       const heading = document.querySelector("#results .ddc-heading")?.textContent.trim() || "";
       const alternatives = [...document.querySelectorAll("#results .alternatives li strong")].map(node => node.textContent.trim());
       const noMatch = Boolean(document.querySelector("#results .empty-state"));
+      const historical = document.querySelector("#results .confidence")?.textContent.includes("Historical reference");
       resultsList.push({
         ...book, number, heading, alternatives,
-        status: number ? "Preliminary suggestion — review required" : noMatch ? "No local match" : "Review needed"
+        status: historical ? "Historical DDC 19 reference — verify current schedule" : number ? "Preliminary suggestion — review required" : noMatch ? "No local match" : "Review needed"
       });
       status.textContent = "Processed " + (index + 1) + " of " + books.length + " books…";
       if (index < books.length - 1) await new Promise(resolve => setTimeout(resolve, 0));
@@ -1142,8 +1163,20 @@ form.addEventListener("submit", async event => {
   }
 
   const ranked = DDCClassification.rankRules(SUBJECT_RULES, classificationInput);
-  const summaries = book.subject && !window.ddcBatchMode ? await loadDeweySummaries() : [];
+  let summaries = [], historicalIndex = historicalIndexEntries;
+  if (!window.ddcBatchMode) {
+    [summaries, historicalIndex] = await Promise.all([
+      book.subject ? loadDeweySummaries() : [],
+      book.subject ? loadHistoricalIndex() : []
+    ]);
+  }
+  const historicalMatches = DDCHistorical.search(historicalIndex, book.subject);
   const summaryMatches = DDCClassification.rankSummaryRules(summaries, book.subject).slice(0, 3);
+  if (!ranked.length && historicalMatches.length &&
+      !summaryMatches.some(rule => DDCClassification.normalize(rule.heading) === DDCClassification.normalize(book.subject))) {
+    renderResults(book, historicalMatches);
+    return;
+  }
   if (!ranked.length && !summaryMatches.length && window.ddcBatchMode) {
     renderEmpty("No local match", "Review this subject.");
     return;
@@ -1162,7 +1195,8 @@ form.addEventListener("submit", async event => {
     }
   }
   renderResults(book, ranked.length ? ranked : summaryMatches, "", {
-    summaryMatches: ranked.length ? summaryMatches : []
+    summaryMatches: ranked.length ? summaryMatches : [],
+    historicalMatches
   });
   if (!window.ddcBatchMode) {
     suggestByMeaning(book, [...SUBJECT_RULES, ...summaries], [...ranked, ...summaryMatches]);

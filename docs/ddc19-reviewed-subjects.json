@@ -1,0 +1,19 @@
+{
+  "edition": 19,
+  "entries": [
+    {
+      "number": "347.072",
+      "heading": "Pretrial procedure (general law)",
+      "aliases": ["pretrial procedure", "pleadings", "pleading", "civil pleadings"],
+      "sources": [{"volume": 2, "page": 198}, {"volume": 3, "page": 838}, {"volume": 3, "page": 866}],
+      "verification": "Manually checked: the schedule includes pleading; the relative index redirects Pleadings to Pretrial procedure and lists the general-works number. Jurisdiction-specific number building is excluded."
+    },
+    {
+      "number": "345.072",
+      "heading": "Pretrial procedure (criminal law)",
+      "aliases": ["criminal pretrial procedure", "criminal pleadings"],
+      "sources": [{"volume": 2, "page": 189}, {"volume": 3, "page": 866}],
+      "verification": "Manually checked: the criminal-law schedule includes pleadings in pretrial procedure; the relative index confirms this criminal-law number."
+    }
+  ]
+}

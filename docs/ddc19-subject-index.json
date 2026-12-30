@@ -1,0 +1,2034 @@
+{
+  "edition": 19,
+  "year": 1979,
+  "historical": true,
+  "sources": [
+    "DDC 19th edition vol 2.pdf",
+    "DDC 19th edition vol 3.pdf"
+  ],
+  "ocrPagesProcessed": 1225,
+  "ocrPagesTotal": 1225,
+  "automaticallyCorroboratedEntries": 141,
+  "manuallyReviewedEntries": 2,
+  "method": "Subject and identical number corroborated in both supplied volumes. Tesseract: confidence >= 88 per word, contextual child labels excluded unless the full caption matches. Windows OCR (no confidence exposed): verbatim caption unique to one number in the extracted schedule. Not a current DDC authority.",
+  "entries": [
+    {
+      "number": "001.53",
+      "heading": "Cybernetics",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 9
+        },
+        {
+          "volume": 3,
+          "page": 288
+        }
+      ]
+    },
+    {
+      "number": "001.93",
+      "heading": "Curiosities",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 11
+        },
+        {
+          "volume": 3,
+          "page": 285
+        }
+      ]
+    },
+    {
+      "number": "001.94",
+      "heading": "Mysteries",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 11
+        },
+        {
+          "volume": 3,
+          "page": 718
+        }
+      ]
+    },
+    {
+      "number": "027.2",
+      "heading": "Proprietary libraries",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 23
+        },
+        {
+          "volume": 3,
+          "page": 880
+        }
+      ]
+    },
+    {
+      "number": "152.3224",
+      "heading": "Conditioned reflexes",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 41
+        },
+        {
+          "volume": 3,
+          "page": 248
+        }
+      ]
+    },
+    {
+      "number": "154.772",
+      "heading": "Trance phenomena",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 44
+        },
+        {
+          "volume": 3,
+          "page": 1128
+        }
+      ]
+    },
+    {
+      "number": "154.774",
+      "heading": "Posthypnotic phenomena",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 44
+        },
+        {
+          "volume": 3,
+          "page": 855
+        }
+      ]
+    },
+    {
+      "number": "155.24",
+      "heading": "Adaptability",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 44
+        },
+        {
+          "volume": 3,
+          "page": 26
+        }
+      ]
+    },
+    {
+      "number": "155.446",
+      "heading": "Institutionalized children",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 45
+        },
+        {
+          "volume": 3,
+          "page": 543
+        }
+      ]
+    },
+    {
+      "number": "181.44",
+      "heading": "Vaisheshika",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 52
+        },
+        {
+          "volume": 3,
+          "page": 1164
+        }
+      ]
+    },
+    {
+      "number": "255.38",
+      "heading": "Third Order Regular",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 76
+        },
+        {
+          "volume": 3,
+          "page": 1113
+        }
+      ]
+    },
+    {
+      "number": "267.15",
+      "heading": "Salvation Army",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 83
+        },
+        {
+          "volume": 3,
+          "page": 973
+        }
+      ]
+    },
+    {
+      "number": "294.3824",
+      "heading": "Abhidhammapitaka",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 97
+        },
+        {
+          "volume": 3,
+          "page": 14
+        }
+      ]
+    },
+    {
+      "number": "330",
+      "heading": "Economics",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 128
+        },
+        {
+          "volume": 3,
+          "page": 344
+        }
+      ]
+    },
+    {
+      "number": "334",
+      "heading": "Cooperatives",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 150
+        },
+        {
+          "volume": 3,
+          "page": 263
+        }
+      ]
+    },
+    {
+      "number": "343.0126",
+      "heading": "Conscientious objectors",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 178
+        },
+        {
+          "volume": 3,
+          "page": 253
+        }
+      ]
+    },
+    {
+      "number": "345.072",
+      "heading": "Pretrial procedure (criminal law)",
+      "aliases": [
+        "criminal pretrial procedure",
+        "criminal pleadings"
+      ],
+      "sources": [
+        {
+          "volume": 2,
+          "page": 189
+        },
+        {
+          "volume": 3,
+          "page": 866
+        }
+      ],
+      "verification": "Manually checked: the criminal-law schedule includes pleadings in pretrial procedure; the relative index confirms this criminal-law number."
+    },
+    {
+      "number": "346.018",
+      "heading": "Guardian and ward",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 192
+        },
+        {
+          "volume": 3,
+          "page": 475
+        }
+      ]
+    },
+    {
+      "number": "346.038",
+      "heading": "Strict liability",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 193
+        },
+        {
+          "volume": 3,
+          "page": 1065
+        }
+      ]
+    },
+    {
+      "number": "346.0437",
+      "heading": "Real-estate business",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 193
+        },
+        {
+          "volume": 3,
+          "page": 915
+        }
+      ]
+    },
+    {
+      "number": "347.072",
+      "heading": "Pretrial procedure (general law)",
+      "aliases": [
+        "pretrial procedure",
+        "pleadings",
+        "pleading",
+        "civil pleadings"
+      ],
+      "sources": [
+        {
+          "volume": 2,
+          "page": 198
+        },
+        {
+          "volume": 3,
+          "page": 838
+        },
+        {
+          "volume": 3,
+          "page": 866
+        }
+      ],
+      "verification": "Manually checked: the schedule includes pleading; the relative index redirects Pleadings to Pretrial procedure and lists the general-works number. Jurisdiction-specific number building is excluded."
+    },
+    {
+      "number": "363.2",
+      "heading": "Police services",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 249
+        },
+        {
+          "volume": 3,
+          "page": 843
+        }
+      ]
+    },
+    {
+      "number": "364.6",
+      "heading": "Penology",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 256
+        },
+        {
+          "volume": 3,
+          "page": 803
+        }
+      ]
+    },
+    {
+      "number": "368.23",
+      "heading": "Inland marine insurance",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 259
+        },
+        {
+          "volume": 3,
+          "page": 540
+        }
+      ]
+    },
+    {
+      "number": "368.5",
+      "heading": "Liability insurance",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 260
+        },
+        {
+          "volume": 3,
+          "page": 609
+        }
+      ]
+    },
+    {
+      "number": "369.1862",
+      "heading": "Amvets",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 261
+        },
+        {
+          "volume": 3,
+          "page": 60
+        }
+      ]
+    },
+    {
+      "number": "369.1863",
+      "heading": "Disabled American Veterans",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 261
+        },
+        {
+          "volume": 3,
+          "page": 317
+        }
+      ]
+    },
+    {
+      "number": "369.43",
+      "heading": "Boy Scouts",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 261
+        },
+        {
+          "volume": 3,
+          "page": 148
+        }
+      ]
+    },
+    {
+      "number": "370.733",
+      "heading": "Practice teaching",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 263
+        },
+        {
+          "volume": 3,
+          "page": 859
+        }
+      ]
+    },
+    {
+      "number": "371.1412",
+      "heading": "Teaching load",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 265
+        },
+        {
+          "volume": 3,
+          "page": 1096
+        }
+      ]
+    },
+    {
+      "number": "371.14122",
+      "heading": "Substitute teaching",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 265
+        },
+        {
+          "volume": 3,
+          "page": 1070
+        }
+      ]
+    },
+    {
+      "number": "371.148",
+      "heading": "Team teaching",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 265
+        },
+        {
+          "volume": 3,
+          "page": 1096
+        }
+      ]
+    },
+    {
+      "number": "372",
+      "heading": "Elementary education",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 272
+        },
+        {
+          "volume": 3,
+          "page": 358
+        }
+      ]
+    },
+    {
+      "number": "372.216",
+      "heading": "Nursery schools",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 273
+        },
+        {
+          "volume": 3,
+          "page": 750
+        }
+      ]
+    },
+    {
+      "number": "410",
+      "heading": "Linguistics",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 307
+        },
+        {
+          "volume": 3,
+          "page": 617
+        }
+      ]
+    },
+    {
+      "number": "412",
+      "heading": "Etymology",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 307
+        },
+        {
+          "volume": 3,
+          "page": 377
+        }
+      ]
+    },
+    {
+      "number": "413",
+      "heading": "Polyglot dictionaries",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 307
+        },
+        {
+          "volume": 3,
+          "page": 847
+        }
+      ]
+    },
+    {
+      "number": "511.62",
+      "heading": "Enumeration",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 318
+        },
+        {
+          "volume": 3,
+          "page": 368
+        }
+      ]
+    },
+    {
+      "number": "512",
+      "heading": "Algebra",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 318
+        },
+        {
+          "volume": 3,
+          "page": 48
+        }
+      ]
+    },
+    {
+      "number": "515.43",
+      "heading": "Integral calculus",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 322
+        },
+        {
+          "volume": 3,
+          "page": 545
+        }
+      ]
+    },
+    {
+      "number": "515.52",
+      "heading": "Eulerian integrals",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 322
+        },
+        {
+          "volume": 3,
+          "page": 378
+        }
+      ]
+    },
+    {
+      "number": "515.54",
+      "heading": "Mathieu functions",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 322
+        },
+        {
+          "volume": 3,
+          "page": 658
+        }
+      ]
+    },
+    {
+      "number": "516.5",
+      "heading": "Projective geometry",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 325
+        },
+        {
+          "volume": 3,
+          "page": 877
+        }
+      ]
+    },
+    {
+      "number": "519.703",
+      "heading": "Multistage programming",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 326
+        },
+        {
+          "volume": 3,
+          "page": 712
+        }
+      ]
+    },
+    {
+      "number": "519.77",
+      "heading": "Integer programming",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 326
+        },
+        {
+          "volume": 3,
+          "page": 545
+        }
+      ]
+    },
+    {
+      "number": "519.82",
+      "heading": "Queuing",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 326
+        },
+        {
+          "volume": 3,
+          "page": 899
+        }
+      ]
+    },
+    {
+      "number": "526.981",
+      "heading": "Contour surveying",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 333
+        },
+        {
+          "volume": 3,
+          "page": 258
+        }
+      ]
+    },
+    {
+      "number": "529.7",
+      "heading": "Horology",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 333
+        },
+        {
+          "volume": 3,
+          "page": 511
+        }
+      ]
+    },
+    {
+      "number": "546.213",
+      "heading": "Tritium",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 353
+        },
+        {
+          "volume": 3,
+          "page": 1138
+        }
+      ]
+    },
+    {
+      "number": "546.432",
+      "heading": "Neptunium",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 354
+        },
+        {
+          "volume": 3,
+          "page": 730
+        }
+      ]
+    },
+    {
+      "number": "546.434",
+      "heading": "Plutonium",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 354
+        },
+        {
+          "volume": 3,
+          "page": 840
+        }
+      ]
+    },
+    {
+      "number": "546.44",
+      "heading": "Transuranium elements",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 354
+        },
+        {
+          "volume": 3,
+          "page": 1133
+        }
+      ]
+    },
+    {
+      "number": "546.543",
+      "heading": "Technetium",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 355
+        },
+        {
+          "volume": 3,
+          "page": 1096
+        }
+      ]
+    },
+    {
+      "number": "548",
+      "heading": "Crystallography",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 360
+        },
+        {
+          "volume": 3,
+          "page": 283
+        }
+      ]
+    },
+    {
+      "number": "551.46",
+      "heading": "Oceanography",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 365
+        },
+        {
+          "volume": 3,
+          "page": 755
+        }
+      ]
+    },
+    {
+      "number": "551.57",
+      "heading": "Hydrometeorology",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 368
+        },
+        {
+          "volume": 3,
+          "page": 519
+        }
+      ]
+    },
+    {
+      "number": "551.72",
+      "heading": "Paleozoic era",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 370
+        },
+        {
+          "volume": 3,
+          "page": 782
+        }
+      ]
+    },
+    {
+      "number": "553.512",
+      "heading": "Marbles",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 373
+        },
+        {
+          "volume": 3,
+          "page": 649
+        }
+      ]
+    },
+    {
+      "number": "553.54",
+      "heading": "Slates",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 373
+        },
+        {
+          "volume": 3,
+          "page": 1021
+        }
+      ]
+    },
+    {
+      "number": "553.6",
+      "heading": "Earthy materials",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 373
+        },
+        {
+          "volume": 3,
+          "page": 340
+        }
+      ]
+    },
+    {
+      "number": "553.61",
+      "heading": "Clays",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 373
+        },
+        {
+          "volume": 3,
+          "page": 221
+        }
+      ]
+    },
+    {
+      "number": "553.636",
+      "heading": "Potash salts",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 373
+        },
+        {
+          "volume": 3,
+          "page": 855
+        }
+      ]
+    },
+    {
+      "number": "553.678",
+      "heading": "Vermiculite",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 373
+        },
+        {
+          "volume": 3,
+          "page": 1172
+        }
+      ]
+    },
+    {
+      "number": "553.68",
+      "heading": "Cementing materials",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 373
+        },
+        {
+          "volume": 3,
+          "page": 191
+        }
+      ]
+    },
+    {
+      "number": "567.97",
+      "heading": "Archosauria",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 379
+        },
+        {
+          "volume": 3,
+          "page": 81
+        }
+      ]
+    },
+    {
+      "number": "583.115",
+      "heading": "Annonales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 394
+        },
+        {
+          "volume": 3,
+          "page": 68
+        }
+      ]
+    },
+    {
+      "number": "583.117",
+      "heading": "Berberidales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 394
+        },
+        {
+          "volume": 3,
+          "page": 124
+        }
+      ]
+    },
+    {
+      "number": "583.131",
+      "heading": "Capparidales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 394
+        },
+        {
+          "volume": 3,
+          "page": 177
+        }
+      ]
+    },
+    {
+      "number": "583.138",
+      "heading": "Bixales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 394
+        },
+        {
+          "volume": 3,
+          "page": 134
+        }
+      ]
+    },
+    {
+      "number": "583.397",
+      "heading": "Cunoniales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 395
+        },
+        {
+          "volume": 3,
+          "page": 285
+        }
+      ]
+    },
+    {
+      "number": "583.42",
+      "heading": "Myrtales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 396
+        },
+        {
+          "volume": 3,
+          "page": 718
+        }
+      ]
+    },
+    {
+      "number": "583.47",
+      "heading": "Cactales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 396
+        },
+        {
+          "volume": 3,
+          "page": 167
+        }
+      ]
+    },
+    {
+      "number": "583.57",
+      "heading": "Campanales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 396
+        },
+        {
+          "volume": 3,
+          "page": 172
+        }
+      ]
+    },
+    {
+      "number": "583.94",
+      "heading": "Santalales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 398
+        },
+        {
+          "volume": 3,
+          "page": 977
+        }
+      ]
+    },
+    {
+      "number": "584.22",
+      "heading": "Bromeliales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 398
+        },
+        {
+          "volume": 3,
+          "page": 155
+        }
+      ]
+    },
+    {
+      "number": "584.43",
+      "heading": "Agavales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 399
+        },
+        {
+          "volume": 3,
+          "page": 35
+        }
+      ]
+    },
+    {
+      "number": "584.64",
+      "heading": "Arales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 399
+        },
+        {
+          "volume": 3,
+          "page": 79
+        }
+      ]
+    },
+    {
+      "number": "584.721",
+      "heading": "Alismatales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 399
+        },
+        {
+          "volume": 3,
+          "page": 49
+        }
+      ]
+    },
+    {
+      "number": "584.73",
+      "heading": "Butomales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 399
+        },
+        {
+          "volume": 3,
+          "page": 164
+        }
+      ]
+    },
+    {
+      "number": "584.742",
+      "heading": "Potamogetonales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 399
+        },
+        {
+          "volume": 3,
+          "page": 855
+        }
+      ]
+    },
+    {
+      "number": "584.81",
+      "heading": "Eriocaulales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 399
+        },
+        {
+          "volume": 3,
+          "page": 372
+        }
+      ]
+    },
+    {
+      "number": "588",
+      "heading": "Bryophyta",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 400
+        },
+        {
+          "volume": 3,
+          "page": 157
+        }
+      ]
+    },
+    {
+      "number": "589.487",
+      "heading": "Chrysophyceae",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 402
+        },
+        {
+          "volume": 3,
+          "page": 213
+        }
+      ]
+    },
+    {
+      "number": "589.92",
+      "heading": "Actinomycetales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 402
+        },
+        {
+          "volume": 3,
+          "page": 25
+        }
+      ]
+    },
+    {
+      "number": "589.95",
+      "heading": "Eubacteriales",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 402
+        },
+        {
+          "volume": 3,
+          "page": 377
+        }
+      ]
+    },
+    {
+      "number": "593.115",
+      "heading": "Mycetozoa",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 406
+        },
+        {
+          "volume": 3,
+          "page": 717
+        }
+      ]
+    },
+    {
+      "number": "593.17",
+      "heading": "Ciliophora",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 406
+        },
+        {
+          "volume": 3,
+          "page": 214
+        }
+      ]
+    },
+    {
+      "number": "593.172",
+      "heading": "Ciliata",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 406
+        },
+        {
+          "volume": 3,
+          "page": 214
+        }
+      ]
+    },
+    {
+      "number": "593.46",
+      "heading": "Demospongiae",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 406
+        },
+        {
+          "volume": 3,
+          "page": 300
+        }
+      ]
+    },
+    {
+      "number": "593.95",
+      "heading": "Echinoidea",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 407
+        },
+        {
+          "volume": 3,
+          "page": 343
+        }
+      ]
+    },
+    {
+      "number": "595.7648",
+      "heading": "Cerambycoidea",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 411
+        },
+        {
+          "volume": 3,
+          "page": 193
+        }
+      ]
+    },
+    {
+      "number": "596",
+      "heading": "Chordata",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 411
+        },
+        {
+          "volume": 3,
+          "page": 211
+        }
+      ]
+    },
+    {
+      "number": "597.83",
+      "heading": "Amphicoela",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 413
+        },
+        {
+          "volume": 3,
+          "page": 59
+        }
+      ]
+    },
+    {
+      "number": "597.85",
+      "heading": "Anomocoela",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 413
+        },
+        {
+          "volume": 3,
+          "page": 68
+        }
+      ]
+    },
+    {
+      "number": "597.87",
+      "heading": "Procoela",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 414
+        },
+        {
+          "volume": 3,
+          "page": 873
+        }
+      ]
+    },
+    {
+      "number": "598.34",
+      "heading": "Ciconiiformes",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 415
+        },
+        {
+          "volume": 3,
+          "page": 214
+        }
+      ]
+    },
+    {
+      "number": "598.916",
+      "heading": "Accipitridae",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 417
+        },
+        {
+          "volume": 3,
+          "page": 21
+        }
+      ]
+    },
+    {
+      "number": "598.99",
+      "heading": "Caprimulgiformes",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 417
+        },
+        {
+          "volume": 3,
+          "page": 177
+        }
+      ]
+    },
+    {
+      "number": "610.730693",
+      "heading": "Practical nurses and nursing",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 421
+        },
+        {
+          "volume": 3,
+          "page": 859
+        }
+      ]
+    },
+    {
+      "number": "615.4",
+      "heading": "Practical pharmacy",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 437
+        },
+        {
+          "volume": 3,
+          "page": 859
+        }
+      ]
+    },
+    {
+      "number": "615.831",
+      "heading": "Phototherapy",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 439
+        },
+        {
+          "volume": 3,
+          "page": 822
+        }
+      ]
+    },
+    {
+      "number": "615.8314",
+      "heading": "Heliotherapy",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 439
+        },
+        {
+          "volume": 3,
+          "page": 494
+        }
+      ]
+    },
+    {
+      "number": "615.832",
+      "heading": "Thermotherapy",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 439
+        },
+        {
+          "volume": 3,
+          "page": 1112
+        }
+      ]
+    },
+    {
+      "number": "615.834",
+      "heading": "Climatotherapy",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 439
+        },
+        {
+          "volume": 3,
+          "page": 223
+        }
+      ]
+    },
+    {
+      "number": "616.043",
+      "heading": "Congenital diseases",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 441
+        },
+        {
+          "volume": 3,
+          "page": 251
+        }
+      ]
+    },
+    {
+      "number": "616.153",
+      "heading": "Polycythemias",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 443
+        },
+        {
+          "volume": 3,
+          "page": 847
+        }
+      ]
+    },
+    {
+      "number": "616.244",
+      "heading": "Pneumoconiosis",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 444
+        },
+        {
+          "volume": 3,
+          "page": 841
+        }
+      ]
+    },
+    {
+      "number": "616.245",
+      "heading": "Necropneumonia",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 444
+        },
+        {
+          "volume": 3,
+          "page": 727
+        }
+      ]
+    },
+    {
+      "number": "616.3423",
+      "heading": "Malabsorption",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 445
+        },
+        {
+          "volume": 3,
+          "page": 641
+        }
+      ]
+    },
+    {
+      "number": "616.3427",
+      "heading": "Diarrhea",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 445
+        },
+        {
+          "volume": 3,
+          "page": 309
+        }
+      ]
+    },
+    {
+      "number": "616.3433",
+      "heading": "Duodenal ulcers",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 445
+        },
+        {
+          "volume": 3,
+          "page": 335
+        }
+      ]
+    },
+    {
+      "number": "616.344",
+      "heading": "Enteritis",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 445
+        },
+        {
+          "volume": 3,
+          "page": 367
+        }
+      ]
+    },
+    {
+      "number": "616.3445",
+      "heading": "Ileitis",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 445
+        },
+        {
+          "volume": 3,
+          "page": 525
+        }
+      ]
+    },
+    {
+      "number": "616.394",
+      "heading": "Scurvy",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 445
+        },
+        {
+          "volume": 3,
+          "page": 988
+        }
+      ]
+    },
+    {
+      "number": "616.612",
+      "heading": "Nephritis",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 446
+        },
+        {
+          "volume": 3,
+          "page": 730
+        }
+      ]
+    },
+    {
+      "number": "616.722",
+      "heading": "Arthritis",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 447
+        },
+        {
+          "volume": 3,
+          "page": 86
+        }
+      ]
+    },
+    {
+      "number": "616.723",
+      "heading": "Rheumatism",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 447
+        },
+        {
+          "volume": 3,
+          "page": 945
+        }
+      ]
+    },
+    {
+      "number": "616.743",
+      "heading": "Myositis",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 447
+        },
+        {
+          "volume": 3,
+          "page": 718
+        }
+      ]
+    },
+    {
+      "number": "616.81",
+      "heading": "Cerebrovascular diseases",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 448
+        },
+        {
+          "volume": 3,
+          "page": 194
+        }
+      ]
+    },
+    {
+      "number": "616.851",
+      "heading": "Chorea",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 448
+        },
+        {
+          "volume": 3,
+          "page": 211
+        }
+      ]
+    },
+    {
+      "number": "616.852",
+      "heading": "Neuroses",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 448
+        },
+        {
+          "volume": 3,
+          "page": 1134
+        }
+      ]
+    },
+    {
+      "number": "616.9313",
+      "heading": "Diphtheria",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 451
+        },
+        {
+          "volume": 3,
+          "page": 314
+        }
+      ]
+    },
+    {
+      "number": "616.932",
+      "heading": "Asiatic cholera",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 451
+        },
+        {
+          "volume": 3,
+          "page": 90
+        }
+      ]
+    },
+    {
+      "number": "616.9362",
+      "heading": "Malaria",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 452
+        },
+        {
+          "volume": 3,
+          "page": 642
+        }
+      ]
+    },
+    {
+      "number": "616.978",
+      "heading": "Autoimmune diseases",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 453
+        },
+        {
+          "volume": 3,
+          "page": 100
+        }
+      ]
+    },
+    {
+      "number": "617.69",
+      "heading": "Prosthetic dentistry",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 459
+        },
+        {
+          "volume": 3,
+          "page": 881
+        }
+      ]
+    },
+    {
+      "number": "617.773",
+      "heading": "Conjunctivitis",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 460
+        },
+        {
+          "volume": 3,
+          "page": 252
+        }
+      ]
+    },
+    {
+      "number": "618.88",
+      "heading": "Surgical abortion",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 464
+        },
+        {
+          "volume": 3,
+          "page": 1080
+        }
+      ]
+    },
+    {
+      "number": "618.97",
+      "heading": "Geriatrics",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 464
+        },
+        {
+          "volume": 3,
+          "page": 454
+        }
+      ]
+    },
+    {
+      "number": "623.8203",
+      "heading": "Sailing craft",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 496
+        },
+        {
+          "volume": 3,
+          "page": 969
+        }
+      ]
+    },
+    {
+      "number": "623.8252",
+      "heading": "Battleships",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 497
+        },
+        {
+          "volume": 3,
+          "page": 117
+        }
+      ]
+    },
+    {
+      "number": "641.21",
+      "heading": "Alcoholic beverages",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 548
+        },
+        {
+          "volume": 3,
+          "page": 46
+        }
+      ]
+    },
+    {
+      "number": "641.5784",
+      "heading": "Barbecue cookery",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 551
+        },
+        {
+          "volume": 3,
+          "page": 112
+        }
+      ]
+    },
+    {
+      "number": "646.3",
+      "heading": "Clothing",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 555
+        },
+        {
+          "volume": 3,
+          "page": 224
+        }
+      ]
+    },
+    {
+      "number": "657.47",
+      "heading": "Fiduciary accounting",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 563
+        },
+        {
+          "volume": 3,
+          "page": 404
+        }
+      ]
+    },
+    {
+      "number": "658.43",
+      "heading": "Middle management",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 572
+        },
+        {
+          "volume": 3,
+          "page": 682
+        }
+      ]
+    },
+    {
+      "number": "659.15",
+      "heading": "Display advertising",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 577
+        },
+        {
+          "volume": 3,
+          "page": 321
+        }
+      ]
+    },
+    {
+      "number": "720",
+      "heading": "Architecture",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 626
+        },
+        {
+          "volume": 3,
+          "page": 81
+        }
+      ]
+    },
+    {
+      "number": "721",
+      "heading": "Architectural construction",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 627
+        },
+        {
+          "volume": 3,
+          "page": 80
+        }
+      ]
+    },
+    {
+      "number": "784.949",
+      "heading": "Whistling",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 677
+        },
+        {
+          "volume": 3,
+          "page": 1202
+        }
+      ]
+    },
+    {
+      "number": "785.6",
+      "heading": "Concertos",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 679
+        },
+        {
+          "volume": 3,
+          "page": 247
+        }
+      ]
+    },
+    {
+      "number": "929.42",
+      "heading": "Surnames",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 733
+        },
+        {
+          "volume": 3,
+          "page": 1080
+        }
+      ]
+    },
+    {
+      "number": "929.44",
+      "heading": "Forenames",
+      "sources": [
+        {
+          "volume": 2,
+          "page": 733
+        },
+        {
+          "volume": 3,
+          "page": 423
+        }
+      ]
+    }
+  ]
+}
