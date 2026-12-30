@@ -160,6 +160,8 @@
   <script src="ddc-validation.js" defer></script>
   <script src="classification-engine.js" defer></script>
   <script src="historical-search.js" defer></script>
+  <script src="catalogue/subject-search.js" defer></script>
+  <script src="catalogue/subject-ui.js" defer></script>
   <script src="app.js" defer></script>
   <script src="subject-rules-extra.js" defer></script>
   <script src="theme.js"></script>
@@ -220,6 +222,17 @@
               <label for="book-subject">Subject / Topic <span class="required">(required)</span></label>
               <input id="book-subject" name="subject" type="text" required placeholder="e.g. Personal finance" maxlength="300">
             </div>
+            <details class="context-details catalogue-options">
+              <summary>Related books in library catalogues</summary>
+              <div class="context-grid">
+                <label class="catalogue-online-toggle context-wide"><input id="use-catalogue-evidence" type="checkbox" checked> Search online catalogues for related works</label>
+                <div class="field context-wide">
+                  <label for="catalogue-additional-subjects">Additional subjects <span class="optional">Optional</span></label>
+                  <input id="catalogue-additional-subjects" type="text" maxlength="200" placeholder="e.g. dyes; textile printing">
+                  <span class="field-hint">Up to two extra topics, separated by semicolons. Catalogue results must relate to all supplied topics.</span>
+                </div>
+              </div>
+            </details>
             <details class="context-details">
               <summary>ISBN and book details</summary>
               <div class="field-grid">
@@ -372,6 +385,8 @@
         <!-- Live Results Container -->
         <section id="results" class="results-section" aria-live="polite" hidden></section>
       </div>
+
+      <section id="subject-catalogue-results" class="catalogue-subject-results" aria-live="polite" aria-label="Catalogue-backed subject evidence" hidden></section>
 
       <!-- Responsive AdSense placement -->
       <div class="ad-container" role="region" aria-label="Advertisement">

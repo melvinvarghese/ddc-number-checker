@@ -6,6 +6,9 @@
  * This worker never accepts arbitrary target URLs from callers.
  */
 
+import "./subject-search.js";
+
+const subjectClient = globalThis.DDCSubjectCatalogues.createClient();
 const MAX_RESPONSE_BYTES = 1_000_000;
 const MAX_RECORDS_PER_SOURCE = 5;
 const REQUEST_TIMEOUT_MS = 8000;
@@ -179,6 +182,23 @@ export default {
     const allowedOrigins = (env.ALLOWED_ORIGINS || "https://melvinvarghese.github.io").split(",").map(value => value.trim()).filter(Boolean);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin, allowedOrigins) });
     const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/subject-search") {
+      if (origin && !allowedOrigins.includes(origin)) return json({ error: "Origin not allowed." }, 403, origin, allowedOrigins);
+      const subject = url.searchParams.get("subject") || "";
+      try { globalThis.DDCSubjectCatalogues.parseSubjects(subject); }
+      catch (error) { return json({ error: error.message }, 400, origin, allowedOrigins); }
+      const cacheUrl = new URL(request.url);
+      cacheUrl.search = new URLSearchParams({ subject, origin }).toString();
+      const key = new Request(cacheUrl.toString());
+      const cache = globalThis.caches?.default;
+      const cached = cache ? await cache.match(key) : null;
+      if (cached) return cached;
+      const data = await subjectClient.search(subject);
+      const ttl = data.sources.every(source => source.status === "ok") ? 900 : 30;
+      const response = json(data, 200, origin, allowedOrigins, { "Cache-Control": "public, max-age=" + ttl });
+      if (cache) ctx.waitUntil(cache.put(key, response.clone()));
+      return response;
+    }
     if (request.method !== "GET" || url.pathname !== "/search") {
       return json({ error: "Not found", records: [] }, 404, origin, allowedOrigins);
     }

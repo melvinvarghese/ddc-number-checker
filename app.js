@@ -155,7 +155,7 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
   const isbn = book.isbn ? '<span class="meta-chip">ISBN: ' + escapeHtml(book.isbn) + '</span>' : "";
   const language = book.language ? '<span class="meta-chip">Language: ' + escapeHtml(book.language) + '</span>' : "";
   const contextMeta = [book.workTypeLabel, book.audienceLabel, book.approachLabel].filter(Boolean).map(value => '<span class="meta-chip">' + escapeHtml(value) + '</span>').join("");
-  const confidenceLabel = best.historical ? "Historical reference · DDC 19" : options.selectedTopic ? "Selected topic" : sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
+  const confidenceLabel = best.catalogueAnalogy ? "Catalogue analogy · review required" : best.historical ? "Historical reference · DDC 19" : options.selectedTopic ? "Selected topic" : sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
   const alternativeHtml = alternatives.length
     ? '<div class="result-divider"></div><h3 class="result-subtitle">Other possible subject areas</h3><ul class="alternatives">' +
       alternatives.map(item => '<li><span>' + escapeHtml(item.heading) + '</span><strong>' + escapeHtml(item.number) + '</strong></li>').join("") + '</ul>'
@@ -171,13 +171,13 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     : '';
   results.innerHTML = '<article class="result-card">' +
     '<div class="result-top"><span class="result-label">Preliminary DDC suggestion</span><span class="confidence">' + confidenceLabel + '</span></div>' +
-    '<div class="result-number-row"><div class="ddc-number">' + escapeHtml(best.number) + '</div><button class="copy-button" type="button" id="copy-number">Copy DDC number</button></div>' +
+    '<div class="result-number-row"><div class="ddc-number' + (best.number.length > 10 ? ' ddc-number-long' : '') + '">' + escapeHtml(best.number) + '</div><button class="copy-button" type="button" id="copy-number">Copy DDC number</button></div>' +
     '<h2 class="ddc-heading">' + escapeHtml(best.heading) + '</h2>' +
     '<p class="result-description">' + escapeHtml(best.description) + '</p>' +
     (best.sourceUrl ? '<p class="result-reason"><a href="' + escapeHtml(best.sourceUrl) + '" target="_blank" rel="noopener noreferrer">View the library catalogue record</a></p>' : "") + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") +
     '<div class="result-meta">' + title + author + language + subject + isbn + contextMeta + '</div>' +
     '<details class="result-evidence"><summary>Why this was suggested</summary>' +
-    '<p class="result-reason">Matched guide terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. ' + (best.historical ? 'Your complete subject phrase matched the historical DDC 19 reference index. The edition and source PDF pages are cited above.' : 'The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.') + '</p>' +
+    '<p class="result-reason">Matched terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. ' + (best.catalogueAnalogy ? 'The linked catalogue records contain these subjects or title terms. Their assigned numbers are evidence from related works, not an exact identification of your book.' : best.historical ? 'Your complete subject phrase matched the historical DDC 19 reference index. The edition and source PDF pages are cited above.' : 'The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.') + '</p>' +
     '<p class="result-reason"><strong>Classification context:</strong> DDC classification depends on the work’s subject, disciplinary focus and, where relevant, its approach or form. A title alone is not enough to settle the number.</p>' +
     '</details>' + alternativeHtml + summaryHtml + historicalHtml +
     '<div class="decision-box"><h3 class="result-subtitle">Record your cataloguing decision</h3><p class="result-reason">Choose the number you decide to use after checking the book and your authorised DDC source.</p><label class="decision-label" for="decision-number">Final number selected</label><select id="decision-number">' + ranked.slice(0, 4).map(item => '<option value="' + escapeHtml(item.number) + '">' + escapeHtml(item.number + ' — ' + item.heading) + '</option>').join("") + '</select><label class="decision-label" for="decision-note">Cataloguer’s note <span>(optional)</span></label><textarea id="decision-note" rows="2" maxlength="500" placeholder="Why did you choose this number? Note local policy or edition details…"></textarea><button class="copy-button decision-save" type="button" id="save-decision">Save decision on this device</button><p class="field-hint">Saved locally in this browser only. No account or cloud storage.</p></div>' +
@@ -189,6 +189,7 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     form.reset();
     form.querySelectorAll("details").forEach(details => { details.open = false; });
     results.hidden = true;
+    window.DDCSubjectCatalogueUI?.cancel();
     titleInput.focus();
   });
   document.querySelector("#copy-number").addEventListener("click", event => copyText(best.number, event.currentTarget, "DDC number copied"));
@@ -386,6 +387,7 @@ function saveDecision(book, ranked) {
     suggestedNumber: ranked[0].number,
     selectedNumber: selected.number,
     selectedHeading: selected.heading,
+    catalogueEvidence: selected.catalogueEvidence || [],
     note: document.querySelector("#decision-note").value.trim()
   });
   try {
@@ -420,9 +422,9 @@ function renderDecisionHistory() {
 function exportDecisions() {
   const records = readDecisions();
   if (!records.length) return;
-  const columns = ["savedAt","title","author","isbn","language","subject","workType","audience","approach","suggestedNumber","selectedNumber","selectedHeading","note"];
+  const columns = ["savedAt","title","author","isbn","language","subject","workType","audience","approach","suggestedNumber","selectedNumber","selectedHeading","note","catalogueEvidence"];
   const quote = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
-  const csv = [columns.join(","), ...records.map(record => columns.map(key => quote(record[key])).join(","))].join("\r\n");
+  const csv = [columns.join(","), ...records.map(record => columns.map(key => quote(key === "catalogueEvidence" ? JSON.stringify(record.catalogueEvidence || []) : record[key])).join(","))].join("\r\n");
   const blob = new Blob(["﻿", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -921,6 +923,7 @@ form.addEventListener("submit", async event => {
     approachLabel: approachInput.value ? approachInput.selectedOptions[0]?.textContent || "" : "",
     isbn: isbnInput.value.trim()
   };
+  if (!window.ddcBatchMode) window.DDCSubjectCatalogueUI?.search(book);
   let cleanIsbn = book.isbn.replace(/[\s-]/g, "");
   if (!window.ddcBatchMode && !book.subject) {
     renderEmpty("Subject / Topic required", "Enter the main subject of the book.");

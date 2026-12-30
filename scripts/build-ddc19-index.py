@@ -5,6 +5,8 @@ to the website. Only independently corroborated number/subject pairs pass.
 Usage: python scripts/build-ddc19-index.py VOLUME2_JSON TESSERACT_DIRECTORY OUTPUT_JSON [WINDOWS_OCR_DIRECTORY]
 """
 import json
+import argparse
+import importlib.util
 import re
 import sys
 from collections import defaultdict
@@ -79,7 +81,8 @@ def build(schedule, pages):
     by_number = defaultdict(list)
     caption_numbers = defaultdict(set)
     for entry in schedule:
-        if re.fullmatch(r"\d{3}(?:\.\d+)?", entry["number"]) and clean_heading(entry["heading"]):
+        entry = {**entry, "heading": entry["heading"].lstrip("*\u2020\u2021\u2022'^~ ")}
+        if re.fullmatch(r"\d{3}(?:\.\d+)?", entry["number"]) and clean_heading(entry["heading"]) and not entry.get("captionContinues"):
             by_number[entry["number"]].append(entry)
             caption_numbers[key(entry["heading"])].add(entry["number"])
     accepted = {}
@@ -141,11 +144,19 @@ def build(schedule, pages):
 
 
 if __name__ == "__main__":
-    schedule_path, ocr_path, output_path = map(Path, sys.argv[1:4])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("schedule_path", type=Path)
+    parser.add_argument("ocr_path", type=Path)
+    parser.add_argument("output_path", type=Path)
+    parser.add_argument("windows_path", type=Path, nargs="?")
+    parser.add_argument("--rendered-schedule", type=Path)
+    parser.add_argument("--allow-partial", action="store_true")
+    args = parser.parse_args()
+    schedule_path, ocr_path, output_path = args.schedule_path, args.ocr_path, args.output_path
     schedule = json.loads(schedule_path.read_text(encoding="utf-8"))
     page_map = {}
-    if len(sys.argv) > 4:
-        for path in sorted(Path(sys.argv[4]).glob("*.json")):
+    if args.windows_path:
+        for path in sorted(args.windows_path.glob("*.json")):
             page = json.loads(path.read_text(encoding="utf-8"))
             page_map[page["page"]] = page
     for path in sorted(ocr_path.glob("*.json")):
@@ -154,7 +165,7 @@ if __name__ == "__main__":
     pages = [page_map[n] for n in sorted(page_map)]
     entries, candidates = build(schedule, pages)
     automatic_count = len(entries)
-    if set(page_map) != set(range(1, 1226)) and "--allow-partial" not in sys.argv:
+    if set(page_map) != set(range(1, 1226)) and not args.allow_partial:
         raise SystemExit("Incomplete OCR coverage: refusing to publish. Use --allow-partial only for private previews.")
     reviewed_path = Path(__file__).resolve().parents[1] / "docs/ddc19-reviewed-subjects.json"
     reviewed = json.loads(reviewed_path.read_text(encoding="utf-8"))["entries"]
@@ -164,11 +175,22 @@ if __name__ == "__main__":
     identities = {(e["number"], key(e["heading"])): e for e in entries}
     identities.update({(e["number"], key(e["heading"])): e for e in reviewed})
     entries = sorted(identities.values(), key=lambda e: (e["number"], e["heading"]))
+    rendered_stats = {}
+    if args.rendered_schedule:
+        spec = importlib.util.spec_from_file_location("verified_schedule", Path(__file__).with_name("merge-ddc19-verified.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        entries, rendered_stats = module.merge(entries, json.loads(args.rendered_schedule.read_text(encoding="utf-8")), schedule)
+        entries.sort(key=lambda e: (e["number"], e["heading"]))
     data = {"edition": 19, "year": 1979, "historical": True,
             "sources": ["DDC 19th edition vol 2.pdf", "DDC 19th edition vol 3.pdf"],
             "ocrPagesProcessed": len(pages), "ocrPagesTotal": 1225,
             "automaticallyCorroboratedEntries": automatic_count, "manuallyReviewedEntries": len(reviewed),
-            "method": "Subject and identical number corroborated in both supplied volumes. Tesseract: confidence >= 88 per word, contextual child labels excluded unless the full caption matches. Windows OCR (no confidence exposed): verbatim caption unique to one number in the extracted schedule. Not a current DDC authority.",
+            **rendered_stats,
+            "verificationMethods": {"rendered-schedule": "Caption, printed number and running class agree between the PDF text layer and a fresh OCR reading of the rendered Volume 2 page. Wrapped or ambiguous captions are excluded; generic labels retain verified parent subjects."},
+            "method": "Cross-volume caption/number corroboration, manually reviewed entries, and (when supplied) independently OCR-verified rendered Volume 2 schedule entries. Rendered entries revalidate caption, printed number and running class, retain disciplinary qualifiers, and cite Volume 2 directly. DDC 19 is historical, not a current DDC authority.",
             "entries": entries}
-    output_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary = output_path.with_suffix(output_path.suffix + ".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    temporary.replace(output_path)
     print(json.dumps({"ocr_pages": len(pages), "candidates": candidates, "corroborated_entries": len(entries)}))

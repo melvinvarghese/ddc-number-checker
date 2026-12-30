@@ -3,5 +3,5 @@ main = "catalogue/worker.js"
 compatibility_date = "2026-11-15"
 
 [vars]
-ALLOWED_ORIGINS = "https://melvinvarghese.github.io"
+ALLOWED_ORIGINS = "https://ddcfinder.melvinvarghese.in,https://melvinvarghese.github.io"
 CATALOGUE_SOURCES = "[]"

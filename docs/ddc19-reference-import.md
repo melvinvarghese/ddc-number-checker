@@ -1,46 +1,52 @@
 # Historical DDC 19 reference index
 
-The supplied Volume 2 schedules and Volume 3 relative index are an **older edition (1979)**. They are reference evidence, not a current DDC authority.
+The supplied Volume 2 schedules and Volume 3 relative index are DDC 19 (1979). They provide historical reference evidence. They are not a current DDC authority.
 
-Volume 2's 800 PDF pages yielded 18,472 number/caption candidates. All 1,225 Volume 3 PDF pages were OCR processed locally. The site includes **143 corroborated pairs**: 141 automatic cross-checks and 2 manually reviewed legal entries. This is a deliberately limited subset, not a complete conversion of either book.
+The local index contains **10,470 subject/number entries**: 118 corroborated across both volumes, 2 manually reviewed legal entries, and 10,350 additional entries whose Volume 2 numbers, captions and running classes were independently re-read from rendered PDF pixels. This is not a complete conversion of either volume or a guarantee of current classification accuracy.
 
-`ddc19-subject-index.json` contains the published subset. Each pair cites PDF page numbers in both volumes. `ddc19-reviewed-subjects.json` records the manually checked additions and their rationale. Source PDFs and raw OCR are kept outside the public repository.
+## Verification
 
-## Search behaviour
+Volume 2's 800 PDF pages were examined. The corrected extractor yields 18,251 candidates. It updates the running class when a new full class starts within the same page, keeps the two page halves separate, and rejects apparent class changes caused by missing leading decimals. This corrects 1,994 base assignments relative to the first extraction.
 
-- Exact complete subject phrases and explicitly reviewed aliases only; no fuzzy or semantic expansion of historical data.
-- Existing classification rules keep priority. Additional historical matches are labelled separately. Historical matches can supply a preliminary result when the current local guide has no match and no exact DDC 22 summary match exists.
-- The result displays DDC 19, its year, and source volume/PDF pages. Batch results also identify historical references in their status.
-- The index is approximately 35 KB and is precached for offline use. This adds no browser language model and requires no Cloudflare change.
+A separate Windows OCR pass re-read 11,966 eligible candidate lines from rendered Volume 2 pages. The printed number, caption and class evidence must agree exactly with the text extraction. Digits and decimal points are not repaired. Publication revalidates cached proofs against the latest extraction, rejects wrapped/incomplete captions, and retains independently verified parent subjects for contextual labels such as Models or Exterior. Ambiguous generic labels receive no generic standalone alias.
 
-## Rebuild from the supplied PDFs
+All 1,225 Volume 3 PDF pages were OCR processed. Cross-volume entries continue to require caption/number agreement. Windows OCR exposes no confidence score; its absence is never treated as a perfect score. The Tesseract cross-volume path requires at least 88 per word.
 
-Install Python's `pymupdf` package and Tesseract with English data. Keep private extraction output outside this repository.
+`ddc19-subject-index.json` records the accepted subset. Entries cite their actual source PDF pages. Entries marked `rendered-schedule` cite Volume 2 directly; they do not claim corroboration from Volume 3. `ddc19-reviewed-subjects.json` records manual additions. Raw PDFs, OCR and detailed verification proofs remain outside the public repository.
+
+## Search and performance
+
+- Exact complete phrases, controlled aliases and explicit parent-qualified phrases only. Historical data does not enter fuzzy or Cloudflare semantic ranking.
+- Existing classification rules keep priority; historical references are labelled separately or provide a preliminary fallback when the guide has no match and no exact DDC 22 summary match exists.
+- Results show the older edition and PDF references. Historical batch results retain an edition-specific status.
+- Qualified aliases are derived from verified qualifiers, rather than repeating them in the JSON. The lookup map is built once and reused.
+- The compact generated JSON is approximately 2.88 MB uncompressed (about 216 KB in a local gzip estimate; actual hosted transfer depends on server compression). The service worker precaches it for offline use. No browser language model or Cloudflare deployment is introduced.
+
+## Rebuild
+
+Install `pymupdf` and, for rendered verification, `pillow`. Tesseract with English data is needed for its OCR path. Windows OCR needs the PyWinRT packages `winrt-Windows.Media.Ocr`, `winrt-Windows.Graphics.Imaging`, `winrt-Windows.Storage`, `winrt-Windows.Globalization`, and `winrt-Windows.Storage.Streams`.
+
+Keep extraction and OCR output in a private directory outside this repository:
 
 ```powershell
 python scripts/extract-ddc19-schedule.py "path/to/Volume 2.pdf" "private/schedule.json"
 python scripts/ocr-ddc19-index.py "path/to/Volume 3.pdf" "private/tesseract"
-python scripts/build-ddc19-index.py "private/schedule.json" "private/tesseract" "docs/ddc19-subject-index.json"
-```
-
-Set `TESSERACT_CMD` to its executable path if it is not on PATH. The OCR pass resumes from completed page JSON files. Use a fresh private cache if the source PDF changes.
-
-An optional faster Windows OCR pass requires the PyWinRT packages `winrt-Windows.Media.Ocr`, `winrt-Windows.Graphics.Imaging`, `winrt-Windows.Storage`, `winrt-Windows.Globalization`, and `winrt-Windows.Storage.Streams`:
-
-```powershell
 python scripts/ocr-ddc19-windows.py "path/to/Volume 3.pdf" "private/windows" "private/tesseract"
-python scripts/build-ddc19-index.py "private/schedule.json" "private/tesseract" "docs/ddc19-subject-index.json" "private/windows"
+python scripts/verify-ddc19-schedule.py "path/to/Volume 2.pdf" "private/schedule.json" "private/schedule-proofs.json"
+python scripts/build-ddc19-index.py "private/schedule.json" "private/tesseract" "docs/ddc19-subject-index.json" "private/windows" --rendered-schedule "private/schedule-proofs.json"
 ```
 
-Tesseract entries require at least 88 confidence per word. Windows OCR does not expose confidence; those entries require a verbatim schedule caption unique to one extracted number. Both paths require matching numbers and preserve qualified subject names. Missing decimal points, ambiguous digits, ranges, table notation, cross-references, and incomplete captions are not repaired into new numbers. Incomplete OCR coverage prevents publication unless `--allow-partial` is explicitly used for a private preview.
+Set `TESSERACT_CMD` if necessary. Both OCR helpers resume from their private caches; use fresh caches if input PDFs change. The rendered verifier records the source SHA-256. The builder writes the generated index atomically and rejects incomplete Volume 3 coverage unless `--allow-partial` is explicitly used for a private preview.
 
-Automated corroboration does not replace a cataloguer's assessment. Review ambiguous disciplinary contexts and consult an authorised current schedule before using a number.
+A cataloguer must still assess disciplinary context, edition, the book and number-building instructions. Source agreement checks transcription and association; it does not replace that judgment.
 
 ## Validation
 
 ```powershell
 node --test tests/*.test.*
-python -m unittest discover -s tests -p test_ddc19_import.py
+python -m unittest discover -s tests -p 'test_ddc19*.py'
 ```
 
-Local browser checks cover source/edition display, historical fallback, existing law search, nonsense queries, mixed batch processing, service-worker caching, offline reload/search, and an unavailable historical index. No deployment, commit, push, or Cloudflare index update is part of this import.
+Validation covers every imported heading and exposed alias, source metadata, class transitions, decimal errors, incomplete captions, proof revalidation and generic qualifiers. Local browser checks include a stratified sample of 100 imported subjects across all ten main classes, ordinary guide results, legal references, nonsense queries, batch processing, offline search and a missing historical index.
+
+Changes remain local. No commit, push, live deployment or Cloudflare index update is included.

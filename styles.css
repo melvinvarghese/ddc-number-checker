@@ -628,9 +628,19 @@ input:invalid:not(:placeholder-shown), select:invalid:not(:placeholder-shown) {
   font-size: clamp(2.5rem, 6vw, 3.8rem);
   line-height: 1;
   letter-spacing: -1.5px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
+.ddc-number-long {
+  font-size: clamp(1.4rem, 4.5vw, 2.75rem);
+  letter-spacing: -1px;
+}
+
+.workspace-grid > * { min-width: 0; }
+
 .ddc-heading {
+  overflow-wrap: anywhere;
   margin: 10px 0 0;
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -713,6 +723,8 @@ input:invalid:not(:placeholder-shown), select:invalid:not(:placeholder-shown) {
   color: var(--cobalt);
   white-space: nowrap;
 }
+
+.alternatives li > span { min-width: 0; overflow-wrap: anywhere; }
 
 /* Action Buttons */
 .result-actions {
@@ -811,6 +823,7 @@ input:invalid:not(:placeholder-shown), select:invalid:not(:placeholder-shown) {
 
 .decision-box select, .decision-box textarea {
   width: 100%;
+  min-width: 0;
   padding: 9px 12px;
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -2267,3 +2280,34 @@ input::placeholder, textarea::placeholder { color: var(--ink-faint); opacity: 1;
 }
 #install-help h2 { margin-top: 0; font-size: 1.2rem; }
 #install-help::backdrop { background: rgba(15, 20, 28, .55); }
+
+/* Catalogue evidence follows the existing reference-card visual language. */
+.catalogue-subject-results {
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.catalogue-subject-results[hidden] { display: none; }
+.catalogue-subject-results h2 { margin: 8px 0 12px; font-family: var(--font-display); font-size: 1.3rem; }
+.catalogue-online-toggle { display: flex; align-items: center; gap: 10px; font-size: .85rem; line-height: 1.5; }
+.catalogue-online-toggle input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--cobalt); }
+.catalogue-subject-query { font-family: var(--font-mono); font-size: .8rem; }
+.catalogue-discipline { margin-top: 24px; }
+.catalogue-discipline > h3 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 12px; }
+.catalogue-number-group { margin: 12px 0; padding: 16px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-subtle); }
+.catalogue-number-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.catalogue-ddc { color: var(--cobalt); font-family: var(--font-mono); font-size: 1.65rem; overflow-wrap: anywhere; max-width: 100%; }
+.catalogue-example-list { list-style: none; padding: 0; margin: 14px 0 0; }
+.catalogue-example { border-top: 1px solid var(--line); padding: 14px 0 4px; }
+.catalogue-example > a { font-weight: 650; color: var(--cobalt); }
+.catalogue-example p { margin: 6px 0; line-height: 1.55; }
+.catalogue-assignment, .catalogue-match { font-size: .8rem; }
+.catalogue-citation { margin: 6px 0; }
+.catalogue-number-group summary, .catalogue-without-ddc summary { cursor: pointer; margin-top: 14px; font-size: .85rem; }
+.catalogue-source-status { padding: 12px 0 0 18px; font-size: .8rem; color: var(--ink-muted); line-height: 1.7; }
+.catalogue-without-ddc { margin-top: 20px; }
+.catalogue-without-ddc li { margin: 8px 0; }
+.catalogue-subject-empty { padding: 14px; border: 1px solid var(--line); border-radius: 4px; line-height: 1.6; }

@@ -38,9 +38,25 @@ test('published historical data has unique, independently sourced pairs', () => 
     assert.ok(!ids.has(id), id);
     ids.add(id);
     assert.ok(entry.sources.some(s => s.volume === 2 && s.page >= 1 && s.page <= 800));
-    assert.ok(entry.sources.some(s => s.volume === 3 && s.page >= 1 && s.page <= 1225));
-    for (const query of [entry.heading, ...(entry.aliases || [])]) {
+    if (entry.verificationMethod === 'rendered-schedule') {
+      assert.match(data.verificationMethods[entry.verificationMethod], /fresh OCR reading/);
+    } else {
+      assert.ok(entry.sources.some(s => s.volume === 3 && s.page >= 1 && s.page <= 1225));
+    }
+    const queries = [entry.heading, ...(entry.aliases || [])];
+    if (entry.qualifiers?.length) {
+      const caption = entry.heading.slice((entry.qualifiers.join(' — ') + ' — ').length);
+      for (const qualifier of entry.qualifiers) queries.push(qualifier + ' ' + caption, caption + ' ' + qualifier);
+    }
+    for (const query of queries) {
       assert.ok(search(data.entries, query).some(match => match.number === entry.number), query);
     }
   }
+});
+
+test('qualified captions do not leak generic standalone aliases', () => {
+  const qualified = [{number: '625.21', heading: 'Railroad rolling stock — Running gear', qualifiers: ['Railroad rolling stock'], verificationMethod: 'rendered-schedule', sources: [{volume: 2, page: 504}]}];
+  assert.equal(search(qualified, 'running gear').length, 0);
+  assert.equal(search(qualified, 'running gear railroad rolling stock')[0].number, '625.21');
+  assert.deepEqual(search(null, 'zzzzxyz'), []);
 });
