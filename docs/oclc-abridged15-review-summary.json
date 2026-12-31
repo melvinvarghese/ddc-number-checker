@@ -1,0 +1,108 @@
+{
+  "edition": "DDC Abridged Edition 15 (2012)",
+  "reviewedAt": "2026-12-31",
+  "baselineEntries": 3341,
+  "baselineHeld": 1624,
+  "recovered": 158,
+  "entries": 3499,
+  "remainingHeld": 1466,
+  "remainingReasons": {
+    "Discontinued, redirected, unassigned, or do-not-use entry": 366,
+    "Bracketed or optional notation": 648,
+    "Range or unresolved notation; not expanded": 423,
+    "Residual/hook heading; direct assignability needs manual review": 29
+  },
+  "byteSize": 590492,
+  "sources": [
+    {
+      "file": "000.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/000.pdf",
+      "pages": 45,
+      "sha256": "d3af7d1bad7b499480ee9580daaee220de49325dbec6055d81e0ac8a6a1ea985",
+      "entries": 214,
+      "recovered": 21,
+      "held": 80
+    },
+    {
+      "file": "100.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/100.pdf",
+      "pages": 31,
+      "sha256": "ed72bd679c86161f7507d6eee43011994c3b798c325cd68f4df009a8fc9b56df",
+      "entries": 159,
+      "recovered": 14,
+      "held": 46
+    },
+    {
+      "file": "200.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/200.pdf",
+      "pages": 48,
+      "sha256": "bca0ae785c49ddc4878f326bc9deafdb73a49b43bb074b60b86fab6ab2377bdf",
+      "entries": 209,
+      "recovered": 2,
+      "held": 113
+    },
+    {
+      "file": "300.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/300.pdf",
+      "pages": 214,
+      "sha256": "6d899b4bffcfe30b020d6993c732c254a6faabcf42fcd4bf041b76abbbb77492",
+      "entries": 818,
+      "recovered": 33,
+      "held": 448
+    },
+    {
+      "file": "400.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/400.pdf",
+      "pages": 22,
+      "sha256": "61db2afd49b45b9866a859bec410c78fbe9bc6e2c8c76c4edbde02eec51b0c59",
+      "entries": 126,
+      "recovered": 8,
+      "held": 69
+    },
+    {
+      "file": "500.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/500.pdf",
+      "pages": 80,
+      "sha256": "295f9b6f7333988904bcb25c0fc179318cf0b99aee242d747051675c5d79e705",
+      "entries": 394,
+      "recovered": 22,
+      "held": 122
+    },
+    {
+      "file": "600.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/600.pdf",
+      "pages": 125,
+      "sha256": "051dac12bae21f10c21967da8f87bddd461e0bc94d337b63cc1383cdd4e2bee4",
+      "entries": 477,
+      "recovered": 28,
+      "held": 255
+    },
+    {
+      "file": "700.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/700.pdf",
+      "pages": 97,
+      "sha256": "5377e8b7bed1c6d8de04160dd76aafaaf065aa70dc6e9370518053f3bbe6ba13",
+      "entries": 545,
+      "recovered": 22,
+      "held": 175
+    },
+    {
+      "file": "800.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/800.pdf",
+      "pages": 22,
+      "sha256": "c52fba5b77e6c8f1bf0538540bc1f37840d4f187f5354ea6308a048a9378e06c",
+      "entries": 138,
+      "recovered": 2,
+      "held": 48
+    },
+    {
+      "file": "900.pdf",
+      "url": "https://www.oclc.org/content/dam/oclc/webdewey/help/900.pdf",
+      "pages": 61,
+      "sha256": "79ff8c7d7a0f24b4b49227a531cfc83a2ab9bf6965026315863684cd25f2ffd0",
+      "entries": 419,
+      "recovered": 6,
+      "held": 110
+    }
+  ]
+}

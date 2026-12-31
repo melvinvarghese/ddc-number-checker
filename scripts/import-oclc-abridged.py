@@ -29,6 +29,11 @@ def is_bold(line):
     return any("Bold" in span["font"] for span in line["spans"])
 
 
+def is_scope_boundary(line):
+    return 38<=line["box"][0]<60 and (line["text"].startswith('>') or
+        (line["size"]>=10.8 and is_bold(line) and re.match(r"^\d{3}[–—�-]\d{3}\b",line["text"])))
+
+
 def page_lines(page):
     result = []
     for block in page.get_text("dict")["blocks"]:
@@ -69,7 +74,43 @@ def usage_status(raw, caption, bold, context):
     return None
 
 
-def extract_document(document, file_name):
+def reviewed_status(candidate, context, reviews):
+    """Approve only a frozen, number-specific review, never a blanket relaxation."""
+    review=reviews.get(candidate["number"])
+    if not review:
+        return
+    expected=(review["file"],review["pdfPage"],review["caption"],review["notation"])
+    actual=(candidate["file"],candidate["pdfPage"],candidate["caption"],candidate["raw"])
+    if expected!=actual or hashlib.sha256(context.encode()).hexdigest()!=review["contextSha256"]:
+        raise ValueError(f"Review source/context changed for {candidate['number']}")
+    if not candidate["number"] or any(c in candidate["raw"] for c in "[]()–—�"):
+        raise ValueError("A review cannot approve bracketed, optional or range notation")
+    kind=review["kind"]
+    if kind=="positive-inclusion":
+        if not (candidate["reason"] or '').startswith("Residual/hook") or not re.search(r"\b(?:Including |Class here |Arrange )",context):
+            raise ValueError("Residual entry lacks its reviewed positive instruction")
+    elif kind=="restricted-active":
+        if candidate["reason"]!="Discontinued, redirected, unassigned, or do-not-use entry":
+            raise ValueError("Restricted-entry review no longer matches the conservative hold")
+        if re.search(r"\b(?:Number (?:discontinued|relocated)\b|Do not use\s*(?:[;.,:]|$)|Do not use for classification\b)",context,re.I):
+            raise ValueError("An unconditional prohibition cannot be approved as a partial restriction")
+    elif kind=="embedded-table":
+        if not re.search(r"Except for modifications shown under specific entries",context,re.I):
+            raise ValueError("Embedded-table review lacks the reviewed table boundary")
+    elif kind=="scope-boundary":
+        if candidate["reason"] is not None or not candidate.get("noteBoundary"):
+            raise ValueError("Reviewed boundary correction is missing")
+    else:
+        raise ValueError("Unknown review kind")
+    if review["lookup"] not in ["qualified","scoped"] or not review["scope"] or not review["note"]:
+        raise ValueError("Review must retain explicit query scope and a caution")
+    candidate["reasonBeforeReview"]=candidate["reason"] or review["previousReason"]
+    candidate["reason"]=None
+    candidate["review"]={key:review[key] for key in ["kind","scope","note","lookup","queries","file","pdfPage","caption"]}
+
+
+def extract_document(document, file_name, reviews=None):
+    reviews=reviews or {}
     base = None
     candidates = []
     all_pages = [page_lines(page) for page in document]
@@ -114,13 +155,21 @@ def extract_document(document, file_name):
         for i,candidate in enumerate(on_page):
             y = candidate["captionEnd"]
             end = on_page[i+1]["numberBox"][1] if i+1 < len(on_page) else page.rect.height-50
+            # A centered range starts a new instruction scope even though it is
+            # not itself an assignable number-column entry.
+            range_boundaries=[line["box"][1] for line in lines if is_scope_boundary(line) and y<line["box"][1]<end]
+            centered_boundary=min(range_boundaries) if range_boundaries else None
+            if centered_boundary is not None:
+                end=centered_boundary
+                candidate["noteBoundary"]="following centered range"
             context_lines = [line["text"] for line in lines if y+1 < line["box"][1] < end and line["box"][0] > 90]
             # Continue notes onto the next page until the next number-column entry.
-            if i+1 == len(on_page) and page_index+1 < len(all_pages):
+            if centered_boundary is None and i+1 == len(on_page) and page_index+1 < len(all_pages):
                 for line in all_pages[page_index+1]:
                     if line["box"][1] < 55:
                         continue
-                    if line["box"][0] < 84 and re.match(r"^[\[(]?(?:\d|\.)", line["text"]):
+                    if is_scope_boundary(line) or (line["box"][0] < 84 and re.match(r"^[\[(]?(?:\d|\.)", line["text"])):
+                        candidate["noteBoundary"]="next-page entry or centered range"
                         break
                     if 90 < line["box"][0] and line["box"][1] < page.rect.height-50:
                         context_lines.append(line["text"])
@@ -131,7 +180,8 @@ def extract_document(document, file_name):
             if candidate["number"] and int(candidate["number"][:3])//100 != int(file_name[:3])//100:
                 reason = "Number outside source's main class"
             candidate["reason"] = reason
-            candidate["restrictedContext"] = bool(re.search(r"\b(?:Do not use for|Use of this number|relocated|discontinued|Limited to|Add to)\b",context,re.I))
+            reviewed_status(candidate,context,reviews)
+            candidate["restrictedContext"] = bool(candidate.get("review")) or bool(re.search(r"\b(?:Do not use for|Use of this number|relocated|discontinued|Limited to|Use only for|Add to)\b",context,re.I))
             candidate["hasAddInstruction"] = candidate["hasFootnote"] or bool(re.search(r"\b(?:Add (?:to|as|notation|standard)|Number built according)",context,re.I))
             # Only rule flags leave this function; complete schedule notes are not published.
             candidates.append(candidate)
@@ -144,6 +194,10 @@ def build(pdf_directory):
     if manifest["edition"] != EDITION:
         raise ValueError("Source manifest edition mismatch")
     reviewed={source["file"]:source for source in manifest["sources"]}
+    review_manifest=json.loads((ROOT/"docs/oclc-abridged15-reviews.json").read_text(encoding="utf-8"))
+    if review_manifest["edition"]!=EDITION:
+        raise ValueError("Candidate review edition mismatch")
+    reviews=review_manifest["entries"]
     candidates, sources = [], []
     for i,expected in enumerate(EXPECTED_PAGES):
         name = f"{i*100:03}.pdf"
@@ -154,7 +208,7 @@ def build(pdf_directory):
         with pymupdf.open(path) as document:
             if len(document) != expected:
                 raise ValueError(f"Unexpected page count for {name}; inspect before importing")
-            records = extract_document(document,name)
+            records = extract_document(document,name,reviews)
             candidates.extend(records)
             sources.append({"file":name,"url":BASE+name,"pages":len(document),"sha256":digest})
     accepted = [row for row in candidates if row["reason"] is None]
@@ -199,14 +253,28 @@ def build(pdf_directory):
             terms += [immediate+" "+caption,caption+" "+immediate]
         if caption_counts[normalize(caption)] == 1 and not generic.search(caption) and len(normalize(caption))>=4:
             terms.append(caption)
-        reviewed_aliases={"006.3":["AI"],"153.9":["intelligence","aptitudes"],"001.942":["UFOs","unidentified flying objects"]}
-        terms.extend(reviewed_aliases.get(number,[]))
+        review=row.get("review")
+        if review:
+            # Recovered partial-use entries do not inherit an unrestricted bare
+            # caption alias. Some ambiguous captions allow only reviewed scope.
+            if review["lookup"]=="scoped":
+                qualified=review["scope"]
+                terms=[qualified]
+            else:
+                context_parent=" — ".join(qualifiers[-2:])
+                qualified=context_parent+" — "+caption if context_parent else caption
+                terms=[qualified]+([context_parent+" "+caption,caption+" "+context_parent] if context_parent else [])
+            terms.extend(review["queries"])
+        else:
+            reviewed_aliases={"006.3":["AI"],"153.9":["intelligence","aptitudes"],"001.942":["UFOs","unidentified flying objects"]}
+            terms.extend(reviewed_aliases.get(number,[]))
         entries.append({"number":number,"notation":row["raw"],"caption":caption,"heading":qualified,"parents":parents,"qualifiers":qualifiers,"aliases":list(dict.fromkeys(terms)),
                         "source":{"file":row["file"],"pdfPage":row["pdfPage"],"printedPage":row["printedPage"]},
                         "restrictedContext":row["restrictedContext"],"hasAddInstruction":row["hasAddInstruction"],"status":"active-caption"})
     audit=[{k:v for k,v in row.items() if k not in ["captionEnd"]} for row in candidates]
     data={"edition":EDITION,"abridged":True,"published":2012,"editionEvidence":BASE+"introduction.pdf","sourceBase":BASE,"sources":sources,
           "extraction":"Explicit schedule captions from the number column; do-not-use and excluded entries held; no number building or note-text import",
+          "reviews":{number:row["review"] for number,row in by_number.items() if row.get("review")},
           "entries":entries}
     return data,audit
 
@@ -218,13 +286,15 @@ def compact(data):
         caption,qualifiers=entry["caption"],entry["qualifiers"]
         parent=qualifiers[-1] if qualifiers else ""
         generated={entry["heading"],caption,parent+" "+caption,caption+" "+parent}
-        aliases=[term for term in entry["aliases"] if term not in generated]
+        aliases=[] if entry["number"] in data.get("reviews",{}) else [term for term in entry["aliases"] if term not in generated]
         flags=int(entry["restrictedContext"])+2*int(entry["hasAddInstruction"])+4*int(caption in entry["aliases"])
+        if entry["number"] in data.get("reviews",{}):
+            flags|=8
         rows.append([entry["number"],caption,entry["notation"],int(entry["source"]["file"][:3])//100,
                      entry["source"]["pdfPage"],int(entry["source"]["printedPage"] or 0),qualifiers,flags,aliases])
-    return {**{key:value for key,value in data.items() if key!="entries"},"schemaVersion":1,
+    return {**{key:value for key,value in data.items() if key!="entries"},"schemaVersion":2,
             "rowFields":["number","caption","notation","sourceIndex","pdfPage","printedPage","qualifiers","flags","aliases"],
-            "flags":{"1":"context instructions present","2":"add/number-building instruction or footnote present","4":"standalone caption alias allowed"},"rows":rows}
+            "flags":{"1":"context instructions present","2":"add/number-building instruction or footnote present","4":"standalone caption alias allowed","8":"number-specific reviewed scope required"},"rows":rows}
 
 
 if __name__ == "__main__":

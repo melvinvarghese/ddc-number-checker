@@ -10,7 +10,7 @@ Local catalogue lookup now supports ISBN/title candidates, source evidence and s
 
 The local reference index also includes reviewed, attributed entries from GNLU Library's class-number list. See the [import audit and limitations](docs/gnlu-import.md); questionable source mappings are held out of search.
 
-An additional [OCLC Abridged Edition 15 reference index](docs/oclc-abridged15-import.md) provides 3,341 schedule captions with edition and PDF-page provenance. Discontinued, do-not-use and uncertain candidates are excluded; this is a 2012 abridged reference, not live full WebDewey coverage.
+An additional [OCLC Abridged Edition 15 reference index](docs/oclc-abridged15-import.md) provides 3,499 schedule captions with edition and PDF-page provenance. This includes 158 source-reviewed recoveries with explicit scope restrictions; unconditional prohibitions and uncleared candidates remain excluded. It is a 2012 abridged reference, not live full WebDewey coverage.
 
 [![Full 18-second DDC Finder demo showing a subject search and a suggested Dewey number](assets/ddc-finder-demo-preview.gif)](assets/ddc-finder-promo-reel.mp4)
 
