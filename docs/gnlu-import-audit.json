@@ -1,0 +1,4601 @@
+{
+  "sourceUrl": "https://gnlu.ac.in/Library/Class-Numbers",
+  "rows": [
+    {
+      "row": 1,
+      "raw": "Abnormal Psychology- 157",
+      "status": "held",
+      "reason": "157 is historical/discontinued usage; edition unknown.",
+      "heading": "Abnormal Psychology",
+      "recorded": "157"
+    },
+    {
+      "row": 2,
+      "raw": "Accounting – 657",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Accounting",
+      "recorded": "657"
+    },
+    {
+      "row": 3,
+      "raw": "Administrative Law – 342.06",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Administrative Law",
+      "recorded": "342.06"
+    },
+    {
+      "row": 4,
+      "raw": "Admiralty Law- 343.096",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Admiralty Law",
+      "recorded": "343.096"
+    },
+    {
+      "row": 5,
+      "raw": "Advance Accountancy- 657.046",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Advance Accountancy",
+      "recorded": "657.046"
+    },
+    {
+      "row": 6,
+      "raw": "Adolescent Psychology-155.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Adolescent Psychology",
+      "recorded": "155.5"
+    },
+    {
+      "row": 7,
+      "raw": "Adoption Law- 346.0178",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Adoption Law",
+      "recorded": "346.0178"
+    },
+    {
+      "row": 8,
+      "raw": "ADR (Alternative Dispute Resolution) -347.09",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "ADR (Alternative Dispute Resolution)",
+      "recorded": "347.09"
+    },
+    {
+      "row": 9,
+      "raw": "Advance Accounting -657.046",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Advance Accounting",
+      "recorded": "657.046"
+    },
+    {
+      "row": 10,
+      "raw": "Advocacy- 347.052",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Advocacy",
+      "recorded": "347.052"
+    },
+    {
+      "row": 11,
+      "raw": "African Yearbook of International Law -341",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "African Yearbook of International Law",
+      "recorded": "341"
+    },
+    {
+      "row": 12,
+      "raw": "Ageing- 305.26",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Ageing",
+      "recorded": "305.26"
+    },
+    {
+      "row": 13,
+      "raw": "Aging- 612.67",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Aging",
+      "recorded": "612.67"
+    },
+    {
+      "row": 14,
+      "raw": "Agriculture- 338.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Agriculture",
+      "recorded": "338.1"
+    },
+    {
+      "row": 15,
+      "raw": "Agriculture Law -333.31",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Agriculture Law",
+      "recorded": "333.31"
+    },
+    {
+      "row": 16,
+      "raw": "Air Law – 341.46",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Air Law",
+      "recorded": "341.46"
+    },
+    {
+      "row": 17,
+      "raw": "AIR Manual Civil and Criminal- 020.340",
+      "status": "held",
+      "reason": "020.340 appears to be local arrangement, not a standard subject assignment.",
+      "heading": "AIR Manual Civil and Criminal",
+      "recorded": "020.340"
+    },
+    {
+      "row": 18,
+      "raw": "American Constitutional law -347.730",
+      "status": "held",
+      "reason": "347.730 conflicts with constitutional-law scope.",
+      "heading": "American Constitutional law",
+      "recorded": "347.730"
+    },
+    {
+      "row": 19,
+      "raw": "Analytical chemistry- 543",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Analytical chemistry",
+      "recorded": "543"
+    },
+    {
+      "row": 20,
+      "raw": "Ancient India -954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Ancient India",
+      "recorded": "954"
+    },
+    {
+      "row": 21,
+      "raw": "Animal Law -344.049",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Animal Law",
+      "recorded": "344.049"
+    },
+    {
+      "row": 22,
+      "raw": "Applied Psychology- 158",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Applied Psychology",
+      "recorded": "158"
+    },
+    {
+      "row": 23,
+      "raw": "Arbitration & Conciliation (ADR) - 347.09",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Arbitration & Conciliation (ADR)",
+      "recorded": "347.09"
+    },
+    {
+      "row": 24,
+      "raw": "Arbitration -347.09",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Arbitration",
+      "recorded": "347.09"
+    },
+    {
+      "row": 25,
+      "raw": "Asian Yearbook of International Law- 341.247",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Asian Yearbook of International Law",
+      "recorded": "341.247"
+    },
+    {
+      "row": 26,
+      "raw": "Assisted Death-174.24",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Assisted Death",
+      "recorded": "174.24"
+    },
+    {
+      "row": 27,
+      "raw": "Assisted Suicide- 174.24",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Assisted Suicide",
+      "recorded": "174.24"
+    },
+    {
+      "row": 28,
+      "raw": "Astronomy- 520.21",
+      "status": "held",
+      "reason": "520.21 is not a verified general astronomy assignment.",
+      "heading": "Astronomy",
+      "recorded": "520.21"
+    },
+    {
+      "row": 29,
+      "raw": "Auditing-657.45",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Auditing",
+      "recorded": "657.45"
+    },
+    {
+      "row": 30,
+      "raw": "Australian Income Tax -343.052",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Australian Income Tax",
+      "recorded": "343.052"
+    },
+    {
+      "row": 31,
+      "raw": "Autobiography-",
+      "status": "held",
+      "reason": "Missing or unsupported number"
+    },
+    {
+      "row": 32,
+      "raw": "Aviation -341.46",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Aviation",
+      "recorded": "341.46"
+    },
+    {
+      "row": 33,
+      "raw": "Ayurveda- 615.538",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Ayurveda",
+      "recorded": "615.538"
+    },
+    {
+      "row": 34,
+      "raw": "Bank and Financial Markets- 332.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Bank and Financial Markets",
+      "recorded": "332.1"
+    },
+    {
+      "row": 35,
+      "raw": "Bank Frauds- 346.082",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Bank Frauds",
+      "recorded": "346.082"
+    },
+    {
+      "row": 36,
+      "raw": "Banking – 346.082",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Banking",
+      "recorded": "346.082"
+    },
+    {
+      "row": 37,
+      "raw": "Banking and Negotiable- Instruments – 346.082",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Banking and Negotiable- Instruments",
+      "recorded": "346.082"
+    },
+    {
+      "row": 38,
+      "raw": "Banking Companies – 348",
+      "status": "held",
+      "reason": "348 is too broad and does not establish banking law.",
+      "heading": "Banking Companies",
+      "recorded": "348"
+    },
+    {
+      "row": 39,
+      "raw": "Banking Regulation Act – 348",
+      "status": "held",
+      "reason": "348 does not establish a specific banking regulation class.",
+      "heading": "Banking Regulation Act",
+      "recorded": "348"
+    },
+    {
+      "row": 40,
+      "raw": "Bankruptcy Code-346.078",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Bankruptcy Code",
+      "recorded": "346.078"
+    },
+    {
+      "row": 41,
+      "raw": "Bar Council- 345.052",
+      "status": "held",
+      "reason": "345.052 concerns criminal procedure; professional body context unresolved.",
+      "heading": "Bar Council",
+      "recorded": "345.052"
+    },
+    {
+      "row": 42,
+      "raw": "Behavior in Organizations – 658.3",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Behavior in Organizations",
+      "recorded": "658.3"
+    },
+    {
+      "row": 43,
+      "raw": "Behavioral Economics-330.019",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Behavioral Economics",
+      "recorded": "330.019"
+    },
+    {
+      "row": 44,
+      "raw": "Biochemistry- 547.192",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Biochemistry",
+      "recorded": "547.192"
+    },
+    {
+      "row": 45,
+      "raw": "Biography – 907.2",
+      "status": "held",
+      "reason": "907.2 is not a general biography assignment.",
+      "heading": "Biography",
+      "recorded": "907.2"
+    },
+    {
+      "row": 46,
+      "raw": "Biology- 570",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Biology",
+      "recorded": "570"
+    },
+    {
+      "row": 47,
+      "raw": "Biotechnology – 620.8",
+      "status": "held",
+      "reason": "620.8 mapping needs independent review.",
+      "heading": "Biotechnology",
+      "recorded": "620.8"
+    },
+    {
+      "row": 48,
+      "raw": "Black’s Laws Dictionary- 030.340",
+      "status": "held",
+      "reason": "030.340 appears to be local reference shelving notation.",
+      "heading": "Black’s Laws Dictionary",
+      "recorded": "030.340"
+    },
+    {
+      "row": 49,
+      "raw": "Botany- 581",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Botany",
+      "recorded": "581"
+    },
+    {
+      "row": 50,
+      "raw": "Brand Management- 658.827",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Brand Management",
+      "recorded": "658.827"
+    },
+    {
+      "row": 51,
+      "raw": "BRICS: (National systems of innovation) – 338.4762",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "BRICS: (National systems of innovation)",
+      "recorded": "338.4762"
+    },
+    {
+      "row": 52,
+      "raw": "Britannica Ready Reference Encyclopedia – 032",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Britannica Ready Reference Encyclopedia",
+      "recorded": "032"
+    },
+    {
+      "row": 53,
+      "raw": "British Constitution – 342.0241",
+      "status": "held",
+      "reason": "Country subdivision in recorded notation requires verification.",
+      "heading": "British Constitution",
+      "recorded": "342.0241"
+    },
+    {
+      "row": 54,
+      "raw": "Buddhism- 294.3",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Buddhism",
+      "recorded": "294.3"
+    },
+    {
+      "row": 55,
+      "raw": "Bureaucracy and Democracy – 352.630",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Bureaucracy and Democracy",
+      "recorded": "352.630"
+    },
+    {
+      "row": 56,
+      "raw": "Business and Politics-322.3",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business and Politics",
+      "recorded": "322.3"
+    },
+    {
+      "row": 57,
+      "raw": "Business Communication- 651.7",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business Communication",
+      "recorded": "651.7"
+    },
+    {
+      "row": 58,
+      "raw": "Business Economics – 388.5024",
+      "status": "held",
+      "reason": "388.5024 does not match general business economics.",
+      "heading": "Business Economics",
+      "recorded": "388.5024"
+    },
+    {
+      "row": 59,
+      "raw": "Business Environment – 658",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business Environment",
+      "recorded": "658"
+    },
+    {
+      "row": 60,
+      "raw": "Business Ethics – 174. 4",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business Ethics",
+      "recorded": "174. 4"
+    },
+    {
+      "row": 61,
+      "raw": "Business Law- 346.065",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business Law",
+      "recorded": "346.065"
+    },
+    {
+      "row": 62,
+      "raw": "Business Organizational Management – 658",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business Organizational Management",
+      "recorded": "658"
+    },
+    {
+      "row": 63,
+      "raw": "Business Organizations- 338.7",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business Organizations",
+      "recorded": "338.7"
+    },
+    {
+      "row": 64,
+      "raw": "Business Research Methods– 658.072",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business Research Methods",
+      "recorded": "658.072"
+    },
+    {
+      "row": 65,
+      "raw": "Business Statistics – 519.502",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business Statistics",
+      "recorded": "519.502"
+    },
+    {
+      "row": 66,
+      "raw": "Business Startups-658.11",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Business Startups",
+      "recorded": "658.11"
+    },
+    {
+      "row": 67,
+      "raw": "Capital Markets-332.041",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Capital Markets",
+      "recorded": "332.041"
+    },
+    {
+      "row": 68,
+      "raw": "Capitalism-330.122",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Capitalism",
+      "recorded": "330.122"
+    },
+    {
+      "row": 69,
+      "raw": "Caste- 305.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Caste",
+      "recorded": "305.5"
+    },
+    {
+      "row": 70,
+      "raw": "Central Excise -343.055",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Central Excise",
+      "recorded": "343.055"
+    },
+    {
+      "row": 71,
+      "raw": "Charter of United Nations -341.232",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Charter of United Nations",
+      "recorded": "341.232"
+    },
+    {
+      "row": 72,
+      "raw": "Chicago Manual of Style -808.027",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Chicago Manual of Style",
+      "recorded": "808.027"
+    },
+    {
+      "row": 73,
+      "raw": "Child Abuse -262.704",
+      "status": "held",
+      "reason": "262.704 conflicts with the social-welfare/abuse subject.",
+      "heading": "Child Abuse",
+      "recorded": "262.704"
+    },
+    {
+      "row": 74,
+      "raw": "Child Labor-344.0131",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Child Labor",
+      "recorded": "344.0131"
+    },
+    {
+      "row": 75,
+      "raw": "Child Marriage- 306.8083",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Child Marriage",
+      "recorded": "306.8083"
+    },
+    {
+      "row": 76,
+      "raw": "China in World History – 951.22",
+      "status": "held",
+      "reason": "951.22 has narrower geographic scope than this heading.",
+      "heading": "China in World History",
+      "recorded": "951.22"
+    },
+    {
+      "row": 77,
+      "raw": "Circuits- 621.38132",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Circuits",
+      "recorded": "621.38132"
+    },
+    {
+      "row": 78,
+      "raw": "CISG (Convention on the International Sale of Goods & Services)- 343.0872",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "CISG (Convention on the International Sale of Goods & Services)",
+      "recorded": "343.0872"
+    },
+    {
+      "row": 79,
+      "raw": "Citizenship- 323.6",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Citizenship",
+      "recorded": "323.6"
+    },
+    {
+      "row": 80,
+      "raw": "City Planning- 307.1216",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "City Planning",
+      "recorded": "307.1216"
+    },
+    {
+      "row": 81,
+      "raw": "Civil Disorder- 303.62",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Civil Disorder",
+      "recorded": "303.62"
+    },
+    {
+      "row": 82,
+      "raw": "Civil Procedure Code (CPC) – 347",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Civil Procedure Code (CPC)",
+      "recorded": "347"
+    },
+    {
+      "row": 83,
+      "raw": "Civil Rights-323",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Civil Rights",
+      "recorded": "323"
+    },
+    {
+      "row": 84,
+      "raw": "Climate Change-344.046, 363.738",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Climate Change",
+      "recorded": "344.046, 363.738"
+    },
+    {
+      "row": 85,
+      "raw": "Clinical Legal Education – 344.08",
+      "status": "held",
+      "reason": "344.08 mapping needs review against legal education scope.",
+      "heading": "Clinical Legal Education",
+      "recorded": "344.08"
+    },
+    {
+      "row": 86,
+      "raw": "Code of Civil Procedure- 347",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Code of Civil Procedure",
+      "recorded": "347"
+    },
+    {
+      "row": 87,
+      "raw": "Code of Criminal Procedure – 345.05",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Code of Criminal Procedure",
+      "recorded": "345.05"
+    },
+    {
+      "row": 88,
+      "raw": "Communication Skill of Technology – 651.7",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Communication Skill of Technology",
+      "recorded": "651.7"
+    },
+    {
+      "row": 89,
+      "raw": "Communism- 320.532",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Communism",
+      "recorded": "320.532"
+    },
+    {
+      "row": 90,
+      "raw": "Community Development- 307.14",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Community Development",
+      "recorded": "307.14"
+    },
+    {
+      "row": 91,
+      "raw": "Companies Act- 346.0668",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Companies Act",
+      "recorded": "346.0668"
+    },
+    {
+      "row": 92,
+      "raw": "Company Law -346.066",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Company Law",
+      "recorded": "346.066"
+    },
+    {
+      "row": 93,
+      "raw": "Comparative Constitutional Law- 342.6802",
+      "status": "held",
+      "reason": "342.6802 contains geographic specificity not justified by the heading.",
+      "heading": "Comparative Constitutional Law",
+      "recorded": "342.6802"
+    },
+    {
+      "row": 94,
+      "raw": "Comparative Politics- 320.2",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Comparative Politics",
+      "recorded": "320.2"
+    },
+    {
+      "row": 95,
+      "raw": "Compensation Plans- 658.322",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Compensation Plans",
+      "recorded": "658.322"
+    },
+    {
+      "row": 96,
+      "raw": "Competition and Business Policy- 338.6048",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Competition and Business Policy",
+      "recorded": "338.6048"
+    },
+    {
+      "row": 97,
+      "raw": "Competition Law- 341.753",
+      "status": "held",
+      "reason": "341.753 international context is not explicit in this general heading.",
+      "heading": "Competition Law",
+      "recorded": "341.753"
+    },
+    {
+      "row": 98,
+      "raw": "Computer Law – 346.07",
+      "status": "held",
+      "reason": "346.07 is broad commercial law; computer-law scope unresolved.",
+      "heading": "Computer Law",
+      "recorded": "346.07"
+    },
+    {
+      "row": 99,
+      "raw": "Conflict of Laws (Private International Law) – 340.09",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Conflict of Laws (Private International Law)",
+      "recorded": "340.09"
+    },
+    {
+      "row": 100,
+      "raw": "Conflict-303.6",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Conflict",
+      "recorded": "303.6"
+    },
+    {
+      "row": 101,
+      "raw": "Constitution of India- 342.0254",
+      "status": "held",
+      "reason": "342.0254 conflicts with other Indian constitutional notations on the same page.",
+      "heading": "Constitution of India",
+      "recorded": "342.0254"
+    },
+    {
+      "row": 102,
+      "raw": "Constitutional Amendments- 342.03",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Constitutional Amendments",
+      "recorded": "342.03"
+    },
+    {
+      "row": 103,
+      "raw": "Constitutional Law – 342.02",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Constitutional Law",
+      "recorded": "342.02"
+    },
+    {
+      "row": 104,
+      "raw": "Constitutional Law -India – 342.5402",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Constitutional Law -India",
+      "recorded": "342.5402"
+    },
+    {
+      "row": 105,
+      "raw": "Constitutional Law- United States-342.73",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Constitutional Law- United States",
+      "recorded": "342.73"
+    },
+    {
+      "row": 106,
+      "raw": "Consumer Behavior- 658.8342",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Consumer Behavior",
+      "recorded": "658.8342"
+    },
+    {
+      "row": 107,
+      "raw": "Consumer Protection - 343.071",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Consumer Protection",
+      "recorded": "343.071"
+    },
+    {
+      "row": 108,
+      "raw": "Consumption (Spending)-339.47",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Consumption (Spending)",
+      "recorded": "339.47"
+    },
+    {
+      "row": 109,
+      "raw": "Contract Law-346.022",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Contract Law",
+      "recorded": "346.022"
+    },
+    {
+      "row": 110,
+      "raw": "Control of Nuclear Weapons- 341.734",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Control of Nuclear Weapons",
+      "recorded": "341.734"
+    },
+    {
+      "row": 111,
+      "raw": "Conveyancing – 346.0438",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Conveyancing",
+      "recorded": "346.0438"
+    },
+    {
+      "row": 112,
+      "raw": "Corporate Governance- 321.1",
+      "status": "held",
+      "reason": "Both 321.1 and 346.066 are listed; ambiguous assignments held together.",
+      "heading": "Corporate Governance",
+      "recorded": "321.1"
+    },
+    {
+      "row": 113,
+      "raw": "Corporate Governance- 346.066",
+      "status": "held",
+      "reason": "Both 321.1 and 346.066 are listed; ambiguous assignments held together.",
+      "heading": "Corporate Governance",
+      "recorded": "346.066"
+    },
+    {
+      "row": 114,
+      "raw": "Corporate restructuring- 658.045",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Corporate restructuring",
+      "recorded": "658.045"
+    },
+    {
+      "row": 115,
+      "raw": "Cost Accounting-657.42",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Cost Accounting",
+      "recorded": "657.42"
+    },
+    {
+      "row": 116,
+      "raw": "Criminal Law – 345",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Criminal Law",
+      "recorded": "345"
+    },
+    {
+      "row": 117,
+      "raw": "Criminal Psychology- 364.3",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Criminal Psychology",
+      "recorded": "364.3"
+    },
+    {
+      "row": 118,
+      "raw": "Criminology – 364",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Criminology",
+      "recorded": "364"
+    },
+    {
+      "row": 119,
+      "raw": "Customer Relations Management- 658.812",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Customer Relations Management",
+      "recorded": "658.812"
+    },
+    {
+      "row": 120,
+      "raw": "Cyber Law – 343.09945",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Cyber Law",
+      "recorded": "343.09945"
+    },
+    {
+      "row": 121,
+      "raw": "Data Protection Law- 343.099",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Data Protection Law",
+      "recorded": "343.099"
+    },
+    {
+      "row": 122,
+      "raw": "Democracy- 321.8",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Democracy",
+      "recorded": "321.8"
+    },
+    {
+      "row": 123,
+      "raw": "Designs Law- 346.048",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Designs Law",
+      "recorded": "346.048"
+    },
+    {
+      "row": 124,
+      "raw": "Dictionary – 030",
+      "status": "held",
+      "reason": "030 is general encyclopedic works, not a general dictionary class.",
+      "heading": "Dictionary",
+      "recorded": "030"
+    },
+    {
+      "row": 125,
+      "raw": "Diplomacy- 327.73",
+      "status": "held",
+      "reason": "327.73 is US-specific; general heading lacks jurisdiction.",
+      "heading": "Diplomacy",
+      "recorded": "327.73"
+    },
+    {
+      "row": 126,
+      "raw": "Direct tax- 343.04",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Direct tax",
+      "recorded": "343.04"
+    },
+    {
+      "row": 127,
+      "raw": "Disability Law-343.0116",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Disability Law",
+      "recorded": "343.0116"
+    },
+    {
+      "row": 128,
+      "raw": "Disarmament (Arms Control)- 341.733",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Disarmament (Arms Control)",
+      "recorded": "341.733"
+    },
+    {
+      "row": 129,
+      "raw": "Discrimination in Employment-331.133",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Discrimination in Employment",
+      "recorded": "331.133"
+    },
+    {
+      "row": 130,
+      "raw": "Domestic Violence- 346.016",
+      "status": "held",
+      "reason": "346.016 family-law specificity is not justified by the general heading.",
+      "heading": "Domestic Violence",
+      "recorded": "346.016"
+    },
+    {
+      "row": 131,
+      "raw": "Dowry- 346.016",
+      "status": "held",
+      "reason": "346.016 needs legal-context confirmation.",
+      "heading": "Dowry",
+      "recorded": "346.016"
+    },
+    {
+      "row": 132,
+      "raw": "Drafting - 347.072",
+      "status": "held",
+      "reason": "Ambiguous with technical drawing; only explicitly legal drafting aliases imported.",
+      "heading": "Drafting",
+      "recorded": "347.072"
+    },
+    {
+      "row": 133,
+      "raw": "Drafting Contracts – 346.022",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Drafting Contracts",
+      "recorded": "346.022"
+    },
+    {
+      "row": 134,
+      "raw": "Drafting Pleading & Conveyancing – 347.072",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Drafting Pleading & Conveyancing",
+      "recorded": "347.072"
+    },
+    {
+      "row": 135,
+      "raw": "Easement and License Law- 346.043",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Easement and License Law",
+      "recorded": "346.043"
+    },
+    {
+      "row": 136,
+      "raw": "Eating Disorders-616.8526",
+      "status": "held",
+      "reason": "616.8526 combines possible narrower treatment; needs schedule review.",
+      "heading": "Eating Disorders",
+      "recorded": "616.8526"
+    },
+    {
+      "row": 137,
+      "raw": "Ecology-574.5",
+      "status": "held",
+      "reason": "574.5 is older biology arrangement; edition not identified.",
+      "heading": "Ecology",
+      "recorded": "574.5"
+    },
+    {
+      "row": 138,
+      "raw": "E-Commerce – 343.099",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "E-Commerce",
+      "recorded": "343.099"
+    },
+    {
+      "row": 139,
+      "raw": "E-Business and E-commerce Management- 658.872",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "E-Business and E-commerce Management",
+      "recorded": "658.872"
+    },
+    {
+      "row": 140,
+      "raw": "Econometrics-330.015, 330.28",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Econometrics",
+      "recorded": "330.015, 330.28"
+    },
+    {
+      "row": 141,
+      "raw": "Economic Analysis of intellectual Law – 341",
+      "status": "held",
+      "reason": "341 does not establish the intended legal/economic scope.",
+      "heading": "Economic Analysis of intellectual Law",
+      "recorded": "341"
+    },
+    {
+      "row": 142,
+      "raw": "Economic Condition-China-330.951",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economic Condition-China",
+      "recorded": "330.951"
+    },
+    {
+      "row": 143,
+      "raw": "Economic Condition-Great Britain-330.941",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economic Condition-Great Britain",
+      "recorded": "330.941"
+    },
+    {
+      "row": 144,
+      "raw": "Economic Condition-India-330.954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economic Condition-India",
+      "recorded": "330.954"
+    },
+    {
+      "row": 145,
+      "raw": "Economic Condition-Netherlands- 330.949203",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economic Condition-Netherlands",
+      "recorded": "330.949203"
+    },
+    {
+      "row": 146,
+      "raw": "Economic Condition-United States-330.973",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economic Condition-United States",
+      "recorded": "330.973"
+    },
+    {
+      "row": 147,
+      "raw": "Economic Development-China-338.951",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economic Development-China",
+      "recorded": "338.951"
+    },
+    {
+      "row": 148,
+      "raw": "Economic Development-India – 338.954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economic Development-India",
+      "recorded": "338.954"
+    },
+    {
+      "row": 149,
+      "raw": "Economic Situation-330.9",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economic Situation",
+      "recorded": "330.9"
+    },
+    {
+      "row": 150,
+      "raw": "Economics – 330",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economics",
+      "recorded": "330"
+    },
+    {
+      "row": 151,
+      "raw": "Economics Development and Growth – 338.9",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economics Development and Growth",
+      "recorded": "338.9"
+    },
+    {
+      "row": 152,
+      "raw": "Economics for Law – 340.115",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economics for Law",
+      "recorded": "340.115"
+    },
+    {
+      "row": 153,
+      "raw": "Economics of Corruption- 364.132322",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economics of Corruption",
+      "recorded": "364.132322"
+    },
+    {
+      "row": 154,
+      "raw": "Economist-Biography- 330.092",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Economist-Biography",
+      "recorded": "330.092"
+    },
+    {
+      "row": 155,
+      "raw": "Education- 370",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Education",
+      "recorded": "370"
+    },
+    {
+      "row": 156,
+      "raw": "Election Campaigns- 324.7",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Election Campaigns",
+      "recorded": "324.7"
+    },
+    {
+      "row": 157,
+      "raw": "Election Law – 342.078",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Election Law",
+      "recorded": "342.078"
+    },
+    {
+      "row": 158,
+      "raw": "Elections- 324.6",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Elections",
+      "recorded": "324.6"
+    },
+    {
+      "row": 159,
+      "raw": "Electronics-537.502",
+      "status": "held",
+      "reason": "537.502 is not a verified general electronics assignment.",
+      "heading": "Electronics",
+      "recorded": "537.502"
+    },
+    {
+      "row": 160,
+      "raw": "Eminent Thinkers – 954.35",
+      "status": "held",
+      "reason": "954.35 geographic specificity does not match the broad heading.",
+      "heading": "Eminent Thinkers",
+      "recorded": "954.35"
+    },
+    {
+      "row": 161,
+      "raw": "Encyclopedia- 030",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Encyclopedia",
+      "recorded": "030"
+    },
+    {
+      "row": 162,
+      "raw": "Energy and Energy Resources- 333.79",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Energy and Energy Resources",
+      "recorded": "333.79"
+    },
+    {
+      "row": 163,
+      "raw": "English Grammar – 420",
+      "status": "held",
+      "reason": "420 is English language generally; heading and number appear swapped with next row.",
+      "heading": "English Grammar",
+      "recorded": "420"
+    },
+    {
+      "row": 164,
+      "raw": "English Language – 425",
+      "status": "held",
+      "reason": "425 is grammar; heading and number appear swapped with preceding row.",
+      "heading": "English Language",
+      "recorded": "425"
+    },
+    {
+      "row": 165,
+      "raw": "English Legal System - 340.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "English Legal System",
+      "recorded": "340.5"
+    },
+    {
+      "row": 166,
+      "raw": "English Literature – 800",
+      "status": "held",
+      "reason": "800 is all literature, not specifically English literature.",
+      "heading": "English Literature",
+      "recorded": "800"
+    },
+    {
+      "row": 167,
+      "raw": "Entrepreneurship – 658.42",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Entrepreneurship",
+      "recorded": "658.42"
+    },
+    {
+      "row": 168,
+      "raw": "Environment Law – 344.046",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Environment Law",
+      "recorded": "344.046"
+    },
+    {
+      "row": 169,
+      "raw": "Environmental Biology- 574.52",
+      "status": "held",
+      "reason": "574.52 is older biology arrangement; edition unknown.",
+      "heading": "Environmental Biology",
+      "recorded": "574.52"
+    },
+    {
+      "row": 170,
+      "raw": "Environmental Chemistry- 540",
+      "status": "held",
+      "reason": "540 is general chemistry, not a verified specific assignment.",
+      "heading": "Environmental Chemistry",
+      "recorded": "540"
+    },
+    {
+      "row": 171,
+      "raw": "Environmental Economics – 333.7",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Environmental Economics",
+      "recorded": "333.7"
+    },
+    {
+      "row": 172,
+      "raw": "Environmental Science – 507.822",
+      "status": "held",
+      "reason": "507.822 mapping does not establish environmental science scope.",
+      "heading": "Environmental Science",
+      "recorded": "507.822"
+    },
+    {
+      "row": 173,
+      "raw": "Epistemology (theory of knowledge)-121",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Epistemology (theory of knowledge)",
+      "recorded": "121"
+    },
+    {
+      "row": 174,
+      "raw": "Equity & Trusts – 346.059",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Equity & Trusts",
+      "recorded": "346.059"
+    },
+    {
+      "row": 175,
+      "raw": "Ethics in Social work-174.93613",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Ethics in Social work",
+      "recorded": "174.93613"
+    },
+    {
+      "row": 176,
+      "raw": "Ethics-170",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Ethics",
+      "recorded": "170"
+    },
+    {
+      "row": 177,
+      "raw": "European Competition Law- 341.753",
+      "status": "held",
+      "reason": "341.753 requires verification for European competition-law scope.",
+      "heading": "European Competition Law",
+      "recorded": "341.753"
+    },
+    {
+      "row": 178,
+      "raw": "European Convention on Human Rights-341.481",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "European Convention on Human Rights",
+      "recorded": "341.481"
+    },
+    {
+      "row": 179,
+      "raw": "European Economic Community- 341.2422",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "European Economic Community",
+      "recorded": "341.2422"
+    },
+    {
+      "row": 180,
+      "raw": "Euthanasia-174.24",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Euthanasia",
+      "recorded": "174.24"
+    },
+    {
+      "row": 181,
+      "raw": "Evidence – 347.06",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Evidence",
+      "recorded": "347.06"
+    },
+    {
+      "row": 182,
+      "raw": "Executive Management- 658.4",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Executive Management",
+      "recorded": "658.4"
+    },
+    {
+      "row": 183,
+      "raw": "Family Law – 346.015",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Family Law",
+      "recorded": "346.015"
+    },
+    {
+      "row": 184,
+      "raw": "FDI (Foreign Direct Investment)- 332.673",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "FDI (Foreign Direct Investment)",
+      "recorded": "332.673"
+    },
+    {
+      "row": 185,
+      "raw": "FEMA Manual ( Foreign Exchange Management) – 343.032",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "FEMA Manual ( Foreign Exchange Management)",
+      "recorded": "343.032"
+    },
+    {
+      "row": 186,
+      "raw": "Feminism- 305.42",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Feminism",
+      "recorded": "305.42"
+    },
+    {
+      "row": 187,
+      "raw": "Financial Accounting – 657.48",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Financial Accounting",
+      "recorded": "657.48"
+    },
+    {
+      "row": 188,
+      "raw": "Financial Crisis-United States-330.973",
+      "status": "held",
+      "reason": "330.973 is broad US economic conditions; specific classification unverified.",
+      "heading": "Financial Crisis-United States",
+      "recorded": "330.973"
+    },
+    {
+      "row": 189,
+      "raw": "Financial Derivatives- 332.645",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Financial Derivatives",
+      "recorded": "332.645"
+    },
+    {
+      "row": 190,
+      "raw": "Financial Economics- 332",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Financial Economics",
+      "recorded": "332"
+    },
+    {
+      "row": 191,
+      "raw": "Financial Management- 658.15",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Financial Management",
+      "recorded": "658.15"
+    },
+    {
+      "row": 192,
+      "raw": "Fiscal Federalism- 336.54",
+      "status": "held",
+      "reason": "336.54 geographic/subject specificity needs review.",
+      "heading": "Fiscal Federalism",
+      "recorded": "336.54"
+    },
+    {
+      "row": 193,
+      "raw": "Food and Water Security – 363.192",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Food and Water Security",
+      "recorded": "363.192"
+    },
+    {
+      "row": 194,
+      "raw": "Food Microbiology- 576.163",
+      "status": "held",
+      "reason": "576.163 uses older biological arrangement; edition unknown.",
+      "heading": "Food Microbiology",
+      "recorded": "576.163"
+    },
+    {
+      "row": 195,
+      "raw": "Food Supply- 338.19",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Food Supply",
+      "recorded": "338.19"
+    },
+    {
+      "row": 196,
+      "raw": "Foreign Policy – 327 .1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Foreign Policy",
+      "recorded": "327 .1"
+    },
+    {
+      "row": 197,
+      "raw": "Forensic Psychology- 614.15",
+      "status": "held",
+      "reason": "614.15 is not a verified psychology assignment.",
+      "heading": "Forensic Psychology",
+      "recorded": "614.15"
+    },
+    {
+      "row": 198,
+      "raw": "Forensic Science – 363 .25",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Forensic Science",
+      "recorded": "363 .25"
+    },
+    {
+      "row": 199,
+      "raw": "Fossil Fuels- 333.82",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Fossil Fuels",
+      "recorded": "333.82"
+    },
+    {
+      "row": 200,
+      "raw": "GATT- 382.92",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "GATT",
+      "recorded": "382.92"
+    },
+    {
+      "row": 201,
+      "raw": "Gay Rights- 323.326",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Gay Rights",
+      "recorded": "323.326"
+    },
+    {
+      "row": 202,
+      "raw": "Gender and Social Movements – 304.8",
+      "status": "held",
+      "reason": "304.8 is population movement; heading conflates social movements.",
+      "heading": "Gender and Social Movements",
+      "recorded": "304.8"
+    },
+    {
+      "row": 203,
+      "raw": "Gender Discrimination- 305.42",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Gender Discrimination",
+      "recorded": "305.42"
+    },
+    {
+      "row": 204,
+      "raw": "General Knowledge- 076.001",
+      "status": "held",
+      "reason": "076.001 appears local/examination arrangement.",
+      "heading": "General Knowledge",
+      "recorded": "076.001"
+    },
+    {
+      "row": 205,
+      "raw": "Genetics- 576.139",
+      "status": "held",
+      "reason": "576.139 conflicts with current genetics arrangement and needs edition review.",
+      "heading": "Genetics",
+      "recorded": "576.139"
+    },
+    {
+      "row": 206,
+      "raw": "Geneva Convention-341",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Geneva Convention",
+      "recorded": "341"
+    },
+    {
+      "row": 207,
+      "raw": "Geothermal Energy- 333.88",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Geothermal Energy",
+      "recorded": "333.88"
+    },
+    {
+      "row": 208,
+      "raw": "Global Business (International organizations)-338.88",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Global Business (International organizations)",
+      "recorded": "338.88"
+    },
+    {
+      "row": 209,
+      "raw": "Global Environmental risk - 363.739",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Global Environmental risk",
+      "recorded": "363.739"
+    },
+    {
+      "row": 210,
+      "raw": "Global Financial Crisis- 330.90511",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Global Financial Crisis",
+      "recorded": "330.90511"
+    },
+    {
+      "row": 211,
+      "raw": "Global Positioning System (GPS)-621.38",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Global Positioning System (GPS)",
+      "recorded": "621.38"
+    },
+    {
+      "row": 212,
+      "raw": "Globalization and Social Movements – 304.8",
+      "status": "held",
+      "reason": "304.8 is population movement; heading conflates social movements.",
+      "heading": "Globalization and Social Movements",
+      "recorded": "304.8"
+    },
+    {
+      "row": 213,
+      "raw": "Group Identity- 305.8",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Group Identity",
+      "recorded": "305.8"
+    },
+    {
+      "row": 214,
+      "raw": "GST (Goods & Services Tax)-343.0558",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "GST (Goods & Services Tax)",
+      "recorded": "343.0558"
+    },
+    {
+      "row": 215,
+      "raw": "Hague Yearbook of International Law- 341.05",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Hague Yearbook of International Law",
+      "recorded": "341.05"
+    },
+    {
+      "row": 216,
+      "raw": "Halsbury’s Laws of England -030.340",
+      "status": "held",
+      "reason": "030.340 appears to be local reference shelving notation.",
+      "heading": "Halsbury’s Laws of England",
+      "recorded": "030.340"
+    },
+    {
+      "row": 217,
+      "raw": "Halsbury’s Laws of India -030.340",
+      "status": "held",
+      "reason": "030.340 appears to be local reference shelving notation.",
+      "heading": "Halsbury’s Laws of India",
+      "recorded": "030.340"
+    },
+    {
+      "row": 218,
+      "raw": "Health activism- 614.4",
+      "status": "held",
+      "reason": "614.4 scope is not established by the heading.",
+      "heading": "Health activism",
+      "recorded": "614.4"
+    },
+    {
+      "row": 219,
+      "raw": "Hindu Law -340.58",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Hindu Law",
+      "recorded": "340.58"
+    },
+    {
+      "row": 220,
+      "raw": "Hindu Nationalism -320.540",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Hindu Nationalism",
+      "recorded": "320.540"
+    },
+    {
+      "row": 221,
+      "raw": "Hinduism- 294.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Hinduism",
+      "recorded": "294.5"
+    },
+    {
+      "row": 222,
+      "raw": "History -954",
+      "status": "held",
+      "reason": "954 is India-specific; the subject is unqualified.",
+      "heading": "History",
+      "recorded": "954"
+    },
+    {
+      "row": 223,
+      "raw": "History of Chines -951",
+      "status": "held",
+      "reason": "Ambiguous/typographic subject label; retained only in audit.",
+      "heading": "History of Chines",
+      "recorded": "951"
+    },
+    {
+      "row": 224,
+      "raw": "History of Political Theory – 320.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "History of Political Theory",
+      "recorded": "320.1"
+    },
+    {
+      "row": 225,
+      "raw": "Hospital Pharmacy - 615.4",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Hospital Pharmacy",
+      "recorded": "615.4"
+    },
+    {
+      "row": 226,
+      "raw": "Human Cloning-174.25",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Human Cloning",
+      "recorded": "174.25"
+    },
+    {
+      "row": 227,
+      "raw": "Human Ecology- 304.2",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Human Ecology",
+      "recorded": "304.2"
+    },
+    {
+      "row": 228,
+      "raw": "Human Resource and Personnel Management -658.3",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Human Resource and Personnel Management",
+      "recorded": "658.3"
+    },
+    {
+      "row": 229,
+      "raw": "Human Resource Management – 658.3",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Human Resource Management",
+      "recorded": "658.3"
+    },
+    {
+      "row": 230,
+      "raw": "Human Rights- 323-323.095",
+      "status": "held",
+      "reason": "Range or malformed notation; not expanded or repaired",
+      "heading": "Human Rights",
+      "recorded": "323-323.095"
+    },
+    {
+      "row": 231,
+      "raw": "Human Rights- 342.085",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Human Rights",
+      "recorded": "342.085"
+    },
+    {
+      "row": 232,
+      "raw": "Human Security- 323",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Human Security",
+      "recorded": "323"
+    },
+    {
+      "row": 233,
+      "raw": "Human Trafficking- 306.362",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Human Trafficking",
+      "recorded": "306.362"
+    },
+    {
+      "row": 234,
+      "raw": "Humanitarian- 341.481",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Humanitarian",
+      "recorded": "341.481"
+    },
+    {
+      "row": 235,
+      "raw": "Hygiene- 613.042",
+      "status": "held",
+      "reason": "613.042 narrower scope than general hygiene.",
+      "heading": "Hygiene",
+      "recorded": "613.042"
+    },
+    {
+      "row": 236,
+      "raw": "ICSID Convention-341.752",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "ICSID Convention",
+      "recorded": "341.752"
+    },
+    {
+      "row": 237,
+      "raw": "Immigrants- 331.62",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Immigrants",
+      "recorded": "331.62"
+    },
+    {
+      "row": 238,
+      "raw": "Income Distribution (Wealth)-339.2",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Income Distribution (Wealth)",
+      "recorded": "339.2"
+    },
+    {
+      "row": 239,
+      "raw": "Income Tax -343.052",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Income Tax",
+      "recorded": "343.052"
+    },
+    {
+      "row": 240,
+      "raw": "India’s Foreign Policy -327.54",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "India’s Foreign Policy",
+      "recorded": "327.54"
+    },
+    {
+      "row": 241,
+      "raw": "India’s National Securitas -355.33",
+      "status": "held",
+      "reason": "355.33 mapping and misspelled heading need review.",
+      "heading": "India’s National Securitas",
+      "recorded": "355.33"
+    },
+    {
+      "row": 242,
+      "raw": "Indian Constitution and Administration- 342.025",
+      "status": "held",
+      "reason": "342.025 conflicts with explicit India classification elsewhere.",
+      "heading": "Indian Constitution and Administration",
+      "recorded": "342.025"
+    },
+    {
+      "row": 243,
+      "raw": "Indian Constitution law -342.025",
+      "status": "held",
+      "reason": "342.025 conflicts with explicit India classification elsewhere.",
+      "heading": "Indian Constitution law",
+      "recorded": "342.025"
+    },
+    {
+      "row": 244,
+      "raw": "Indian Economy-338.954",
+      "status": "held",
+      "reason": "338.954 refers to production/economic development rather than broad economy.",
+      "heading": "Indian Economy",
+      "recorded": "338.954"
+    },
+    {
+      "row": 245,
+      "raw": "Indian Financial System- 332.0954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Indian Financial System",
+      "recorded": "332.0954"
+    },
+    {
+      "row": 246,
+      "raw": "Indian History - 954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Indian History",
+      "recorded": "954"
+    },
+    {
+      "row": 247,
+      "raw": "Indian National Biographies- 954.04",
+      "status": "held",
+      "reason": "954.04 historical period does not establish general biography.",
+      "heading": "Indian National Biographies",
+      "recorded": "954.04"
+    },
+    {
+      "row": 248,
+      "raw": "Indian Penal Code (IPC) - 345.54",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Indian Penal Code (IPC)",
+      "recorded": "345.54"
+    },
+    {
+      "row": 249,
+      "raw": "Indian Philosophy- 181.4",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Indian Philosophy",
+      "recorded": "181.4"
+    },
+    {
+      "row": 250,
+      "raw": "Indian Polity -076.320",
+      "status": "held",
+      "reason": "076.320 appears local/examination arrangement.",
+      "heading": "Indian Polity",
+      "recorded": "076.320"
+    },
+    {
+      "row": 251,
+      "raw": "Indirect Tax- 343.04",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Indirect Tax",
+      "recorded": "343.04"
+    },
+    {
+      "row": 252,
+      "raw": "Industrial law -344.01",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Industrial law",
+      "recorded": "344.01"
+    },
+    {
+      "row": 253,
+      "raw": "Industrial Relations-658.3151",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Industrial Relations",
+      "recorded": "658.3151"
+    },
+    {
+      "row": 254,
+      "raw": "Information Technology law -343.09945",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Information Technology law",
+      "recorded": "343.09945"
+    },
+    {
+      "row": 255,
+      "raw": "Inorganic Chemistry-546",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Inorganic Chemistry",
+      "recorded": "546"
+    },
+    {
+      "row": 256,
+      "raw": "Insolvency- 346.078",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Insolvency",
+      "recorded": "346.078"
+    },
+    {
+      "row": 257,
+      "raw": "Institutional Economics- 330.155",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Institutional Economics",
+      "recorded": "330.155"
+    },
+    {
+      "row": 258,
+      "raw": "Insurance – 346.086",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Insurance",
+      "recorded": "346.086"
+    },
+    {
+      "row": 259,
+      "raw": "Intellectual Property Rights (IPR) - 346.048",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Intellectual Property Rights (IPR)",
+      "recorded": "346.048"
+    },
+    {
+      "row": 260,
+      "raw": "International Business- 658.16",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Business",
+      "recorded": "658.16"
+    },
+    {
+      "row": 261,
+      "raw": "International Business Enterprises (organizations) - 338.88",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Business Enterprises (organizations)",
+      "recorded": "338.88"
+    },
+    {
+      "row": 262,
+      "raw": "International Commercial Arbitration- 341.52",
+      "status": "held",
+      "reason": "341.52 international dispute settlement scope needs distinction from commercial arbitration.",
+      "heading": "International Commercial Arbitration",
+      "recorded": "341.52"
+    },
+    {
+      "row": 263,
+      "raw": "International Cooperation- 341.7",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Cooperation",
+      "recorded": "341.7"
+    },
+    {
+      "row": 264,
+      "raw": "International Court of Justice (ICJ) - 341.552",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Court of Justice (ICJ)",
+      "recorded": "341.552"
+    },
+    {
+      "row": 265,
+      "raw": "International Criminal Court-345.0122",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Criminal Court",
+      "recorded": "345.0122"
+    },
+    {
+      "row": 266,
+      "raw": "International Criminal Law- 341.77",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Criminal Law",
+      "recorded": "341.77"
+    },
+    {
+      "row": 267,
+      "raw": "International Development and growth- 338.91",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Development and growth",
+      "recorded": "338.91"
+    },
+    {
+      "row": 268,
+      "raw": "International Economic Law- 341.759",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Economic Law",
+      "recorded": "341.759"
+    },
+    {
+      "row": 269,
+      "raw": "International Economics- 337",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Economics",
+      "recorded": "337"
+    },
+    {
+      "row": 270,
+      "raw": "International Environmental Law – 341.762",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Environmental Law",
+      "recorded": "341.762"
+    },
+    {
+      "row": 271,
+      "raw": "International Environmental Politics- 363.70526",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Environmental Politics",
+      "recorded": "363.70526"
+    },
+    {
+      "row": 272,
+      "raw": "International Finance & Development law-341.751",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Finance & Development law",
+      "recorded": "341.751"
+    },
+    {
+      "row": 273,
+      "raw": "International Finance- 332.042",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Finance",
+      "recorded": "332.042"
+    },
+    {
+      "row": 274,
+      "raw": "International Financial Management- 658.1599",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Financial Management",
+      "recorded": "658.1599"
+    },
+    {
+      "row": 275,
+      "raw": "International Humanitarian Law (International Human right Law)-341.481",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Humanitarian Law (International Human right Law)",
+      "recorded": "341.481"
+    },
+    {
+      "row": 276,
+      "raw": "International Institutional Law- 341.2",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Institutional Law",
+      "recorded": "341.2"
+    },
+    {
+      "row": 277,
+      "raw": "International Investment- 332.673",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Investment",
+      "recorded": "332.673"
+    },
+    {
+      "row": 278,
+      "raw": "International Investment Law-346.092",
+      "status": "held",
+      "reason": "346.092 needs jurisdiction/context review.",
+      "heading": "International Investment Law",
+      "recorded": "346.092"
+    },
+    {
+      "row": 279,
+      "raw": "International Judicial Co-operation- 341.78",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Judicial Co-operation",
+      "recorded": "341.78"
+    },
+    {
+      "row": 280,
+      "raw": "International Law – 341",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Law",
+      "recorded": "341"
+    },
+    {
+      "row": 281,
+      "raw": "International marketing- 658.848",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International marketing",
+      "recorded": "658.848"
+    },
+    {
+      "row": 282,
+      "raw": "International Organizations- 341.2",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Organizations",
+      "recorded": "341.2"
+    },
+    {
+      "row": 283,
+      "raw": "International Relations -327",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Relations",
+      "recorded": "327"
+    },
+    {
+      "row": 284,
+      "raw": "International Sales Law- 343.0878",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Sales Law",
+      "recorded": "343.0878"
+    },
+    {
+      "row": 285,
+      "raw": "International Security- 341.72",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Security",
+      "recorded": "341.72"
+    },
+    {
+      "row": 286,
+      "raw": "International Taxation-343.04",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Taxation",
+      "recorded": "343.04"
+    },
+    {
+      "row": 287,
+      "raw": "International Trade Law-341.754",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "International Trade Law",
+      "recorded": "341.754"
+    },
+    {
+      "row": 288,
+      "raw": "Interpretation of Statutes – 348.022",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Interpretation of Statutes",
+      "recorded": "348.022"
+    },
+    {
+      "row": 289,
+      "raw": "Inventions, Patents- 608",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Inventions, Patents",
+      "recorded": "608"
+    },
+    {
+      "row": 290,
+      "raw": "Invertebrates Zoology- 592",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Invertebrates Zoology",
+      "recorded": "592"
+    },
+    {
+      "row": 291,
+      "raw": "Investment- 332.6",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Investment",
+      "recorded": "332.6"
+    },
+    {
+      "row": 292,
+      "raw": "Investment Guide- 332.678",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Investment Guide",
+      "recorded": "332.678"
+    },
+    {
+      "row": 293,
+      "raw": "Islam- 297",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Islam",
+      "recorded": "297"
+    },
+    {
+      "row": 294,
+      "raw": "Journalism- 070.4",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Journalism",
+      "recorded": "070.4"
+    },
+    {
+      "row": 295,
+      "raw": "Journalism and Society-302.23",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Journalism and Society",
+      "recorded": "302.23"
+    },
+    {
+      "row": 296,
+      "raw": "Judicial Activism -347.077",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Judicial Activism",
+      "recorded": "347.077"
+    },
+    {
+      "row": 297,
+      "raw": "Judicial Process -347.05",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Judicial Process",
+      "recorded": "347.05"
+    },
+    {
+      "row": 298,
+      "raw": "Judicial Review -342.031",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Judicial Review",
+      "recorded": "342.031"
+    },
+    {
+      "row": 299,
+      "raw": "Judicial service, Competitive examination-076",
+      "status": "held",
+      "reason": "076 is local examination arrangement, not the legal subject.",
+      "heading": "Judicial service, Competitive examination",
+      "recorded": "076"
+    },
+    {
+      "row": 300,
+      "raw": "Jurisprudence- 340.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Jurisprudence",
+      "recorded": "340.1"
+    },
+    {
+      "row": 301,
+      "raw": "Juvenile Justice -345.08",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Juvenile Justice",
+      "recorded": "345.08"
+    },
+    {
+      "row": 302,
+      "raw": "Kautilya Arthashastra -330",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Kautilya Arthashastra",
+      "recorded": "330"
+    },
+    {
+      "row": 303,
+      "raw": "Key to Indian Practice -347.026",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Key to Indian Practice",
+      "recorded": "347.026"
+    },
+    {
+      "row": 304,
+      "raw": "Labor and Industrial Law- 344.01",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Labor and Industrial Law",
+      "recorded": "344.01"
+    },
+    {
+      "row": 305,
+      "raw": "Law of Specific Relief- 344.03",
+      "status": "held",
+      "reason": "344.03 mapping needs review against civil remedies.",
+      "heading": "Law of Specific Relief",
+      "recorded": "344.03"
+    },
+    {
+      "row": 306,
+      "raw": "Laboratory Manual -615.321",
+      "status": "held",
+      "reason": "615.321 relates to pharmacognosy, not laboratory manuals generally.",
+      "heading": "Laboratory Manual",
+      "recorded": "615.321"
+    },
+    {
+      "row": 307,
+      "raw": "Labour Economics-331",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Labour Economics",
+      "recorded": "331"
+    },
+    {
+      "row": 308,
+      "raw": "Labour Force -331.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Labour Force",
+      "recorded": "331.1"
+    },
+    {
+      "row": 309,
+      "raw": "Labour law -344.01",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Labour law",
+      "recorded": "344.01"
+    },
+    {
+      "row": 310,
+      "raw": "Labour Market-331.12",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Labour Market",
+      "recorded": "331.12"
+    },
+    {
+      "row": 311,
+      "raw": "Land Acquisition -346.04362",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Land Acquisition",
+      "recorded": "346.04362"
+    },
+    {
+      "row": 312,
+      "raw": "Land Law -346.043",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Land Law",
+      "recorded": "346.043"
+    },
+    {
+      "row": 313,
+      "raw": "Land Reform- 333.31",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Land Reform",
+      "recorded": "333.31"
+    },
+    {
+      "row": 314,
+      "raw": "Land Rights- 333.3",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Land Rights",
+      "recorded": "333.3"
+    },
+    {
+      "row": 315,
+      "raw": "Law and Economics-340.115",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Law and Economics",
+      "recorded": "340.115"
+    },
+    {
+      "row": 316,
+      "raw": "Law and Social Transformation -344.03",
+      "status": "held",
+      "reason": "344.03 mapping needs independent scope verification.",
+      "heading": "Law and Social Transformation",
+      "recorded": "344.03"
+    },
+    {
+      "row": 317,
+      "raw": "Law Commission of India-030.340",
+      "status": "held",
+      "reason": "030.340 appears local reference arrangement.",
+      "heading": "Law Commission of India",
+      "recorded": "030.340"
+    },
+    {
+      "row": 318,
+      "raw": "Law of Contract- 346.022",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Law of Contract",
+      "recorded": "346.022"
+    },
+    {
+      "row": 319,
+      "raw": "Law of Limitation - 347.052",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Law of Limitation",
+      "recorded": "347.052"
+    },
+    {
+      "row": 320,
+      "raw": "Law of Partnership- 346.0682",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Law of Partnership",
+      "recorded": "346.0682"
+    },
+    {
+      "row": 321,
+      "raw": "Law of Peace- 341.73",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Law of Peace",
+      "recorded": "341.73"
+    },
+    {
+      "row": 322,
+      "raw": "Law of Succession – 346.0436",
+      "status": "held",
+      "reason": "346.0436 conflicts with 346.052 elsewhere on the same page.",
+      "heading": "Law of Succession",
+      "recorded": "346.0436"
+    },
+    {
+      "row": 323,
+      "raw": "Law of the Sea – 341.45",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Law of the Sea",
+      "recorded": "341.45"
+    },
+    {
+      "row": 324,
+      "raw": "Law of Tort – 346.03",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Law of Tort",
+      "recorded": "346.03"
+    },
+    {
+      "row": 325,
+      "raw": "Law of War- 341.6",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Law of War",
+      "recorded": "341.6"
+    },
+    {
+      "row": 326,
+      "raw": "Law of Writs - 347.077",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Law of Writs",
+      "recorded": "347.077"
+    },
+    {
+      "row": 327,
+      "raw": "Legal and Constitutional History – 342.5409",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Legal and Constitutional History",
+      "recorded": "342.5409"
+    },
+    {
+      "row": 328,
+      "raw": "Legal education-347.07",
+      "status": "held",
+      "reason": "347.07 concerns procedural/legal practice context; general legal education unverified.",
+      "heading": "Legal education",
+      "recorded": "347.07"
+    },
+    {
+      "row": 329,
+      "raw": "Legal Language, writings-340.14",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Legal Language, writings",
+      "recorded": "340.14"
+    },
+    {
+      "row": 330,
+      "raw": "Legal Methods- 340.012",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Legal Methods",
+      "recorded": "340.012"
+    },
+    {
+      "row": 331,
+      "raw": "Legal Research Methodology -340.072",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Legal Research Methodology",
+      "recorded": "340.072"
+    },
+    {
+      "row": 332,
+      "raw": "Legal Skills- 340.023",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Legal Skills",
+      "recorded": "340.023"
+    },
+    {
+      "row": 333,
+      "raw": "Legal System-340.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Legal System",
+      "recorded": "340.5"
+    },
+    {
+      "row": 334,
+      "raw": "Legal Theory – 340.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Legal Theory",
+      "recorded": "340.1"
+    },
+    {
+      "row": 335,
+      "raw": "Legislative Drafting (Legal Drafting)- 347.072",
+      "status": "held",
+      "reason": "Legislative drafting is conflated with pleadings/pretrial drafting.",
+      "heading": "Legislative Drafting (Legal Drafting)",
+      "recorded": "347.072"
+    },
+    {
+      "row": 336,
+      "raw": "Liberty- 323.44",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Liberty",
+      "recorded": "323.44"
+    },
+    {
+      "row": 337,
+      "raw": "Limitation Act -347.05",
+      "status": "held",
+      "reason": "347.05 is broad procedure and does not identify jurisdiction or limitation subject.",
+      "heading": "Limitation Act",
+      "recorded": "347.05"
+    },
+    {
+      "row": 338,
+      "raw": "Limited Liability Partnership- 346.0682",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Limited Liability Partnership",
+      "recorded": "346.0682"
+    },
+    {
+      "row": 339,
+      "raw": "Lloyd’s List Law Repots(Maritime Law Reports) -341.4503",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Lloyd’s List Law Repots(Maritime Law Reports)",
+      "recorded": "341.4503"
+    },
+    {
+      "row": 340,
+      "raw": "Macroeconomic Policy- 339.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Macroeconomic Policy",
+      "recorded": "339.5"
+    },
+    {
+      "row": 341,
+      "raw": "Macroeconomic Theory- 339.01",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Macroeconomic Theory",
+      "recorded": "339.01"
+    },
+    {
+      "row": 342,
+      "raw": "Macroeconomics -339",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Macroeconomics",
+      "recorded": "339"
+    },
+    {
+      "row": 343,
+      "raw": "Mahatma Gandhi -954.035",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Mahatma Gandhi",
+      "recorded": "954.035"
+    },
+    {
+      "row": 344,
+      "raw": "Management – 658",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Management",
+      "recorded": "658"
+    },
+    {
+      "row": 345,
+      "raw": "Management Accounting-658.1511",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Management Accounting",
+      "recorded": "658.1511"
+    },
+    {
+      "row": 346,
+      "raw": "Management Information systems- 658.4038",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Management Information systems",
+      "recorded": "658.4038"
+    },
+    {
+      "row": 347,
+      "raw": "Managerial Economics- 338.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Managerial Economics",
+      "recorded": "338.5"
+    },
+    {
+      "row": 348,
+      "raw": "Manorama Yearbook -076",
+      "status": "held",
+      "reason": "076 appears local examination arrangement.",
+      "heading": "Manorama Yearbook",
+      "recorded": "076"
+    },
+    {
+      "row": 349,
+      "raw": "Manual of Accounting-657.322",
+      "status": "held",
+      "reason": "657.322 is narrower than the broad heading; needs review.",
+      "heading": "Manual of Accounting",
+      "recorded": "657.322"
+    },
+    {
+      "row": 350,
+      "raw": "Maoism- 335.4345",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Maoism",
+      "recorded": "335.4345"
+    },
+    {
+      "row": 351,
+      "raw": "Maritime Law -341.45",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Maritime Law",
+      "recorded": "341.45"
+    },
+    {
+      "row": 352,
+      "raw": "Maritime law-Great Britain Cases (Lloyd’s Law Reports)- 341.4503",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Maritime law-Great Britain Cases (Lloyd’s Law Reports)",
+      "recorded": "341.4503"
+    },
+    {
+      "row": 353,
+      "raw": "Market Research- 658.83",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Market Research",
+      "recorded": "658.83"
+    },
+    {
+      "row": 354,
+      "raw": "Marketing -658.8",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Marketing",
+      "recorded": "658.8"
+    },
+    {
+      "row": 355,
+      "raw": "Marketing Management- 658.8",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Marketing Management",
+      "recorded": "658.8"
+    },
+    {
+      "row": 356,
+      "raw": "Marriage-306.81-306.84",
+      "status": "held",
+      "reason": "Range or malformed notation; not expanded or repaired",
+      "heading": "Marriage",
+      "recorded": "306.81-306.84"
+    },
+    {
+      "row": 357,
+      "raw": "Marxism- 320.509",
+      "status": "held",
+      "reason": "320.509 conflicts with general Marxist ideology scope.",
+      "heading": "Marxism",
+      "recorded": "320.509"
+    },
+    {
+      "row": 358,
+      "raw": "Mathematical Economics- 330.1543",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Mathematical Economics",
+      "recorded": "330.1543"
+    },
+    {
+      "row": 359,
+      "raw": "Max Planck Encyclopedia of Public International Law -341",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Max Planck Encyclopedia of Public International Law",
+      "recorded": "341"
+    },
+    {
+      "row": 360,
+      "raw": "Media Law -343.099",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Media Law",
+      "recorded": "343.099"
+    },
+    {
+      "row": 361,
+      "raw": "Mediation-341.52",
+      "status": "held",
+      "reason": "341.52 is international dispute settlement; general mediation lacks context.",
+      "heading": "Mediation",
+      "recorded": "341.52"
+    },
+    {
+      "row": 362,
+      "raw": "Medical Jurisprudence- 614.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Medical Jurisprudence",
+      "recorded": "614.1"
+    },
+    {
+      "row": 363,
+      "raw": "Medical Law 344.041",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Medical Law",
+      "recorded": "344.041"
+    },
+    {
+      "row": 364,
+      "raw": "Medical Science- 610",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Medical Science",
+      "recorded": "610"
+    },
+    {
+      "row": 365,
+      "raw": "Mergers and Acquisition -346.6626",
+      "status": "held",
+      "reason": "346.6626 may contain a source typo; digits are not repaired.",
+      "heading": "Mergers and Acquisition",
+      "recorded": "346.6626"
+    },
+    {
+      "row": 366,
+      "raw": "Microbiology -576",
+      "status": "held",
+      "reason": "576 is older biological arrangement; edition unknown.",
+      "heading": "Microbiology",
+      "recorded": "576"
+    },
+    {
+      "row": 367,
+      "raw": "Microeconomics - 338.5",
+      "status": "held",
+      "reason": "338.5 is economics of production, not general microeconomics.",
+      "heading": "Microeconomics",
+      "recorded": "338.5"
+    },
+    {
+      "row": 368,
+      "raw": "Migration- 304.8",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Migration",
+      "recorded": "304.8"
+    },
+    {
+      "row": 369,
+      "raw": "Military Law- 343.01",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Military Law",
+      "recorded": "343.01"
+    },
+    {
+      "row": 370,
+      "raw": "Minerals- 333.85",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Minerals",
+      "recorded": "333.85"
+    },
+    {
+      "row": 371,
+      "raw": "Minorities Rights-323.154",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Minorities Rights",
+      "recorded": "323.154"
+    },
+    {
+      "row": 372,
+      "raw": "Minority Study-305.8",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Minority Study",
+      "recorded": "305.8"
+    },
+    {
+      "row": 373,
+      "raw": "Modern Accountancy- 657.6",
+      "status": "held",
+      "reason": "657.6 is a narrower accounting class; general heading unverified.",
+      "heading": "Modern Accountancy",
+      "recorded": "657.6"
+    },
+    {
+      "row": 374,
+      "raw": "Modern Indian Culture- 306.0954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Modern Indian Culture",
+      "recorded": "306.0954"
+    },
+    {
+      "row": 375,
+      "raw": "Mohammedan Law -340.59",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Mohammedan Law",
+      "recorded": "340.59"
+    },
+    {
+      "row": 376,
+      "raw": "Money Planning- 332.4",
+      "status": "held",
+      "reason": "332.4 is money/monetary systems; personal-finance meaning unresolved.",
+      "heading": "Money Planning",
+      "recorded": "332.4"
+    },
+    {
+      "row": 377,
+      "raw": "Mooting- 340.07",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Mooting",
+      "recorded": "340.07"
+    },
+    {
+      "row": 378,
+      "raw": "Motivation, Morale, Discipline- 658.314",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Motivation, Morale, Discipline",
+      "recorded": "658.314"
+    },
+    {
+      "row": 379,
+      "raw": "Movement of Population- 304.8",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Movement of Population",
+      "recorded": "304.8"
+    },
+    {
+      "row": 380,
+      "raw": "Muslim Law – 340.59",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Muslim Law",
+      "recorded": "340.59"
+    },
+    {
+      "row": 381,
+      "raw": "Nanotechnology -620.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Nanotechnology",
+      "recorded": "620.5"
+    },
+    {
+      "row": 382,
+      "raw": "National Human Rights Commission of India- 323.4061095",
+      "status": "held",
+      "reason": "Recorded geographic tail may be truncated; not repaired.",
+      "heading": "National Human Rights Commission of India",
+      "recorded": "323.4061095"
+    },
+    {
+      "row": 383,
+      "raw": "National Security-India- 355.033054",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "National Security-India",
+      "recorded": "355.033054"
+    },
+    {
+      "row": 384,
+      "raw": "Nationalism- 320.54",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Nationalism",
+      "recorded": "320.54"
+    },
+    {
+      "row": 385,
+      "raw": "Negotiable Instruments act -346.096",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Negotiable Instruments act",
+      "recorded": "346.096"
+    },
+    {
+      "row": 386,
+      "raw": "Negotiation- 658.4052",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Negotiation",
+      "recorded": "658.4052"
+    },
+    {
+      "row": 387,
+      "raw": "Nietzsche, Friedrich Wilhelm (German philosopher)- 193",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Nietzsche, Friedrich Wilhelm (German philosopher)",
+      "recorded": "193"
+    },
+    {
+      "row": 388,
+      "raw": "Nimmer on Copyright -346.048",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Nimmer on Copyright",
+      "recorded": "346.048"
+    },
+    {
+      "row": 389,
+      "raw": "Nuclear Law- 343.0925",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Nuclear Law",
+      "recorded": "343.0925"
+    },
+    {
+      "row": 390,
+      "raw": "Nuclear Physics- 539.7",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Nuclear Physics",
+      "recorded": "539.7"
+    },
+    {
+      "row": 391,
+      "raw": "Obesity-616.8526",
+      "status": "held",
+      "reason": "616.8526 does not establish general obesity scope.",
+      "heading": "Obesity",
+      "recorded": "616.8526"
+    },
+    {
+      "row": 392,
+      "raw": "Oil and Gas-Law- 343.0926",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Oil and Gas-Law",
+      "recorded": "343.0926"
+    },
+    {
+      "row": 393,
+      "raw": "Operations Management -658.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Operations Management",
+      "recorded": "658.5"
+    },
+    {
+      "row": 394,
+      "raw": "Operation Research –Management-658.4034",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Operation Research –Management",
+      "recorded": "658.4034"
+    },
+    {
+      "row": 395,
+      "raw": "Oppression and Mismanagement-346.066",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Oppression and Mismanagement",
+      "recorded": "346.066"
+    },
+    {
+      "row": 396,
+      "raw": "Optical Fiber -621.3678",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Optical Fiber",
+      "recorded": "621.3678"
+    },
+    {
+      "row": 397,
+      "raw": "Optics-535",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Optics",
+      "recorded": "535"
+    },
+    {
+      "row": 398,
+      "raw": "Organic Chemistry -547",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Organic Chemistry",
+      "recorded": "547"
+    },
+    {
+      "row": 399,
+      "raw": "Organization Development- 658.406",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Organization Development",
+      "recorded": "658.406"
+    },
+    {
+      "row": 400,
+      "raw": "Organizational Behavior -658.3",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Organizational Behavior",
+      "recorded": "658.3"
+    },
+    {
+      "row": 401,
+      "raw": "Organizational Theory-658.001",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Organizational Theory",
+      "recorded": "658.001"
+    },
+    {
+      "row": 402,
+      "raw": "Palmers Company Law -346.0668",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Palmers Company Law",
+      "recorded": "346.0668"
+    },
+    {
+      "row": 403,
+      "raw": "Panchayati Raj- 320.8",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Panchayati Raj",
+      "recorded": "320.8"
+    },
+    {
+      "row": 404,
+      "raw": "Parliamentary Procedure-342.05",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Parliamentary Procedure",
+      "recorded": "342.05"
+    },
+    {
+      "row": 405,
+      "raw": "Partnership Law -346.0682",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Partnership Law",
+      "recorded": "346.0682"
+    },
+    {
+      "row": 406,
+      "raw": "Patent -346.0486",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Patent",
+      "recorded": "346.0486"
+    },
+    {
+      "row": 407,
+      "raw": "Performance rating(Evaluation)-658.3125",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Performance rating(Evaluation)",
+      "recorded": "658.3125"
+    },
+    {
+      "row": 408,
+      "raw": "Personal Finance-332.024",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Personal Finance",
+      "recorded": "332.024"
+    },
+    {
+      "row": 409,
+      "raw": "Petroleum- 665.5",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Petroleum",
+      "recorded": "665.5"
+    },
+    {
+      "row": 410,
+      "raw": "Petrology-552.22",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Petrology",
+      "recorded": "552.22"
+    },
+    {
+      "row": 411,
+      "raw": "Pharmaceutical -615.422",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Pharmaceutical",
+      "recorded": "615.422"
+    },
+    {
+      "row": 412,
+      "raw": "Pharmacognosy – 615.321",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Pharmacognosy",
+      "recorded": "615.321"
+    },
+    {
+      "row": 413,
+      "raw": "Pharmacology- 615.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Pharmacology",
+      "recorded": "615.1"
+    },
+    {
+      "row": 414,
+      "raw": "Philosophy- 180",
+      "status": "held",
+      "reason": "180 is ancient/medieval/eastern philosophy, not philosophy generally.",
+      "heading": "Philosophy",
+      "recorded": "180"
+    },
+    {
+      "row": 415,
+      "raw": "Philosophy- Germany and Austria- 193",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Philosophy- Germany and Austria",
+      "recorded": "193"
+    },
+    {
+      "row": 416,
+      "raw": "Philosophy of law -340.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Philosophy of law",
+      "recorded": "340.1"
+    },
+    {
+      "row": 417,
+      "raw": "Physical & theoretical chemistry- 541",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Physical & theoretical chemistry",
+      "recorded": "541"
+    },
+    {
+      "row": 418,
+      "raw": "Physics-530",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Physics",
+      "recorded": "530"
+    },
+    {
+      "row": 419,
+      "raw": "Physiology (Human)- 612",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Physiology (Human)",
+      "recorded": "612"
+    },
+    {
+      "row": 420,
+      "raw": "Plant Physiology-581.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Plant Physiology",
+      "recorded": "581.1"
+    },
+    {
+      "row": 421,
+      "raw": "Pleadings- 347.072",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Pleadings",
+      "recorded": "347.072"
+    },
+    {
+      "row": 422,
+      "raw": "Police Ethics- 174.936323",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Police Ethics",
+      "recorded": "174.936323"
+    },
+    {
+      "row": 423,
+      "raw": "Political Leadership- 324.22",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Political Leadership",
+      "recorded": "324.22"
+    },
+    {
+      "row": 424,
+      "raw": "Political Parties-China- 324.251",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Political Parties-China",
+      "recorded": "324.251"
+    },
+    {
+      "row": 425,
+      "raw": "Political Parties-India- 324.254",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Political Parties-India",
+      "recorded": "324.254"
+    },
+    {
+      "row": 426,
+      "raw": "Political Parties-United kingdom- 324.241",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Political Parties-United kingdom",
+      "recorded": "324.241"
+    },
+    {
+      "row": 427,
+      "raw": "Political Psychology- 320.019",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Political Psychology",
+      "recorded": "320.019"
+    },
+    {
+      "row": 428,
+      "raw": "Political Research- 320.072",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Political Research",
+      "recorded": "320.072"
+    },
+    {
+      "row": 429,
+      "raw": "Political Science – 320",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Political Science",
+      "recorded": "320"
+    },
+    {
+      "row": 430,
+      "raw": "Political Theory- 320.01",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Political Theory",
+      "recorded": "320.01"
+    },
+    {
+      "row": 431,
+      "raw": "Political Thinkers- 320.092",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Political Thinkers",
+      "recorded": "320.092"
+    },
+    {
+      "row": 432,
+      "raw": "Political Thought- 320.509",
+      "status": "held",
+      "reason": "320.509 does not establish broad political thought.",
+      "heading": "Political Thought",
+      "recorded": "320.509"
+    },
+    {
+      "row": 433,
+      "raw": "Politics -320",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Politics",
+      "recorded": "320"
+    },
+    {
+      "row": 434,
+      "raw": "Politics- India-320.954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Politics- India",
+      "recorded": "320.954"
+    },
+    {
+      "row": 435,
+      "raw": "Politics- Russia- 320.947",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Politics- Russia",
+      "recorded": "320.947"
+    },
+    {
+      "row": 436,
+      "raw": "Politics- Saudi Arabia- 320.9538",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Politics- Saudi Arabia",
+      "recorded": "320.9538"
+    },
+    {
+      "row": 437,
+      "raw": "Politics-China- 320.951",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Politics-China",
+      "recorded": "320.951"
+    },
+    {
+      "row": 438,
+      "raw": "Politics-Great Britain- 320.941",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Politics-Great Britain",
+      "recorded": "320.941"
+    },
+    {
+      "row": 439,
+      "raw": "Politics-Israel-320.95694",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Politics-Israel",
+      "recorded": "320.95694"
+    },
+    {
+      "row": 440,
+      "raw": "Politics-United States- 320.973",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Politics-United States",
+      "recorded": "320.973"
+    },
+    {
+      "row": 441,
+      "raw": "Polymer Science- 541.2254",
+      "status": "held",
+      "reason": "541.2254 requires verification against macromolecular chemistry.",
+      "heading": "Polymer Science",
+      "recorded": "541.2254"
+    },
+    {
+      "row": 442,
+      "raw": "Poverty- 339.46",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Poverty",
+      "recorded": "339.46"
+    },
+    {
+      "row": 443,
+      "raw": "Practical Chemistry-543",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Practical Chemistry",
+      "recorded": "543"
+    },
+    {
+      "row": 444,
+      "raw": "Practical Pharmacy- 615.4",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Practical Pharmacy",
+      "recorded": "615.4"
+    },
+    {
+      "row": 445,
+      "raw": "Prejudice- 303.385",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Prejudice",
+      "recorded": "303.385"
+    },
+    {
+      "row": 446,
+      "raw": "Price determination- 658.816",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Price determination",
+      "recorded": "658.816"
+    },
+    {
+      "row": 447,
+      "raw": "Private Equity- 332.67253",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Private Equity",
+      "recorded": "332.67253"
+    },
+    {
+      "row": 448,
+      "raw": "Private International Law (Conflict of laws)– 340.9",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Private International Law (Conflict of laws)",
+      "recorded": "340.9"
+    },
+    {
+      "row": 449,
+      "raw": "Production-338",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Production",
+      "recorded": "338"
+    },
+    {
+      "row": 450,
+      "raw": "Project Finance- 332.6722",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Project Finance",
+      "recorded": "332.6722"
+    },
+    {
+      "row": 451,
+      "raw": "Project Management-658.404",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Project Management",
+      "recorded": "658.404"
+    },
+    {
+      "row": 452,
+      "raw": "Propaganda- 303.375",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Propaganda",
+      "recorded": "303.375"
+    },
+    {
+      "row": 453,
+      "raw": "Property Law -346.0436",
+      "status": "held",
+      "reason": "346.0436 is narrower than general property law and conflicts with source succession row.",
+      "heading": "Property Law",
+      "recorded": "346.0436"
+    },
+    {
+      "row": 454,
+      "raw": "Prostitution-306.74",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Prostitution",
+      "recorded": "306.74"
+    },
+    {
+      "row": 455,
+      "raw": "Psychological Therapy-616.8914",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Psychological Therapy",
+      "recorded": "616.8914"
+    },
+    {
+      "row": 456,
+      "raw": "Psychology and Law- 340.19",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Psychology and Law",
+      "recorded": "340.19"
+    },
+    {
+      "row": 457,
+      "raw": "Psychology-180",
+      "status": "held",
+      "reason": "180 is not a general psychology class; conflicts with the existing 150 guide.",
+      "heading": "Psychology",
+      "recorded": "180"
+    },
+    {
+      "row": 458,
+      "raw": "Public Administration- 351",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Public Administration",
+      "recorded": "351"
+    },
+    {
+      "row": 459,
+      "raw": "Public Finance -336",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Public Finance",
+      "recorded": "336"
+    },
+    {
+      "row": 460,
+      "raw": "Public International Law -341",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Public International Law",
+      "recorded": "341"
+    },
+    {
+      "row": 461,
+      "raw": "Public Law- 342.41",
+      "status": "held",
+      "reason": "342.41 has jurisdiction-specific meaning not supplied by the broad heading.",
+      "heading": "Public Law",
+      "recorded": "342.41"
+    },
+    {
+      "row": 462,
+      "raw": "Public Policy -320.6",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Public Policy",
+      "recorded": "320.6"
+    },
+    {
+      "row": 463,
+      "raw": "Public Private Partnership-346.0682",
+      "status": "held",
+      "reason": "346.0682 partnership-law scope requires review for public/private procurement.",
+      "heading": "Public Private Partnership",
+      "recorded": "346.0682"
+    },
+    {
+      "row": 464,
+      "raw": "Public Relations- 659.2",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Public Relations",
+      "recorded": "659.2"
+    },
+    {
+      "row": 465,
+      "raw": "Quantitative Analysis -545",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Quantitative Analysis",
+      "recorded": "545"
+    },
+    {
+      "row": 466,
+      "raw": "Quantitative Aptitude -076",
+      "status": "held",
+      "reason": "076 appears local examination arrangement.",
+      "heading": "Quantitative Aptitude",
+      "recorded": "076"
+    },
+    {
+      "row": 467,
+      "raw": "Quantitative Finance- 332.01",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Quantitative Finance",
+      "recorded": "332.01"
+    },
+    {
+      "row": 468,
+      "raw": "Refugee Law – 341.481",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Refugee Law",
+      "recorded": "341.481"
+    },
+    {
+      "row": 469,
+      "raw": "Registration Act -348",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Registration Act",
+      "recorded": "348"
+    },
+    {
+      "row": 470,
+      "raw": "Relation of International and domestic law-341.04",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Relation of International and domestic law",
+      "recorded": "341.04"
+    },
+    {
+      "row": 471,
+      "raw": "Religion in India -200.954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Religion in India",
+      "recorded": "200.954"
+    },
+    {
+      "row": 472,
+      "raw": "Religions & Politics- 322.1",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Religions & Politics",
+      "recorded": "322.1"
+    },
+    {
+      "row": 473,
+      "raw": "Religions of Indic Origin-294",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Religions of Indic Origin",
+      "recorded": "294"
+    },
+    {
+      "row": 474,
+      "raw": "Remote Sensing Technology- 621.3678",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Remote Sensing Technology",
+      "recorded": "621.3678"
+    },
+    {
+      "row": 475,
+      "raw": "Renewable Energy -333.794",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Renewable Energy",
+      "recorded": "333.794"
+    },
+    {
+      "row": 476,
+      "raw": "Renewable Energy Resources- 621.042",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Renewable Energy Resources",
+      "recorded": "621.042"
+    },
+    {
+      "row": 477,
+      "raw": "Research Metrology -340.072",
+      "status": "held",
+      "reason": "Heading appears to be a methodology typo; legal context not explicit.",
+      "heading": "Research Metrology",
+      "recorded": "340.072"
+    },
+    {
+      "row": 478,
+      "raw": "Restatement of Law -347.07",
+      "status": "held",
+      "reason": "347.07 procedural scope does not establish general restatements.",
+      "heading": "Restatement of Law",
+      "recorded": "347.07"
+    },
+    {
+      "row": 479,
+      "raw": "Retail Marketing- 658.87",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Retail Marketing",
+      "recorded": "658.87"
+    },
+    {
+      "row": 480,
+      "raw": "Right to die-174.24",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Right to die",
+      "recorded": "174.24"
+    },
+    {
+      "row": 481,
+      "raw": "Right to Information -342.085",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Right to Information",
+      "recorded": "342.085"
+    },
+    {
+      "row": 482,
+      "raw": "Rome Statute of the International Criminal Court- 345.0122",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Rome Statute of the International Criminal Court",
+      "recorded": "345.0122"
+    },
+    {
+      "row": 483,
+      "raw": "Rural Development- 307.1412",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Rural Development",
+      "recorded": "307.1412"
+    },
+    {
+      "row": 484,
+      "raw": "Rural Marketing- 658.800954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Rural Marketing",
+      "recorded": "658.800954"
+    },
+    {
+      "row": 485,
+      "raw": "Rural Sociology- 307.72",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Rural Sociology",
+      "recorded": "307.72"
+    },
+    {
+      "row": 486,
+      "raw": "Sale of Goods -346.072",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Sale of Goods",
+      "recorded": "346.072"
+    },
+    {
+      "row": 487,
+      "raw": "Sales Management- 658.81",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Sales Management",
+      "recorded": "658.81"
+    },
+    {
+      "row": 488,
+      "raw": "Sales Promotion-658.821",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Sales Promotion",
+      "recorded": "658.821"
+    },
+    {
+      "row": 489,
+      "raw": "Satellite Communications -621.38",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Satellite Communications",
+      "recorded": "621.38"
+    },
+    {
+      "row": 490,
+      "raw": "Satellite Remote sensing-621.38",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Satellite Remote sensing",
+      "recorded": "621.38"
+    },
+    {
+      "row": 491,
+      "raw": "Science – 500",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Science",
+      "recorded": "500"
+    },
+    {
+      "row": 492,
+      "raw": "Science and Ethics-174.28",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Science and Ethics",
+      "recorded": "174.28"
+    },
+    {
+      "row": 493,
+      "raw": "SEBI -346.066",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "SEBI",
+      "recorded": "346.066"
+    },
+    {
+      "row": 494,
+      "raw": "Secularism- 211.6",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Secularism",
+      "recorded": "211.6"
+    },
+    {
+      "row": 495,
+      "raw": "Securities Law- 346.06646",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Securities Law",
+      "recorded": "346.06646"
+    },
+    {
+      "row": 496,
+      "raw": "Securitization- 346.0666",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Securitization",
+      "recorded": "346.0666"
+    },
+    {
+      "row": 497,
+      "raw": "Selected Works of Jawaharlal Nehru -954.042092",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Selected Works of Jawaharlal Nehru",
+      "recorded": "954.042092"
+    },
+    {
+      "row": 498,
+      "raw": "Separated & Divorced Women-306.893",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Separated & Divorced Women",
+      "recorded": "306.893"
+    },
+    {
+      "row": 499,
+      "raw": "Services Law -342.066",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Services Law",
+      "recorded": "342.066"
+    },
+    {
+      "row": 500,
+      "raw": "Services Tax -343.0558",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Services Tax",
+      "recorded": "343.0558"
+    },
+    {
+      "row": 501,
+      "raw": "Sexual Harassment of Women-Law- 345.0253",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Sexual Harassment of Women-Law",
+      "recorded": "345.0253"
+    },
+    {
+      "row": 502,
+      "raw": "Sexual Offenders-616.8582",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Sexual Offenders",
+      "recorded": "616.8582"
+    },
+    {
+      "row": 503,
+      "raw": "Share Valuation- 332.63221",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Share Valuation",
+      "recorded": "332.63221"
+    },
+    {
+      "row": 504,
+      "raw": "Small Business- 338.642",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Small Business",
+      "recorded": "338.642"
+    },
+    {
+      "row": 505,
+      "raw": "Social Anthropology- 306",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Anthropology",
+      "recorded": "306"
+    },
+    {
+      "row": 506,
+      "raw": "Social Change- Causes- 303.483",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Change- Causes",
+      "recorded": "303.483"
+    },
+    {
+      "row": 507,
+      "raw": "Social Development-303.44",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Development",
+      "recorded": "303.44"
+    },
+    {
+      "row": 508,
+      "raw": "Social Entrepreneurship -658.408",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Entrepreneurship",
+      "recorded": "658.408"
+    },
+    {
+      "row": 509,
+      "raw": "Social Gerontology- 305.26",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Gerontology",
+      "recorded": "305.26"
+    },
+    {
+      "row": 510,
+      "raw": "Social Media Marketing- 658.872",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Media Marketing",
+      "recorded": "658.872"
+    },
+    {
+      "row": 511,
+      "raw": "Social Movements- 303.484",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Movements",
+      "recorded": "303.484"
+    },
+    {
+      "row": 512,
+      "raw": "Social Policy -361.61",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Policy",
+      "recorded": "361.61"
+    },
+    {
+      "row": 513,
+      "raw": "Social Psychology- 302",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Psychology",
+      "recorded": "302"
+    },
+    {
+      "row": 514,
+      "raw": "Social Research- 300.72",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Research",
+      "recorded": "300.72"
+    },
+    {
+      "row": 515,
+      "raw": "Social Research Methods- 301.072",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Research Methods",
+      "recorded": "301.072"
+    },
+    {
+      "row": 516,
+      "raw": "Social Structure-305",
+      "status": "held",
+      "reason": "305 is social groups rather than an independently verified structural classification.",
+      "heading": "Social Structure",
+      "recorded": "305"
+    },
+    {
+      "row": 517,
+      "raw": "Social Theory- 301.01",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Theory",
+      "recorded": "301.01"
+    },
+    {
+      "row": 518,
+      "raw": "Social Transformation-303.40954",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Transformation",
+      "recorded": "303.40954"
+    },
+    {
+      "row": 519,
+      "raw": "Social Work -361.3",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Social Work",
+      "recorded": "361.3"
+    },
+    {
+      "row": 520,
+      "raw": "Sociology – 301",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Sociology",
+      "recorded": "301"
+    },
+    {
+      "row": 521,
+      "raw": "Solid State Physics- 536.414",
+      "status": "held",
+      "reason": "536.414 is thermal properties, not general solid-state physics.",
+      "heading": "Solid State Physics",
+      "recorded": "536.414"
+    },
+    {
+      "row": 522,
+      "raw": "Space Law -341.47",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Space Law",
+      "recorded": "341.47"
+    },
+    {
+      "row": 523,
+      "raw": "Special Economic Zones (SEZ)-330.07",
+      "status": "held",
+      "reason": "330.07 concerns education/research, not special economic zones.",
+      "heading": "Special Economic Zones (SEZ)",
+      "recorded": "330.07"
+    },
+    {
+      "row": 524,
+      "raw": "Sport Sociology-306.483",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Sport Sociology",
+      "recorded": "306.483"
+    },
+    {
+      "row": 525,
+      "raw": "Sports Economics- 338.47796",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Sports Economics",
+      "recorded": "338.47796"
+    },
+    {
+      "row": 526,
+      "raw": "Sports Law- 344.099",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Sports Law",
+      "recorded": "344.099"
+    },
+    {
+      "row": 527,
+      "raw": "State Responsibility- 341.26",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "State Responsibility",
+      "recorded": "341.26"
+    },
+    {
+      "row": 528,
+      "raw": "Statistical Methods- 310",
+      "status": "held",
+      "reason": "310 is general statistics; methodological scope needs review.",
+      "heading": "Statistical Methods",
+      "recorded": "310"
+    },
+    {
+      "row": 529,
+      "raw": "Statistics-",
+      "status": "held",
+      "reason": "Missing or unsupported number"
+    },
+    {
+      "row": 530,
+      "raw": "Stock Market- 332.64",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Stock Market",
+      "recorded": "332.64"
+    },
+    {
+      "row": 531,
+      "raw": "Stocks- 332.6322",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Stocks",
+      "recorded": "332.6322"
+    },
+    {
+      "row": 532,
+      "raw": "Strategic Management- 658.4",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Strategic Management",
+      "recorded": "658.4"
+    },
+    {
+      "row": 533,
+      "raw": "Succession-346.052",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Succession",
+      "recorded": "346.052"
+    },
+    {
+      "row": 534,
+      "raw": "Supply Chain Management- 658.7",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Supply Chain Management",
+      "recorded": "658.7"
+    },
+    {
+      "row": 535,
+      "raw": "Surrogacy-306.8743",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Surrogacy",
+      "recorded": "306.8743"
+    },
+    {
+      "row": 536,
+      "raw": "Surveillance- 323.4482",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Surveillance",
+      "recorded": "323.4482"
+    },
+    {
+      "row": 537,
+      "raw": "Tax Law -343.04",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Tax Law",
+      "recorded": "343.04"
+    },
+    {
+      "row": 538,
+      "raw": "Taxation Law – 343.04",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Taxation Law",
+      "recorded": "343.04"
+    },
+    {
+      "row": 539,
+      "raw": "Technology Transfer -343.074",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Technology Transfer",
+      "recorded": "343.074"
+    },
+    {
+      "row": 540,
+      "raw": "Terrorism- 303.625",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Terrorism",
+      "recorded": "303.625"
+    },
+    {
+      "row": 541,
+      "raw": "Terrorism- 363.32509",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Terrorism",
+      "recorded": "363.32509"
+    },
+    {
+      "row": 542,
+      "raw": "Theory of Justice -340.11",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Theory of Justice",
+      "recorded": "340.11"
+    },
+    {
+      "row": 543,
+      "raw": "Tort law -346.03",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Tort law",
+      "recorded": "346.03"
+    },
+    {
+      "row": 544,
+      "raw": "Total Quality Management- 658.562",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Total Quality Management",
+      "recorded": "658.562"
+    },
+    {
+      "row": 545,
+      "raw": "Trademark -346.048",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Trademark",
+      "recorded": "346.048"
+    },
+    {
+      "row": 546,
+      "raw": "Training and Development- 658.3124",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Training and Development",
+      "recorded": "658.3124"
+    },
+    {
+      "row": 547,
+      "raw": "Transfer of Property -343.0436",
+      "status": "held",
+      "reason": "343.0436 conflicts with private property-law scope; possible source typo.",
+      "heading": "Transfer of Property",
+      "recorded": "343.0436"
+    },
+    {
+      "row": 548,
+      "raw": "Transgender Rights- 323.326",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Transgender Rights",
+      "recorded": "323.326"
+    },
+    {
+      "row": 549,
+      "raw": "Transport Law -343.093",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Transport Law",
+      "recorded": "343.093"
+    },
+    {
+      "row": 550,
+      "raw": "Travel Hygiene- 613.68",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Travel Hygiene",
+      "recorded": "613.68"
+    },
+    {
+      "row": 551,
+      "raw": "Treaties and Cases- 341.026",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Treaties and Cases",
+      "recorded": "341.026"
+    },
+    {
+      "row": 552,
+      "raw": "Treaties (Law of Treaties)- 341.37",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Treaties (Law of Treaties)",
+      "recorded": "341.37"
+    },
+    {
+      "row": 553,
+      "raw": "Trusts -346.059",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Trusts",
+      "recorded": "346.059"
+    },
+    {
+      "row": 554,
+      "raw": "UNCITRAL arbitration- 341.522",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "UNCITRAL arbitration",
+      "recorded": "341.522"
+    },
+    {
+      "row": 555,
+      "raw": "Uniform Civil Code- 346.54",
+      "status": "held",
+      "reason": "346.54 jurisdiction notation needs verification.",
+      "heading": "Uniform Civil Code",
+      "recorded": "346.54"
+    },
+    {
+      "row": 556,
+      "raw": "United Nations- 341.23",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "United Nations",
+      "recorded": "341.23"
+    },
+    {
+      "row": 557,
+      "raw": "United Nations Convention on the Law of the Sea-341.45",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "United Nations Convention on the Law of the Sea",
+      "recorded": "341.45"
+    },
+    {
+      "row": 558,
+      "raw": "United Nations Convention on the Rights of the Child-341.481",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "United Nations Convention on the Rights of the Child",
+      "recorded": "341.481"
+    },
+    {
+      "row": 559,
+      "raw": "Unskilled Labour- 331.798",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Unskilled Labour",
+      "recorded": "331.798"
+    },
+    {
+      "row": 560,
+      "raw": "Urban Planning- 307.1216",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Urban Planning",
+      "recorded": "307.1216"
+    },
+    {
+      "row": 561,
+      "raw": "Urbanization- 307.76",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Urbanization",
+      "recorded": "307.76"
+    },
+    {
+      "row": 562,
+      "raw": "Veterans’ Law-343.011",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Veterans’ Law",
+      "recorded": "343.011"
+    },
+    {
+      "row": 563,
+      "raw": "Vienna Convention- 341.37",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Vienna Convention",
+      "recorded": "341.37"
+    },
+    {
+      "row": 564,
+      "raw": "Violence- 303.62",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Violence",
+      "recorded": "303.62"
+    },
+    {
+      "row": 565,
+      "raw": "Wages- 331.21",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Wages",
+      "recorded": "331.21"
+    },
+    {
+      "row": 566,
+      "raw": "War- 303.66",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "War",
+      "recorded": "303.66"
+    },
+    {
+      "row": 567,
+      "raw": "Water resources- 333.91",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Water resources",
+      "recorded": "333.91"
+    },
+    {
+      "row": 568,
+      "raw": "Women and Law- 346.0134",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Women and Law",
+      "recorded": "346.0134"
+    },
+    {
+      "row": 569,
+      "raw": "Women and Society-305.4",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Women and Society",
+      "recorded": "305.4"
+    },
+    {
+      "row": 570,
+      "raw": "Women Workers- 331.4",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Women Workers",
+      "recorded": "331.4"
+    },
+    {
+      "row": 571,
+      "raw": "World Heritage Convention-344.09",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "World Heritage Convention",
+      "recorded": "344.09"
+    },
+    {
+      "row": 572,
+      "raw": "World History -909",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "World History",
+      "recorded": "909"
+    },
+    {
+      "row": 573,
+      "raw": "WTO- 382.92",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "WTO",
+      "recorded": "382.92"
+    },
+    {
+      "row": 574,
+      "raw": "Yearbook on International Law- 341.05",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Yearbook on International Law",
+      "recorded": "341.05"
+    },
+    {
+      "row": 575,
+      "raw": "Zanzibar Yearbook of Law-341.05",
+      "status": "imported",
+      "reason": "Source-list reference only; DDC edition not supplied",
+      "heading": "Zanzibar Yearbook of Law",
+      "recorded": "341.05"
+    }
+  ]
+}

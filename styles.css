@@ -2295,6 +2295,8 @@ input::placeholder, textarea::placeholder { color: var(--ink-faint); opacity: 1;
 .catalogue-online-toggle { display: flex; align-items: center; gap: 10px; font-size: .85rem; line-height: 1.5; }
 .catalogue-online-toggle input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--cobalt); }
 .catalogue-subject-query { font-family: var(--font-mono); font-size: .8rem; }
+.catalogue-evidence-jump { margin: 12px 0; font-size: .85rem; line-height: 1.5; }
+.catalogue-evidence-jump a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
 .catalogue-discipline { margin-top: 24px; }
 .catalogue-discipline > h3 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 12px; }
 .catalogue-number-group { margin: 12px 0; padding: 16px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-subtle); }
@@ -2311,3 +2313,13 @@ input::placeholder, textarea::placeholder { color: var(--ink-faint); opacity: 1;
 .catalogue-without-ddc { margin-top: 20px; }
 .catalogue-without-ddc li { margin: 8px 0; }
 .catalogue-subject-empty { padding: 14px; border: 1px solid var(--line); border-radius: 4px; line-height: 1.6; }
+.catalogue-book-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin-block: 1rem; }
+.catalogue-book-fields label { display: grid; gap: .45rem; }
+.catalogue-book-candidates { display: grid; gap: 1rem; margin-block: 1rem; }
+.catalogue-book-candidate { border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; overflow-wrap: anywhere; }
+.catalogue-book-candidate .copy-button { display: block; margin-top: .75rem; }
+.catalogue-book-cover { max-width: 80px; height: auto; float: right; margin: 0 0 .75rem .75rem; }
+.catalogue-book-candidate::after { content: ""; display: block; clear: both; }
+#catalogue-books input, #catalogue-books textarea { width: 100%; box-sizing: border-box; }
+#catalogue-books input[type="checkbox"] { width: auto; margin-right: .5rem; }
+#catalogue-batch-output details { margin-block: .75rem; overflow-wrap: anywhere; }

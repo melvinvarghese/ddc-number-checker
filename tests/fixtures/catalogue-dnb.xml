@@ -1,0 +1,92 @@
+<searchRetrieveResponse xmlns:ns0="http://www.loc.gov/MARC21/slim"><recordData><ns0:record type="Bibliographic">
+    <ns0:leader>00000nam a22000008c 4500</ns0:leader>
+    <ns0:controlfield tag="001">1203448600</ns0:controlfield>
+    <ns0:datafield tag="020" ind1=" " ind2=" ">
+      <ns0:subfield code="a">9783110564617</ns0:subfield>
+      <ns0:subfield code="c">: EUR 68.95 (DE) (freier Preis), EUR 68.95 (AT) (freier Preis)</ns0:subfield>
+      <ns0:subfield code="9">978-3-11-056461-7</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="020" ind1=" " ind2=" ">
+      <ns0:subfield code="a">3110564610</ns0:subfield>
+      <ns0:subfield code="9">3-11-056461-0</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="082" ind1="7" ind2="4">
+      <ns0:subfield code="8">2\p</ns0:subfield>
+      <ns0:subfield code="a">540</ns0:subfield>
+      <ns0:subfield code="q">DE-101</ns0:subfield>
+      <ns0:subfield code="2">23sdnb</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="100" ind1="1" ind2=" ">
+      <ns0:subfield code="a">Brook, David</ns0:subfield>
+      <ns0:subfield code="4">aut</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="245" ind1="1" ind2="0">
+      <ns0:subfield code="a">Mechanistic Organic Chemistry</ns0:subfield>
+      <ns0:subfield code="c">David Brook</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="264" ind1=" " ind2="1">
+      <ns0:subfield code="a">Berlin</ns0:subfield>
+      <ns0:subfield code="b">De Gruyter</ns0:subfield>
+      <ns0:subfield code="c">2029</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(Produktform)Paperback / softback</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(Zielgruppe)Fachhochschul-/Hochschulausbildung</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(Zielgruppe)Fachhochschul-/Hochschulausbildung</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BISAC Subject Heading)SCI013040</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BISAC Subject Heading)SCI013000: SCI013000 SCIENCE / Chemistry / General</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BISAC Subject Heading)SCI013010: SCI013010 SCIENCE / Chemistry / Analytic</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BISAC Subject Heading)SCI013070: SCI013070 SCIENCE / Chemistry / Computational &amp; Molecular Modeling</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BISAC Subject Heading)SCI078000: SCI078000 SCIENCE / Spectroscopy &amp; Spectrum Analysis</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BIC subject category)GTG: General studies</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BIC subject category)PNF: Analytical chemistry</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BIC subject category)PNFS: Spectrum analysis, spectrochemistry, mass spectrometry</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BIC subject category)PNN: Organic chemistry</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BIC subject category)PNRP: Quantum &amp; theoretical chemistry</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">Organische Chemie</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">Reaktionsmechanismus</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">Chemische Reaktion</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">Reaktionskinetik</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">TB: Textbook</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(BISAC Subject Heading)SCI013040</ns0:subfield>
+    </ns0:datafield>
+    <ns0:datafield tag="653" ind1=" " ind2=" ">
+      <ns0:subfield code="a">(VLB-WN)1654: Hardcover, Softcover / Chemie/Organische Chemie</ns0:subfield>
+    </ns0:datafield>
+    </ns0:record></recordData></searchRetrieveResponse>

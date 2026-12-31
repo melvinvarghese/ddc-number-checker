@@ -160,7 +160,11 @@
   <script src="ddc-validation.js" defer></script>
   <script src="classification-engine.js" defer></script>
   <script src="historical-search.js" defer></script>
+  <script src="library-reference.js" defer></script>
+  <script src="oclc-reference.js" defer></script>
   <script src="catalogue/subject-search.js" defer></script>
+  <script src="catalogue/book-search.js" defer></script>
+  <script src="catalogue/book-ui.js" defer></script>
   <script src="catalogue/subject-ui.js" defer></script>
   <script src="app.js" defer></script>
   <script src="subject-rules-extra.js" defer></script>
@@ -177,6 +181,7 @@
       <button id="menu-toggle" class="copy-button" type="button" aria-expanded="false" aria-controls="workspace-nav">Menu</button>
       <nav id="workspace-nav" class="top-links" aria-label="Helpful links">
         <a class="top-link" href="#search-form">Search</a>
+        <a class="top-link" href="#catalogue-books">ISBN / title lookup</a>
         <a class="top-link" href="#decision-history">History</a>
         <a class="top-link" href="./guides/">Guides</a>
         <a class="top-link" href="https://melvinvarghese.in/dewey-decimal-classification-list-ddc-codes/?utm_source=ddc-finder&utm_medium=referral&utm_campaign=complete-ddc-list" target="_blank" rel="noopener noreferrer">Complete DDC number list <span class="arrow-ext" aria-hidden="true">↗</span></a>
@@ -386,7 +391,7 @@
         <section id="results" class="results-section" aria-live="polite" hidden></section>
       </div>
 
-      <section id="subject-catalogue-results" class="catalogue-subject-results" aria-live="polite" aria-label="Catalogue-backed subject evidence" hidden></section>
+      <section id="subject-catalogue-results" class="catalogue-subject-results" aria-label="Catalogue-backed subject evidence" hidden></section>
 
       <!-- Responsive AdSense placement -->
       <div class="ad-container" role="region" aria-label="Advertisement">
@@ -400,6 +405,34 @@
           (adsbygoogle = window.adsbygoogle || []).push({});
         </script>
       </div>
+
+      <section id="catalogue-books" class="batch-card" aria-labelledby="catalogue-books-title">
+        <h2 id="catalogue-books-title">Find a book in library catalogues</h2>
+        <p>Search by ISBN or title and author. Compare the records and verify the edition before borrowing a number.</p>
+        <form id="catalogue-book-form">
+          <div class="catalogue-book-fields">
+            <label>ISBN <span class="optional">or use a title below</span><input name="isbn" inputmode="numeric" maxlength="24" placeholder="9780743273565"></label>
+            <label>Book title<input name="title" maxlength="180" placeholder="The Great Gatsby"></label>
+            <label>Author <span class="optional">optional</span><input name="author" maxlength="120" placeholder="F. Scott Fitzgerald"></label>
+          </div>
+          <p class="field-hint">When an ISBN is entered, it takes priority. Open Library work records group editions; their numbers are not proof of an exact edition match.</p>
+          <button type="submit" class="copy-button">Find catalogue records</button>
+        </form>
+        <div id="catalogue-book-output" aria-live="polite"></div>
+        <details class="context-details">
+          <summary>Look up a list of ISBNs online</summary>
+          <label for="catalogue-isbn-list">ISBNs — up to 30, separated by lines, commas or spaces</label>
+          <textarea id="catalogue-isbn-list" rows="5" maxlength="4000" placeholder="9780743273565&#10;9780141439518"></textarea>
+          <div class="history-actions">
+            <button id="catalogue-batch-start" type="button" class="copy-button">Look up ISBN list</button>
+            <button id="catalogue-batch-stop" type="button" class="copy-button" disabled>Stop after current book</button>
+            <button id="catalogue-batch-export" type="button" class="copy-button" disabled>Export records CSV</button>
+          </div>
+          <p class="field-hint">Books are processed one at a time. This uses public catalogue APIs and can take several minutes. Closing this page ends the list; results stay on this page until reloaded.</p>
+          <div id="catalogue-batch-output" aria-live="polite"></div>
+        </details>
+        <p><a href="cataloguing-guide.html">How to verify a number, handle fiction and read catalogue evidence →</a></p>
+      </section>
 
       <!-- Expandable three-level DDC number browser -->
       <section id="class-browser" class="class-browser-card" aria-labelledby="browser-title">

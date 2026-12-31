@@ -1,5 +1,5 @@
 // DDC Finder Service Worker — Offline Support Cache
-const CACHE_NAME = "ddc-finder-v39";
+const CACHE_NAME = "ddc-finder-v44";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -13,8 +13,15 @@ const PRECACHE_ASSETS = [
   "./ddc-validation.js",
   "./classification-engine.js",
   "./historical-search.js",
+  "./library-reference.js",
+  "./oclc-reference.js",
+  "./docs/oclc-abridged15-index.json",
+  "./docs/gnlu-subject-index.json",
   "./catalogue/subject-search.js",
   "./catalogue/subject-ui.js",
+  "./catalogue/book-search.js",
+  "./catalogue/book-ui.js",
+  "./cataloguing-guide.html",
   "./docs/ddc19-subject-index.json",
   "./catalogue-config.js",
   "./sample-batch.csv",
@@ -56,6 +63,17 @@ self.addEventListener("fetch", event => {
 
   // Skip non-GET requests
   if (event.request.method !== "GET") return;
+
+  // Live catalogue evidence has its own short-lived backend cache. Never
+  // answer it from the static/offline shell cache, even for the same subject.
+  if (url.origin === self.location.origin && url.pathname.startsWith("/api/catalogue/")) {
+    event.respondWith(fetch(event.request, { cache: "no-store" }).catch(() =>
+      new Response(JSON.stringify({ error: "Online catalogue search is unavailable." }), {
+        status: 503, headers: { "Content-Type": "application/json" }
+      })
+    ));
+    return;
+  }
 
   // For Open Library, Google Books, and remote catalogue APIs: network-first with graceful fallback
   if (url.origin !== self.location.origin) {

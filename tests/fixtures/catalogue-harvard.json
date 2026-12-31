@@ -1,0 +1,263 @@
+{
+  "items": {
+    "mods": [
+      {
+        "titleInfo": [
+          {
+            "title": "European journal of organic chemistry"
+          },
+          {
+            "@type": "abbreviated",
+            "title": "Eur. j. org. chem",
+            "subTitle": "(Online)"
+          },
+          {
+            "@type": "alternative",
+            "title": "EurJOC"
+          },
+          {
+            "@type": "alternative",
+            "title": "Eur. J. Org. Chem"
+          }
+        ],
+        "name": [
+          {
+            "@type": "corporate",
+            "namePart": "Gesellschaft Deutscher Chemiker,",
+            "role": {
+              "roleTerm": {
+                "@type": "text",
+                "#text": "isusing body"
+              }
+            },
+            "nameIdentifier": "https://id.oclc.org/worldcat/entity/E39QH7JmqVYWVByDXQ9YhYcjxt"
+          },
+          {
+            "@type": "corporate",
+            "namePart": "Koninklijke Nederlandse Chemische Vereniging,",
+            "role": {
+              "roleTerm": {
+                "@type": "text",
+                "#text": "issuing body"
+              }
+            },
+            "nameIdentifier": "https://id.oclc.org/worldcat/entity/E39QH7JmthVxTT3PdHXPtBGhgg"
+          },
+          {
+            "@type": "corporate",
+            "namePart": "Koninklijke Vlaamse Chemische Vereniging,",
+            "role": {
+              "roleTerm": {
+                "@type": "text",
+                "#text": "issuing body"
+              }
+            },
+            "nameIdentifier": "https://id.oclc.org/worldcat/entity/E39QH7JmpvJRK4XdKPWv4twWPF"
+          },
+          {
+            "@type": "corporate",
+            "namePart": "Société royale de chimie (Belgium),",
+            "role": {
+              "roleTerm": {
+                "@type": "text",
+                "#text": "issuing body"
+              }
+            },
+            "nameIdentifier": "https://id.oclc.org/worldcat/entity/E39QQPVp7YrDY3W3pHFrrxP3GR"
+          },
+          {
+            "@type": "corporate",
+            "namePart": "Società chimica italiana,",
+            "role": {
+              "roleTerm": {
+                "@type": "text",
+                "#text": "issuing body"
+              }
+            },
+            "nameIdentifier": "https://id.oclc.org/worldcat/entity/E39QH7JmmQWq34QYrWDCXtjfFg"
+          },
+          {
+            "@type": "corporate",
+            "namePart": "Société française de chimie,",
+            "role": {
+              "roleTerm": {
+                "@type": "text",
+                "#text": "issuing body"
+              }
+            },
+            "nameIdentifier": "https://id.oclc.org/worldcat/entity/E39QH7JmppPcwr6c7pwTHHTb9t"
+          },
+          {
+            "@type": "corporate",
+            "namePart": "ChemPubSoc Europe,",
+            "role": {
+              "roleTerm": {
+                "@type": "text",
+                "#text": "issuing body"
+              }
+            },
+            "nameIdentifier": "https://id.oclc.org/worldcat/entity/E39QH7JmthHF7DFdMW3y6yt9c6"
+          }
+        ],
+        "subject": [
+          {
+            "@authority": "lcsh",
+            "topic": "Chemistry, Organic",
+            "genre": "Periodicals"
+          },
+          {
+            "@authority": "lcsh",
+            "topic": [
+              "Organic compounds",
+              "Synthesis"
+            ],
+            "genre": "Periodicals"
+          },
+          {
+            "@authority": "lcsh",
+            "topic": "Bioorganic chemistry",
+            "genre": "Periodicals"
+          },
+          {
+            "@authority": "lcsh",
+            "topic": "Physical organic chemistry",
+            "genre": "Periodicals"
+          }
+        ],
+        "classification": [
+          {
+            "@authority": "lcc",
+            "#text": "QD241"
+          },
+          {
+            "@authority": "nlm",
+            "#text": "W1 EU72DMM"
+          },
+          {
+            "@edition": "13",
+            "@authority": "ddc",
+            "#text": "547"
+          }
+        ],
+        "recordInfo": {
+          "descriptionStandard": "rda pn",
+          "recordContentSource": {
+            "@authority": "marcorg",
+            "#text": "DLM"
+          },
+          "recordCreationDate": {
+            "@encoding": "marc",
+            "#text": "990624"
+          },
+          "recordChangeDate": {
+            "@encoding": "iso8601",
+            "#text": "20250922"
+          },
+          "recordIdentifier": {
+            "@source": "MH:ALMA",
+            "#text": "99153546856003941"
+          },
+          "recordOrigin": "Converted from MARCXML to MODS version 3.8 using\n\t\t\t\t\tMARC21slim_MODS3-8_XSL2-0.xsl (Revision 2.79 2025/03/28)",
+          "languageOfCataloging": {
+            "languageTerm": {
+              "@type": "code",
+              "@authority": "iso639-2b",
+              "#text": "eng"
+            }
+          }
+        },
+        "originInfo": [
+          {
+            "place": {
+              "placeTerm": [
+                {
+                  "@type": "code",
+                  "@authority": "marccountry",
+                  "#text": "gw"
+                },
+                {
+                  "@type": "text",
+                  "@authority": "marccountry",
+                  "#text": "Germany"
+                }
+              ]
+            },
+            "dateIssued": [
+              {
+                "@encoding": "marc",
+                "@point": "start",
+                "#text": "1832"
+              },
+              {
+                "@encoding": "marc",
+                "@point": "end",
+                "#text": "9999"
+              }
+            ],
+            "issuance": "serial",
+            "frequency": [
+              "48 times a year, 2017-",
+              "36 times a year, 2007-2016",
+              "Monthly, 1998-2000",
+              "Semimonthly, 2001-2006"
+            ]
+          },
+          {
+            "@eventType": "publication",
+            "place": {
+              "placeTerm": {
+                "@type": "text",
+                "#text": "Weinheim, Germany :"
+              }
+            },
+            "agent": {
+              "namePart": "Wiley-VCH",
+              "role": {
+                "roleTerm": "publisher"
+              }
+            },
+            "dateIssued": "1832-"
+          }
+        ],
+        "genre": [
+          {
+            "@authority": "marcgt",
+            "#text": "periodical"
+          },
+          {
+            "@authority": "rdacontent",
+            "#text": "text"
+          },
+          {
+            "@authority": "Medical Subject Headings",
+            "#text": "Periodical"
+          },
+          {
+            "@authority": "Source not specified",
+            "#text": "Computer network resources."
+          },
+          {
+            "@authority": "aat",
+            "#text": "periodicals."
+          },
+          {
+            "@authority": "fast",
+            "#text": "Periodicals."
+          },
+          {
+            "@authority": "lcgft",
+            "#text": "Periodicals."
+          },
+          {
+            "@authority": "rvmgf",
+            "#text": "Périodiques."
+          },
+          {
+            "@authority": "thub",
+            "#text": "Revistes electròniques."
+          }
+        ]
+      }
+    ]
+  }
+}

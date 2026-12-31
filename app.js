@@ -143,6 +143,7 @@ function escapeHtml(value) {
 function renderEmpty(message, detail, shouldScroll = true) {
   results.hidden = false;
   results.innerHTML = '<div class="empty-state"><h2>' + escapeHtml(message) + '</h2><p>' + escapeHtml(detail) + '</p></div>';
+  window.DDCSubjectCatalogueUI?.refreshStatusLink();
   if (shouldScroll && !window.ddcBatchMode) results.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
 }
 
@@ -155,7 +156,7 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
   const isbn = book.isbn ? '<span class="meta-chip">ISBN: ' + escapeHtml(book.isbn) + '</span>' : "";
   const language = book.language ? '<span class="meta-chip">Language: ' + escapeHtml(book.language) + '</span>' : "";
   const contextMeta = [book.workTypeLabel, book.audienceLabel, book.approachLabel].filter(Boolean).map(value => '<span class="meta-chip">' + escapeHtml(value) + '</span>').join("");
-  const confidenceLabel = best.catalogueAnalogy ? "Catalogue analogy · review required" : best.historical ? "Historical reference · DDC 19" : options.selectedTopic ? "Selected topic" : sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
+  const confidenceLabel = best.oclcReference ? "OCLC Abridged 15 · 2012 reference" : best.libraryReference ? "Library subject list · verify before use" : best.catalogueRecord ? "Catalogue record · verify edition" : best.catalogueAnalogy ? "Catalogue analogy · review required" : best.historical ? "Historical reference · DDC 19" : options.selectedTopic ? "Selected topic" : sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
   const alternativeHtml = alternatives.length
     ? '<div class="result-divider"></div><h3 class="result-subtitle">Other possible subject areas</h3><ul class="alternatives">' +
       alternatives.map(item => '<li><span>' + escapeHtml(item.heading) + '</span><strong>' + escapeHtml(item.number) + '</strong></li>').join("") + '</ul>'
@@ -174,10 +175,10 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     '<div class="result-number-row"><div class="ddc-number' + (best.number.length > 10 ? ' ddc-number-long' : '') + '">' + escapeHtml(best.number) + '</div><button class="copy-button" type="button" id="copy-number">Copy DDC number</button></div>' +
     '<h2 class="ddc-heading">' + escapeHtml(best.heading) + '</h2>' +
     '<p class="result-description">' + escapeHtml(best.description) + '</p>' +
-    (best.sourceUrl ? '<p class="result-reason"><a href="' + escapeHtml(best.sourceUrl) + '" target="_blank" rel="noopener noreferrer">View the library catalogue record</a></p>' : "") + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") +
+    (best.sourceUrl ? '<p class="result-reason"><a href="' + escapeHtml(best.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + (best.oclcReference ? 'View the OCLC schedule PDF at this page' : best.libraryReference ? 'View the library subject list' : 'View the library catalogue record') + '</a></p>' : "") + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") +
     '<div class="result-meta">' + title + author + language + subject + isbn + contextMeta + '</div>' +
     '<details class="result-evidence"><summary>Why this was suggested</summary>' +
-    '<p class="result-reason">Matched terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. ' + (best.catalogueAnalogy ? 'The linked catalogue records contain these subjects or title terms. Their assigned numbers are evidence from related works, not an exact identification of your book.' : best.historical ? 'Your complete subject phrase matched the historical DDC 19 reference index. The edition and source PDF pages are cited above.' : 'The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.') + '</p>' +
+    '<p class="result-reason">Matched terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. ' + (best.oclcReference ? 'Your complete subject phrase matched an explicit caption or reviewed alias in the OCLC abridged schedule. This is a schedule reference, not a catalogue record for your book.' : best.libraryReference ? 'Your complete subject phrase matched an attributed library subject list. The source does not identify the DDC edition or classify your particular book.' : best.catalogueAnalogy ? 'The linked catalogue records contain these subjects or title terms. Their assigned numbers are evidence from related works, not an exact identification of your book.' : best.historical ? 'Your complete subject phrase matched the historical DDC 19 reference index. The edition and source PDF pages are cited above.' : 'The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.') + '</p>' +
     '<p class="result-reason"><strong>Classification context:</strong> DDC classification depends on the work’s subject, disciplinary focus and, where relevant, its approach or form. A title alone is not enough to settle the number.</p>' +
     '</details>' + alternativeHtml + summaryHtml + historicalHtml +
     '<div class="decision-box"><h3 class="result-subtitle">Record your cataloguing decision</h3><p class="result-reason">Choose the number you decide to use after checking the book and your authorised DDC source.</p><label class="decision-label" for="decision-number">Final number selected</label><select id="decision-number">' + ranked.slice(0, 4).map(item => '<option value="' + escapeHtml(item.number) + '">' + escapeHtml(item.number + ' — ' + item.heading) + '</option>').join("") + '</select><label class="decision-label" for="decision-note">Cataloguer’s note <span>(optional)</span></label><textarea id="decision-note" rows="2" maxlength="500" placeholder="Why did you choose this number? Note local policy or edition details…"></textarea><button class="copy-button decision-save" type="button" id="save-decision">Save decision on this device</button><p class="field-hint">Saved locally in this browser only. No account or cloud storage.</p></div>' +
@@ -194,11 +195,38 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
   });
   document.querySelector("#copy-number").addEventListener("click", event => copyText(best.number, event.currentTarget, "DDC number copied"));
   document.querySelector("#save-decision").addEventListener("click", () => saveDecision(book, ranked));
+  const oclcMatches = window.DDCOCLCReference?.search(window.DDCOCLCReference.entries, book.subject) || [];
+  if(oclcMatches.length && !best.oclcReference){
+    const section=document.createElement('section');section.className='oclc-reference-evidence';
+    const title=document.createElement('h3');title.className='result-subtitle';title.textContent='OCLC schedule references · Abridged Edition 15 (2012)';section.append(title);
+    const detail=document.createElement('p');detail.className='result-reason';detail.textContent='Explicit abridged schedule captions; verify hierarchy and current instructions. These are not live WebDewey updates.';section.append(detail);
+    for(const item of oclcMatches.slice(0,8)){
+      const line=document.createElement('p');line.textContent=item.number+' — '+item.heading+' · '+item.source.file+', PDF p. '+item.source.pdfPage+(item.source.printedPage?' (printed p. '+item.source.printedPage+')':'')+' ';
+      const link=document.createElement('a');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View OCLC PDF';line.append(link);
+      const review=document.createElement('button');review.type='button';review.className='copy-button';review.textContent='Review '+item.number;review.addEventListener('click',()=>{const note=document.querySelector('#decision-note')?.value || '';renderResults(book,[item]);if(note)document.querySelector('#decision-note').value=note;});line.append(document.createTextNode(' '),review);section.append(line);
+    }
+    document.querySelector('.decision-box')?.before(section);
+  }
+  const libraryMatches = window.DDCLibraryReference?.search(window.DDCLibraryReference.entries, book.subject) || [];
+  if (libraryMatches.length && !best.libraryReference) {
+    const reference = document.createElement('section'); reference.className='library-reference-evidence';
+    const heading=document.createElement('h3');heading.className='result-subtitle';heading.textContent='GNLU Library subject-list references';reference.append(heading);
+    const context=document.createElement('p');context.className='result-reason';context.textContent='Source-list evidence, not a book record. DDC edition not supplied; check the legal, disciplinary and jurisdictional context.';reference.append(context);
+    for(const item of libraryMatches){
+      const line=document.createElement('p');line.textContent=item.heading+' — recorded '+item.raw+' ';
+      const link=document.createElement('a');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View source';line.append(link);
+      const review=document.createElement('button');review.type='button';review.className='copy-button';review.textContent='Review '+item.number;
+      review.addEventListener('click',()=>{const note=document.querySelector('#decision-note')?.value || '';renderResults(book,[item]);if(note)document.querySelector('#decision-note').value=note;});line.append(document.createTextNode(' '),review);reference.append(line);
+    }
+    document.querySelector('.decision-box')?.before(reference);
+  }
   document.querySelector("#copy-summary").addEventListener("click", event => {
-    const summary = (book.title || book.subject) + (book.author ? " — " + book.author : "") + (book.isbn ? "\nISBN: " + book.isbn : "") + (book.language ? "\nLanguage: " + book.language : "") + (book.workTypeLabel ? "\nWork type: " + book.workTypeLabel : "") + (book.audienceLabel ? "\nAudience: " + book.audienceLabel : "") + (book.approachLabel ? "\nApproach: " + book.approachLabel : "") + "\nSuggested DDC: " + best.number + " — " + best.heading + "\nPreliminary suggestion; verify before cataloguing.";
+    const evidence = (best.catalogueEvidence || []).map(item => item.source + ': ' + item.title + ' · DDC ' + (item.number || item.raw) + ' (recorded ' + item.raw + ')' + (item.edition ? ' · edition ' + item.edition : '') + (item.field ? ' · ' + item.field : '') + ' · ' + item.recordUrl).join('\n');
+    const summary = (book.title || book.subject) + (book.author ? " — " + book.author : "") + (book.isbn ? "\nISBN: " + book.isbn : "") + (book.language ? "\nLanguage: " + book.language : "") + (book.workTypeLabel ? "\nWork type: " + book.workTypeLabel : "") + (book.audienceLabel ? "\nAudience: " + book.audienceLabel : "") + (book.approachLabel ? "\nApproach: " + book.approachLabel : "") + "\nSuggested DDC: " + best.number + " — " + best.heading + "\nPreliminary suggestion; verify before cataloguing." + (evidence ? '\nSource evidence:\n' + evidence : '');
     copyText(summary, event.currentTarget, "Summary copied");
   });
   results.hidden = false;
+  window.DDCSubjectCatalogueUI?.refreshStatusLink();
   if (options.scroll !== false && !window.ddcBatchMode) results.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
 }
 
@@ -414,8 +442,14 @@ function renderDecisionHistory() {
   list.innerHTML = records.slice(0, 30).map(record => {
     const date = new Date(record.savedAt);
     const dateText = Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
-    return '<article class="decision-entry"><div><strong>' + escapeHtml(record.title) + '</strong><span>' + escapeHtml([record.author, record.language, dateText].filter(Boolean).join(" · ")) + '</span></div><div class="decision-number"><strong>' + escapeHtml(record.selectedNumber) + '</strong><span>' + escapeHtml(record.selectedHeading || "") + '</span></div>' +
-      (record.note ? '<p>' + escapeHtml(record.note) + '</p>' : "") + '</article>';
+    const evidence = Array.isArray(record.catalogueEvidence) ? record.catalogueEvidence : [];
+    const sources = evidence.length ? '<details class="decision-catalogue-sources"><summary>' + evidence.length + ' source reference(s)</summary><ul>' + evidence.map(item => {
+      let url = '';
+      try { const value = new URL(item.recordUrl); if (value.protocol === 'https:' && ['openlibrary.org', 'id.lib.harvard.edu', 'd-nb.info', 'lccn.loc.gov', 'catalog.loc.gov', 'catalog.hathitrust.org', 'opac.k10plus.de', 'gnlu.ac.in', 'www.oclc.org'].includes(value.hostname)) url = value.href; } catch {}
+      return '<li>' + escapeHtml(item.source + ': ' + item.title + ' · DDC ' + (item.number || item.raw) + ' (recorded '+item.raw+')' + (item.edition ? ' · edition ' + item.edition : '') + (item.field ? ' · '+item.field : '')) + (url ? ' <a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">View source</a>' : '') + '</li>';
+    }).join('') + '</ul></details>' : '';
+    return '<article class="decision-entry"><div><strong>' + escapeHtml(record.title || record.subject || 'Cataloguing decision') + '</strong><span>' + escapeHtml([record.author, record.language, dateText].filter(Boolean).join(" · ")) + '</span></div><div class="decision-number"><strong>' + escapeHtml(record.selectedNumber) + '</strong><span>' + escapeHtml(record.selectedHeading || "") + '</span></div>' +
+      (record.note ? '<p>' + escapeHtml(record.note) + '</p>' : "") + sources + '</article>';
   }).join("");
 }
 
@@ -789,7 +823,7 @@ async function processBatch() {
   };
   const resultsList = [];
   try {
-    await loadHistoricalIndex();
+    await Promise.all([loadHistoricalIndex(), window.DDCLibraryReference.load(), window.DDCOCLCReference.load()]);
     for (let index = 0; index < books.length; index++) {
       const book = books[index];
       titleInput.value = book.title;
@@ -808,7 +842,7 @@ async function processBatch() {
       const historical = document.querySelector("#results .confidence")?.textContent.includes("Historical reference");
       resultsList.push({
         ...book, number, heading, alternatives,
-        status: historical ? "Historical DDC 19 reference — verify current schedule" : number ? "Preliminary suggestion — review required" : noMatch ? "No local match" : "Review needed"
+        status: document.querySelector('#results .confidence')?.textContent.includes('OCLC Abridged') ? "OCLC Abridged Edition 15 (2012) reference — verify current schedule" : document.querySelector('#results .confidence')?.textContent.includes('Library subject list') ? "GNLU library subject-list reference — edition not supplied; verify" : historical ? "Historical DDC 19 reference — verify current schedule" : number ? "Preliminary suggestion — review required" : noMatch ? "No local match" : "Review needed"
       });
       status.textContent = "Processed " + (index + 1) + " of " + books.length + " books…";
       if (index < books.length - 1) await new Promise(resolve => setTimeout(resolve, 0));
@@ -829,6 +863,7 @@ async function processBatch() {
     results.hidden = resultsWereHidden;
     button.textContent = "Process book list";
     window.ddcBatchMode = false;
+    window.DDCSubjectCatalogueUI?.refreshStatusLink();
 
   }
   renderBatch(resultsList, source, savedEdits);
@@ -1170,11 +1205,26 @@ form.addEventListener("submit", async event => {
   if (!window.ddcBatchMode) {
     [summaries, historicalIndex] = await Promise.all([
       book.subject ? loadDeweySummaries() : [],
-      book.subject ? loadHistoricalIndex() : []
+      book.subject ? loadHistoricalIndex() : [],
+      book.subject ? window.DDCLibraryReference.load() : [],
+      book.subject ? window.DDCOCLCReference.load() : []
     ]);
   }
   const historicalMatches = DDCHistorical.search(historicalIndex, book.subject);
   const summaryMatches = DDCClassification.rankSummaryRules(summaries, book.subject).slice(0, 3);
+  const oclcMatches = window.DDCOCLCReference.search(window.DDCOCLCReference.entries, book.subject);
+  const oclcRefinesBroadRule=ranked.length && !ranked.some(rule=>DDCClassification.normalize(rule.heading)===DDCClassification.normalize(book.subject)) && oclcMatches.length && oclcMatches.every(item=>item.number.startsWith(ranked[0].number+(ranked[0].number.includes('.')?'':'.')) || (ranked[0].number==='340' && item.number.startsWith('34')));
+  if((!ranked.length || oclcRefinesBroadRule) && oclcMatches.length && !summaryMatches.some(rule=>DDCClassification.normalize(rule.heading)===DDCClassification.normalize(book.subject))){
+    renderResults(book,oclcMatches);
+    if(!window.ddcBatchMode)suggestByMeaning(book,[...SUBJECT_RULES,...summaries],oclcMatches);
+    return;
+  }
+  const libraryMatches = window.DDCLibraryReference.search(window.DDCLibraryReference.entries, book.subject);
+  const refinesBroadRule = ranked.length && !ranked.some(rule => DDCClassification.normalize(rule.heading) === DDCClassification.normalize(book.subject)) && libraryMatches.length && libraryMatches.every(item => item.number.startsWith(ranked[0].number + (ranked[0].number.includes('.') ? '' : '.')) || (ranked[0].number === '340' && item.number.startsWith('34')));
+  if ((!ranked.length || refinesBroadRule) && libraryMatches.length && !summaryMatches.some(rule => DDCClassification.normalize(rule.heading) === DDCClassification.normalize(book.subject))) {
+    renderResults(book, libraryMatches);
+    return;
+  }
   if (!ranked.length && historicalMatches.length &&
       !summaryMatches.some(rule => DDCClassification.normalize(rule.heading) === DDCClassification.normalize(book.subject))) {
     renderResults(book, historicalMatches);

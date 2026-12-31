@@ -4,6 +4,8 @@
  * Leave blank until the Worker is deployed and at least one SRU endpoint is verified.
  */
 window.DDC_CATALOGUE_API = "";
+window.DDC_CATALOGUE_BOOK_API = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
+  ? "/api/catalogue/book" : "";
 
 // Optional deployed catalogue Worker URL ending in /subject-search.
 // The included local server supplies this route without deploying anything.

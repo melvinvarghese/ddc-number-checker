@@ -1,6 +1,10 @@
 # DDC Finder catalogue connector
 
+For multi-catalogue ISBN/title candidates and online ISBN batches, see [book lookup](BOOK-SEARCH.md). The local server supplies `/api/catalogue/book`; the optional Worker equivalent is `/book-search`.
+
 This folder contains a small Cloudflare Worker that queries reviewed Koha SRU endpoints and extracts Dewey numbers only from MARC 082.
+
+The Worker also supports **catalogue-backed subject search** using Open Library, Harvard Library and the German National Library. See [the subject-search guide](SUBJECT-SEARCH.md) for the local server, evidence workflow and optional hosted bridge. This route does not need a Kerala SRU endpoint configured.
 
 ## Why a Worker is needed
 
@@ -11,9 +15,9 @@ The DDC Finder website is static GitHub Pages. Browsers cannot reliably call eve
 1. Install Node.js on your computer if it is not already installed.
 2. From the repository folder, run `npx wrangler login` and complete Cloudflare's browser sign-in.
 3. Run `npx wrangler deploy`. The included [wrangler.toml](../wrangler.toml) deploys `catalogue/worker.js` as `ddc-finder-catalogue`.
-4. In Cloudflare → Workers & Pages → ddc-finder-catalogue → Settings → Variables, replace `CATALOGUE_SOURCES` with a JSON array of reviewed sources (see below). Keep `ALLOWED_ORIGINS` set to `https://melvinvarghese.github.io`.
+4. For the legacy title/ISBN SRU connector, replace `CATALOGUE_SOURCES` with a JSON array of reviewed sources (see below). `ALLOWED_ORIGINS` must include the frontend's actual origin; the supplied configuration includes the GitHub and custom DDC Finder origins.
 5. Copy the Worker URL, e.g. `https://ddc-finder-catalogue.<your-subdomain>.workers.dev/search`.
-6. Set `window.DDC_CATALOGUE_API` in `catalogue-config.js` to that URL and commit the change.
+6. Set `window.DDC_CATALOGUE_API` in `catalogue-config.js` to that URL. For subject search, use `window.DDC_CATALOGUE_SUBJECT_API` with the `/subject-search` URL instead. Save locally for review; publishing remains the site owner's decision.
 
 Do not put API secrets in `catalogue-config.js`. This connector only needs public SRU endpoints.
 

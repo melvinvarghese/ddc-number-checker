@@ -1,0 +1,41 @@
+{
+  "docs": [
+    {
+      "author_name": [
+        "Robert Thornton Morrison",
+        "Robert Neilson Boyd"
+      ],
+      "ddc": [
+        "547"
+      ],
+      "key": "/works/OL4102856W",
+      "title": "Organic chemistry",
+      "subject": [
+        "Organic Chemistry",
+        "Textbooks",
+        "Science textbooks",
+        "Chemistry textbooks",
+        "Chimie organique",
+        "Organische Chemie",
+        "Lehrbuch",
+        "Quimica Organica"
+      ]
+    },
+    {
+      "author_name": [
+        "T. W. Graham Solomons",
+        "Craig B. Fryhle"
+      ],
+      "ddc": [
+        "547"
+      ],
+      "key": "/works/OL15081543W",
+      "title": "Organic Chemistry",
+      "subject": [
+        "Organic Chemistry",
+        "Textbooks",
+        "Chemistry, organic"
+      ]
+    }
+  ]
+}

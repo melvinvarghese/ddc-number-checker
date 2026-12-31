@@ -7,8 +7,10 @@
  */
 
 import "./subject-search.js";
+import "./book-search.js";
 
 const subjectClient = globalThis.DDCSubjectCatalogues.createClient();
+const bookClient = globalThis.DDCBookCatalogues.createClient();
 const MAX_RESPONSE_BYTES = 1_000_000;
 const MAX_RECORDS_PER_SOURCE = 5;
 const REQUEST_TIMEOUT_MS = 8000;
@@ -182,6 +184,14 @@ export default {
     const allowedOrigins = (env.ALLOWED_ORIGINS || "https://melvinvarghese.github.io").split(",").map(value => value.trim()).filter(Boolean);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin, allowedOrigins) });
     const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/book-search") {
+      if (origin && !allowedOrigins.includes(origin)) return json({error:"Origin not allowed."},403,origin,allowedOrigins);
+      let input;
+      try { input = globalThis.DDCBookCatalogues.query(Object.fromEntries(url.searchParams)); }
+      catch(error) { return json({error:error.message},400,origin,allowedOrigins); }
+      try { return json(await bookClient.search(input),200,origin,allowedOrigins); }
+      catch { return json({error:"Catalogue lookup temporarily unavailable."},503,origin,allowedOrigins); }
+    }
     if (request.method === "GET" && url.pathname === "/subject-search") {
       if (origin && !allowedOrigins.includes(origin)) return json({ error: "Origin not allowed." }, 403, origin, allowedOrigins);
       const subject = url.searchParams.get("subject") || "";
@@ -193,7 +203,9 @@ export default {
       const cache = globalThis.caches?.default;
       const cached = cache ? await cache.match(key) : null;
       if (cached) return cached;
-      const data = await subjectClient.search(subject);
+      let data;
+      try { data = await subjectClient.search(subject); }
+      catch (error) { return json({ error: "Catalogue search is temporarily busy." }, error.status || 503, origin, allowedOrigins); }
       const ttl = data.sources.every(source => source.status === "ok") ? 900 : 30;
       const response = json(data, 200, origin, allowedOrigins, { "Cache-Control": "public, max-age=" + ttl });
       if (cache) ctx.waitUntil(cache.put(key, response.clone()));
