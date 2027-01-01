@@ -60,6 +60,35 @@ test('book HTTP route validates ISBN and passes normalized queries to the local 
   } finally {await new Promise(resolve=>server.close(resolve));}
 });
 
+test('Worker requests do not wait on each other', async () => {
+  const original=globalThis.fetch;
+  // The first visitor's catalogues never answer; the second visitor must still get a reply.
+  let stuck=true;
+  globalThis.fetch=(url,options)=>stuck ? new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(options.signal.reason))) : Promise.resolve(new Response('{"docs":[]}'));
+  try {
+    const worker=(await import('../catalogue/worker.js?isolation-test')).default;
+    const env={ALLOWED_ORIGINS:'https://ddcfinder.melvinvarghese.in'},ctx={waitUntil(){}};
+    const ask=()=>worker.fetch(new Request('https://worker.test/book-search?isbn=0743273567'),env,ctx);
+    const first=ask();
+    await new Promise(resolve=>setTimeout(resolve,20));
+    stuck=false;
+    const winner=await Promise.race([ask().then(()=>'second'),first.then(()=>'first')]);
+    assert.equal(winner,'second');
+    await first;
+  }finally{globalThis.fetch=original;}
+});
+
+test('Worker accepts a list of editions', async () => {
+  const original=globalThis.fetch,urls=[];
+  globalThis.fetch=async url=>{urls.push(String(url));return new Response('{}');};
+  try {
+    const worker=(await import('../catalogue/worker.js?editions-test')).default;
+    const response=await worker.fetch(new Request('https://worker.test/book-search?isbns=0743273567,bad,9780141439518'),{ALLOWED_ORIGINS:'https://ddcfinder.melvinvarghese.in'},{waitUntil(){}});
+    assert.deepEqual((await response.json()).query.isbns,['9780743273565','9780141439518']);
+    assert.ok(urls.some(url=>url.startsWith('https://lx2.loc.gov/')));
+  }finally{globalThis.fetch=original;}
+});
+
 test('Worker book route enforces origin, validates input and reports provider status', async () => {
   const original=globalThis.fetch;
   globalThis.fetch=async()=>new Response('{"docs":[]}');
@@ -67,7 +96,7 @@ test('Worker book route enforces origin, validates input and reports provider st
     const worker=(await import('../catalogue/worker.js?book-route-test')).default;
     const env={ALLOWED_ORIGINS:'https://ddcfinder.melvinvarghese.in'},ctx={waitUntil(){}};
     const response=await worker.fetch(new Request('https://worker.test/book-search?isbn=0743273567'),env,ctx);
-    assert.equal(response.status,200);assert.equal((await response.json()).sources.length,5);
+    assert.equal(response.status,200);assert.equal((await response.json()).sources.length,7);
     assert.equal((await worker.fetch(new Request('https://worker.test/book-search?isbn=bad'),env,ctx)).status,400);
     assert.equal((await worker.fetch(new Request('https://worker.test/book-search?isbn=0743273567',{headers:{Origin:'https://unrelated.example'}}),env,ctx)).status,403);
   }finally{globalThis.fetch=original;}

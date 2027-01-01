@@ -154,6 +154,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   </script>
 
   <script src="catalogue-config.js" defer></script>
@@ -164,6 +165,7 @@
   <script src="oclc-reference.js" defer></script>
   <script src="catalogue/subject-search.js" defer></script>
   <script src="catalogue/book-search.js" defer></script>
+  <script src="catalogue/literature.js" defer></script>
   <script src="catalogue/book-ui.js" defer></script>
   <script src="catalogue/subject-ui.js" defer></script>
   <script src="app.js" defer></script>
@@ -193,13 +195,12 @@
           <span id="theme-icon" aria-hidden="true">🌙</span>
           <span id="theme-text" class="theme-label">Dark</span>
         </button>
-      </nav>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
         <h1 id="page-title">Find a <em>Dewey Decimal number</em></h1>
-        <p class="hero-copy">Enter a subject or topic to get a preliminary classification. You can also add a book title or ISBN.</p>
+        <p class="hero-copy">Enter a book's title and author, its ISBN or a subject to get a preliminary classification.</p>
         <button id="install-app" class="copy-button" type="button" hidden>Install App</button>
         <dialog id="install-help" aria-labelledby="install-help-title">
           <h2 id="install-help-title">Install DDC Finder</h2>
@@ -217,15 +218,19 @@
           <form id="search-form">
             <div class="field">
               <div class="field-label-row">
-                <label for="book-title">Book title <span class="optional">(optional)</span></label>
+                <label for="book-title">Book title</label>
               </div>
               <input id="book-title" name="title" type="text" placeholder="e.g. The Psychology of Money" autocomplete="off" maxlength="180">
               <span class="field-hint">Enter the full or main title as printed on the book cover or title page.</span>
             </div>
 
             <div class="field">
-              <label for="book-subject">Subject / Topic <span class="required">(required)</span></label>
-              <input id="book-subject" name="subject" type="text" required placeholder="e.g. Personal finance" maxlength="300">
+              <label for="book-subject">Subject / Topic <span class="optional">(optional)</span></label>
+              <input id="book-subject" name="subject" type="text" placeholder="e.g. Personal finance" maxlength="300">
+            </div>
+            <div class="field">
+              <label for="book-author">Author / Creator <span class="optional">(helps find the right book)</span></label>
+              <input id="book-author" name="author" type="text" placeholder="e.g. Morgan Housel / Benyamin / A.P.J. Abdul Kalam" maxlength="120">
             </div>
             <details class="context-details catalogue-options">
               <summary>Related books in library catalogues</summary>
@@ -300,12 +305,6 @@
                 <span class="field-hint">Language of this edition (essential for literature and regional classification).</span>
               </div>
 
-              <div class="field">
-                <label for="book-author">Author / Creator <span class="optional">Optional</span></label>
-                <input id="book-author" name="author" type="text" placeholder="e.g. Morgan Housel / Benyamin / A.P.J. Abdul Kalam" maxlength="120">
-                <span class="field-hint">Primary author, editor, translator, or corporate creator.</span>
-              </div>
-
 
 
               <div class="field field-span-2">
@@ -316,7 +315,7 @@
                   </button>
                 </div>
                 <input id="book-isbn" name="isbn" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 978-0-14-345357-4 or 0143453579" maxlength="17" aria-describedby="isbn-help">
-                <span class="field-hint" id="isbn-help">10 or 13-digit ISBN printed on the book. The finder checks the checksum before looking up metadata.</span>
+                <span class="field-hint" id="isbn-help">10 or 13-digit ISBN printed on the book. You can search by ISBN alone. Numbers found in catalogue records are shown first.</span>
               </div>
             </div>
 
@@ -367,14 +366,14 @@
                   </select>
                 </div>
               </div>
-              <p class="field-hint">These details help frame the suggestion. Audience and approach assist the cataloguer; they do not automatically dictate a DDC number.</p>
+              <p class="field-hint">For fiction, poetry and drama, the work type and edition language together choose a literature number. Audience and approach are only saved with your decision; they do not change the number.</p>
             </details>
 
             <button class="submit-button" type="submit">
               <span>Find DDC number</span>
               <span class="button-arrow" aria-hidden="true">→</span>
             </button>
-            <p class="form-note"><span aria-hidden="true">✳</span> Title and Subject/Topic together yield the most accurate preliminary classification.</p>
+            <p class="form-note"><span aria-hidden="true">✳</span> With a title or ISBN, numbers are copied from library records where they exist. Enter a subject to classify by topic instead.</p>
           </form>
           <!-- Quick Try Sample Pills -->
           <div class="sample-pills-bar" aria-label="Sample book queries">
@@ -464,7 +463,7 @@
           <div>
             <div class="section-kicker">ACCESSION ENGINE</div>
             <h2 id="batch-title">Batch cataloguing</h2>
-            <p>Paste a CSV or tab-separated list to generate preliminary suggestions for up to 25 books simultaneously.</p>
+            <p>Paste a CSV or tab-separated list of up to 25 books. Rows without a subject are looked up by title and author in library catalogues.</p>
           </div>
           <a class="batch-download-link" href="./sample-batch.csv" download>
             <span class="icon-csv" aria-hidden="true">↓</span> Download sample CSV
@@ -472,14 +471,16 @@
         </div>
 
         <label for="batch-input">Book records <span class="optional">One row per book</span></label>
-        <textarea id="batch-input" rows="7" spellcheck="false" placeholder="title,author,subject,language,workType&#10;The Psychology of Money,Morgan Housel,personal finance,English,&#10;Aadujeevitham,Benyamin,desert survival migrant worker,Malayalam,fiction&#10;Wings of Fire,A.P.J. Abdul Kalam,aerospace engineering autobiography,English,biography"></textarea>
-        <p class="field-hint">Expected format: <code>title,author,subject,language,workType</code>. Include a header row. External ISBN requests are skipped in batch mode for instantaneous local processing.</p>
+        <textarea id="batch-input" rows="7" spellcheck="false" placeholder="title,author,subject,language,workType&#10;The Psychology of Money,Morgan Housel,,,&#10;Chemmeen,Thakazhi Sivasankara Pillai,,Malayalam,fiction&#10;Aadujeevitham,Benyamin,desert survival migrant worker,Malayalam,fiction&#10;Wings of Fire,A.P.J. Abdul Kalam,aerospace engineering autobiography,English,biography"></textarea>
+        <p class="field-hint">Expected format: <code>title,author,subject,language,workType</code>. Include a header row. Only the title is required, but the author is needed to find the right book. Online lookups take a few seconds per book; rows with a subject are classified on this device.</p>
 
         <div class="batch-controls">
           <button class="submit-button" type="button" id="run-batch">
             <span>Process book list</span>
             <span class="button-arrow" aria-hidden="true">→</span>
           </button>
+          <button class="copy-button" type="button" id="stop-batch" hidden>Stop after this book</button>
+          <progress id="batch-progress" aria-label="Books processed" value="0" max="1" hidden></progress>
           <span id="batch-status" class="batch-status-text" role="status">No batch processed yet.</span>
         </div>
         <div id="batch-results" class="batch-results" hidden aria-live="polite"></div>
@@ -563,7 +564,7 @@
         <summary>Data source &amp; attribution</summary>
         <div class="footer-attribution-content">
           <p>Dewey Decimal Classification (DDC) is a classification system maintained by <a href="https://www.oclc.org/en/dewey.html" target="_blank" rel="noopener noreferrer">OCLC</a>. DDC Finder is an independent reference tool and is not affiliated with or endorsed by OCLC.</p>
-          <p>This browser presents number ranges for navigation only. It does not reproduce the full DDC schedules or detailed section captions. For authoritative captions and classification decisions, consult an authorised edition of the DDC schedules.</p>
+          <p>Search results quote short captions, with their source and page, from OCLC's published Abridged Edition 15 (2012), the OCLC Dewey Summaries (DDC 22) and a DDC 19 (1979) index, plus a GNLU Library subject list. The number browser uses the public-domain Free Decimal Correspondence. This site does not reproduce the full schedules or their notes. For authoritative captions and classification decisions, consult an authorised edition of the DDC schedules.</p>
         </div>
       </details>
       <div class="kofi-support">

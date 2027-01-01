@@ -83,7 +83,7 @@
     const wrappers = elements(xml, "recordData");
     return (wrappers.length ? wrappers : elements(xml, "record")).slice(0, LIMIT).flatMap(wrapper => {
       const record = wrapper.body, id = control(record, "001");
-      if (!/^[\dXx]{6,22}$/.test(id)) return [];
+      if (!(source?.idPattern || /^[\dXx]{6,22}$/).test(id)) return [];
       const title = fields(record, "245")[0], author = fields(record, "100")[0] || fields(record, "110")[0];
       const subjects = ["650", "651", "653", "689"].flatMap(tag => fields(record, tag)).map(field => ["a", "x", "y", "z"].flatMap(code => subs(field, code)).join(" — ")).filter(Boolean);
       const year = ["264", "260"].flatMap(tag => fields(record, tag)).flatMap(field => subs(field, "c"))[0] || "";
@@ -161,7 +161,7 @@
   }
   function createClient(options = {}) {
     const fetcher = options.fetch || root.fetch.bind(root), now = options.now || Date.now;
-    const cache = new Map(), pending = new Map(), lastRequest = new Map(), cooldowns = new Map();
+    const cache = options.cache || new Map(), pending = new Map(), lastRequest = new Map(), cooldowns = options.cooldowns || new Map();
     const sourceIds = options.sources || SOURCES.map(source => source.id);
     async function search(subject) {
       const topics = parseSubjects(subject), key = JSON.stringify(topics.map(topic => topic.toLowerCase()));

@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -16,19 +19,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Check JavaScript syntax
         run: |
-          node --check app.js
-          node --check classification-engine.js
-          node --check catalogue/worker.js
-          node --check catalogue-config.js
-          node --check ddc-validation.js
-          node --check subject-rules-extra.js
-          node --test tests/ddc-validation.test.cjs tests/catalogue-worker.test.mjs
-          node --test tests/classification-engine.test.cjs
-          node --test tests/subject-rules-extra.test.cjs
-          node --test tests/catalogue-worker.test.mjs
-          node --check tests/runner.js
-          node --check tests/validate-data.mjs
+          for file in *.js catalogue/*.js semantic/*.js semantic/*.cjs scripts/*.mjs tests/*.js tests/*.mjs tests/*.cjs; do
+            node --check "$file" || exit 1
+          done
+      - name: Run JavaScript tests
+        run: node --test tests/*.test.*
+      - name: Run Python tests
+        run: |
+          pip install pymupdf
+          python -m unittest discover -s tests -p 'test_*.py'
       - name: Validate real-book test data
         run: node tests/validate-data.mjs

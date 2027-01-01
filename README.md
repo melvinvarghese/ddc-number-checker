@@ -2,7 +2,7 @@
 
 A simple **Dewey Decimal Classification (DDC) look-up tool** for exploring possible class numbers for books. Whether you are a librarian, library science student, or book lover, DDC Number Checker gives you a convenient place to look up a book and review suggested classification details.
 
-**[Open DDC Number Checker](https://ddc.melvinvarghese.in/)**
+**[Open DDC Number Checker](https://ddcfinder.melvinvarghese.in/)**
 
 ## See it in action
 
@@ -16,7 +16,7 @@ An additional [OCLC Abridged Edition 15 reference index](docs/oclc-abridged15-im
 
 [Open the original MP4](assets/ddc-finder-promo-reel.mp4)
 
-1. Enter the book's main subject in **Subject / Topic**. Add the title and author if they help identify the book.
+1. Enter the book's title and author and pick your book from the list, or enter its ISBN. To classify by topic instead, enter the main subject in **Subject / Topic**.
 2. Select **Find DDC number** to see a suggested class or choose from related topics.
 3. Review the suggested number before using it in your catalogue.
 
@@ -39,7 +39,7 @@ The results are suggestions to support DDC look-up, not authoritative or guarant
 
 ## Open the tool
 
-Visit **[DDC Number Checker](https://ddc.melvinvarghese.in/)** to try it.
+Visit **[DDC Number Checker](https://ddcfinder.melvinvarghese.in/)** to try it.
 
 ---
 

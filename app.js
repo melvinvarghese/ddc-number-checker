@@ -1,6 +1,6 @@
 const SUBJECT_RULES = [
-  { number: "020", heading: "Library & information sciences", keywords: ["library science", "librarianship", "cataloguing", "cataloging", "classification", "dewey", "ddc", "library management", "library automation", "bibliography", "information science"], description: "The supplied terms point towards library and information science." },
-  { number: "005.1", heading: "Programming", keywords: ["programming", "software testing", "software tests", "computer programming", "software development", "coding", "javascript", "python programming"], description: "The terms suggest computer programming or software development." },
+  { number: "020", heading: "Library & information sciences", keywords: ["library science", "librarianship", "cataloguing", "cataloging", "classification", "dewey", "ddc", "library automation", "bibliography", "information science"], description: "The supplied terms point towards library and information science." },
+  { number: "005.1", heading: "Programming", keywords: ["programming", "software engineering", "software testing", "software tests", "computer algorithms", "computer algorithm", "computer programming", "software development", "coding", "javascript", "python programming"], description: "The terms suggest computer programming or software development." },
   { number: "006.3", heading: "Artificial intelligence", keywords: ["artificial intelligence", "machine learning", "machines learn", "computers learn", "deep learning", "neural network", "generative ai"], description: "The terms suggest artificial intelligence and related computational methods." },
   { number: "004", heading: "Computer science", keywords: ["computer science", "computers", "computing", "computer technology"], description: "The terms suggest general computer science or computing." },
   { number: "150", heading: "Psychology", keywords: ["psychology", "psychological", "cognitive psychology", "social psychology"], description: "The terms suggest the study of psychology." },
@@ -13,13 +13,13 @@ const SUBJECT_RULES = [
   { number: "297", heading: "Islam", keywords: ["islam", "islamic faith", "islamic studies", "quran", "muslim", "islamic prayer", "muslim prayer", "islamic religious law"], description: "The terms suggest Islam or Islamic studies." },
   { number: "294.3", heading: "Buddhism", keywords: ["buddhism", "buddhist", "buddhist philosophy", "zen buddhism"], description: "The terms suggest Buddhism or Buddhist traditions." },
   { number: "300", heading: "Social sciences", keywords: ["social science", "society", "social issues"], description: "The terms suggest a broad social-science subject." },
-  { number: "320", heading: "Political science", keywords: ["politics", "political science", "government", "democracy", "international relations"], description: "The terms suggest politics, government or political systems." },
+  { number: "320", heading: "Political science", keywords: ["politics", "political science", "government", "democracy"], description: "The terms suggest politics, government or political systems." },
   { number: "330", heading: "Economics", keywords: ["economics", "economy", "economic theory", "macroeconomics", "microeconomics"], description: "The terms suggest economics or economic systems." },
   { number: "340", heading: "Law", keywords: ["law", "legal studies", "jurisprudence", "constitution", "legal systems", "introduction to legal systems"], description: "The terms suggest law or legal studies." },
   { number: "370", heading: "Education", keywords: ["education", "teaching", "pedagogy", "educational psychology", "curriculum"], description: "The terms suggest education, teaching or educational practice." },
-  { number: "400", heading: "Language", keywords: ["linguistics", "language study", "grammar", "phonetics"], description: "The terms suggest language or linguistics." },
+  { number: "400", heading: "Language", keywords: ["language study", "grammar", "phonetics"], description: "The terms suggest language or linguistics." },
   { number: "500", heading: "Natural sciences", keywords: ["science", "natural science"], description: "The terms suggest a broad natural-science subject. More detail is needed to narrow it down." },
-  { number: "510", heading: "Mathematics", keywords: ["mathematics", "maths", "algebra", "geometry", "calculus", "statistics"], description: "The terms suggest mathematics or a mathematical discipline." },
+  { number: "510", heading: "Mathematics", keywords: ["mathematics", "maths", "algebra", "geometry", "calculus"], description: "The terms suggest mathematics or a mathematical discipline." },
   { number: "530", heading: "Physics", keywords: ["physics", "mechanics", "thermodynamics", "quantum physics", "electricity"], description: "The terms suggest physics or a branch of physics." },
   { number: "540", heading: "Chemistry", keywords: ["chemistry", "chemical science", "inorganic chemistry"], description: "The terms suggest chemistry." },
   { number: "570", heading: "Biology", keywords: ["biology", "life science", "genetics", "microbiology", "ecology"], description: "The terms suggest biology or life sciences." },
@@ -57,7 +57,8 @@ const SUBJECT_RULES = [
   { number: "155.4", heading: "Child psychology", keywords: ["child psychology", "child development", "developmental psychology", "early childhood development"], description: "The terms suggest psychological development during childhood." },
   { number: "155.5", heading: "Adolescent psychology", keywords: ["adolescent psychology", "teenage psychology", "adolescent development"], description: "The terms suggest psychological development during adolescence." },
   { number: "158.2", heading: "Interpersonal relations", keywords: ["interpersonal relationships", "communication skills", "conflict resolution", "friendship"], description: "The terms suggest personal relationships and interpersonal skills." },
-  { number: "158.3", heading: "Counselling", keywords: ["counselling", "counseling", "guidance", "psychotherapy"], description: "The terms suggest counselling or guidance. Clinical works may require a more specific class." },
+  { number: "616.8914", heading: "Psychotherapy", keywords: ["psychotherapy", "psychotherapies"], description: "The terms suggest psychotherapy as a treatment for mental disorders. General counselling is usually classed elsewhere." },
+  { number: "158.3", heading: "Counselling", keywords: ["counselling", "counseling", "guidance"], description: "The terms suggest counselling or guidance. Clinical works may require a more specific class." },
   { number: "158.7", heading: "Industrial & organisational psychology", keywords: ["industrial psychology", "organizational psychology", "organisational psychology", "workplace psychology"], description: "The terms suggest psychological aspects of work and organisations." },
   { number: "305", heading: "Social groups", keywords: ["social groups", "gender and society", "gender studies", "men's studies", "women's studies", "identity studies", "ethnic groups and society"], description: "The terms suggest the study of social groups and identity." },
   { number: "306", heading: "Culture & institutions", keywords: ["culture", "cultural studies", "customs", "popular culture", "social institutions"], description: "The terms suggest culture, customs or social institutions." },
@@ -93,9 +94,15 @@ const SUBJECT_RULES = [
   { number: "894.8122", heading: "Malayalam drama", keywords: ["malayalam drama", "malayalam plays", "plays in malayalam", "മലയാള നാടകം", "മലയാള നാടകങ്ങൾ"], description: "The terms suggest Malayalam drama. Confirm the detailed subdivision against your authorised DDC edition." },
   { number: "894.8124", heading: "Malayalam essays", keywords: ["malayalam essays", "malayalam essay", "essay in malayalam", "essays in malayalam", "മലയാളം essay", "മലയാളം essays", "മലയാള essay", "മലയാള essays", "മലയാളം എസ്സേ", "മലയാളം എസ്സേകൾ", "മലയാളം ലേഖനം", "മലയാളം ലേഖനങ്ങൾ", "മലയാള ലേഖനം", "മലയാള ലേഖനങ്ങൾ"], description: "The terms suggest essays in Malayalam. Confirm the detailed subdivision against your authorised DDC edition." },
   { number: "894.811", heading: "Tamil literature", keywords: ["tamil literature", "literature in tamil", "tamil literary works", "தமிழ் இலக்கியம்"], description: "The terms suggest Tamil literature. Central University of Tamil Nadu catalogue records use 894.811 for Tamil literary works; verify the specific form and local policy." },
+  { number: "894.8113", heading: "Tamil fiction", keywords: ["tamil fiction", "fiction in tamil", "tamil novel", "novel in tamil", "tamil novels", "novels in tamil", "tamil short stories", "short stories in tamil"], description: "The terms suggest Tamil fiction. Confirm the detailed subdivision against your authorised DDC edition." },
+  { number: "894.8111", heading: "Tamil poetry", keywords: ["tamil poetry", "poetry in tamil", "tamil poems", "poems in tamil"], description: "The terms suggest Tamil poetry. Confirm the detailed subdivision against your authorised DDC edition." },
   { number: "891.43", heading: "Hindi literature", keywords: ["hindi literature", "literature in hindi", "hindi literary works", "हिंदी साहित्य"], description: "The terms suggest Hindi literature. Central University of Tamil Nadu catalogue records use 891.43 for Hindi literary works; verify the specific form and local policy." },
+  { number: "891.433", heading: "Hindi fiction", keywords: ["hindi fiction", "fiction in hindi", "hindi novel", "novel in hindi", "hindi novels", "novels in hindi", "hindi short stories", "short stories in hindi"], description: "The terms suggest Hindi fiction. Confirm the detailed subdivision against your authorised DDC edition." },
+  { number: "891.431", heading: "Hindi poetry", keywords: ["hindi poetry", "poetry in hindi", "hindi poems", "poems in hindi"], description: "The terms suggest Hindi poetry. Confirm the detailed subdivision against your authorised DDC edition." },
   { number: "891.434", heading: "Hindi essays", keywords: ["hindi essays", "hindi essay", "essays in hindi", "essay in hindi"], description: "The terms suggest essays in Hindi. LibraryThing MDS and library catalogue references list 891.434 for Hindi essays; verify against your authorised DDC edition and local policy." },
   { number: "891.44", heading: "Bengali literature", keywords: ["bengali literature", "literature in bengali", "bengali literary works", "বাংলা সাহিত্য"], description: "The terms suggest Bengali literature. University library catalogues use 891.44 for Bengali literary works; verify the specific form and local policy." },
+  { number: "891.443", heading: "Bengali fiction", keywords: ["bengali fiction", "fiction in bengali", "bengali novel", "novel in bengali", "bengali novels", "novels in bengali", "bengali short stories", "short stories in bengali"], description: "The terms suggest Bengali fiction. Confirm the detailed subdivision against your authorised DDC edition." },
+  { number: "891.441", heading: "Bengali poetry", keywords: ["bengali poetry", "poetry in bengali", "bengali poems", "poems in bengali"], description: "The terms suggest Bengali poetry. Confirm the detailed subdivision against your authorised DDC edition." },
   { number: "940", heading: "History of Europe", keywords: ["european history", "history of europe", "world war one", "world war two", "second world war"], description: "The terms suggest European history or major events in European history." },
   { number: "950", heading: "History of Asia", keywords: ["asian history", "history of asia", "east asian history"], description: "The terms suggest the history of Asia; use a more specific regional class when possible." },
   { number: "954.83", heading: "History of Kerala", keywords: ["kerala history", "history of kerala", "travancore history", "cochin history"], description: "The terms suggest the history of Kerala or its historical regions; verify the subdivision used by your library." }
@@ -114,22 +121,6 @@ const approachInput = document.querySelector("#book-approach");
 const DECISION_STORAGE_KEY = "ddcFinderDecisionsV1";
 
 
-function isValidIsbn(value) {
-  if (/^\d{9}[\dX]$/.test(value)) {
-    const sum = value.split("").reduce((total, char, index) => {
-      const digit = char === "X" ? 10 : Number(char);
-      return total + digit * (10 - index);
-    }, 0);
-    return sum % 11 === 0;
-  }
-  if (/^\d{13}$/.test(value)) {
-    const sum = value.split("").reduce((total, char, index) =>
-      total + Number(char) * (index % 2 === 0 ? 1 : 3), 0);
-    return sum % 10 === 0;
-  }
-  return false;
-}
-
 function normalise(value) {
   return value.toLocaleLowerCase().replace(/[’']/g, "'").replace(/[^\p{L}\p{M}\p{N}\s.-]/gu, " ").replace(/\s+/g, " ").trim();
 }
@@ -138,6 +129,11 @@ function normalise(value) {
 function escapeHtml(value) {
   if (value === null || value === undefined) return "";
   return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+}
+
+// Quote a CSV cell. A leading apostrophe stops spreadsheets running it as a formula.
+function csvCell(value) {
+  return '"' + String(value ?? "").replace(/^(\s*[=+@-])/, "'$1").replace(/"/g, '""') + '"';
 }
 
 function renderEmpty(message, detail, shouldScroll = true) {
@@ -150,13 +146,15 @@ function renderEmpty(message, detail, shouldScroll = true) {
 function renderResults(book, ranked, sourceNote = "", options = {}) {
   const best = ranked[0];
   const alternatives = ranked.slice(1, 4);
+  const titleCandidates = (options.titleCandidates || []).filter(item => !ranked.slice(0, 4).some(other => other.number === item.number));
+  const choices = [...ranked.slice(0, 4), ...titleCandidates];
   const title = book.title ? '<span class="meta-chip">Book: ' + escapeHtml(book.title) + '</span>' : "";
   const author = book.author ? '<span class="meta-chip">Author: ' + escapeHtml(book.author) + '</span>' : "";
-  const subject = book.subject ? '<span class="meta-chip">Subject details supplied</span>' : '<span class="meta-chip">Title-based match</span>';
+  const subject = book.subject ? '<span class="meta-chip">Subject details supplied</span>' : '<span class="meta-chip">' + (book.isbn ? "ISBN-based match" : "Title-based match") + '</span>';
   const isbn = book.isbn ? '<span class="meta-chip">ISBN: ' + escapeHtml(book.isbn) + '</span>' : "";
   const language = book.language ? '<span class="meta-chip">Language: ' + escapeHtml(book.language) + '</span>' : "";
   const contextMeta = [book.workTypeLabel, book.audienceLabel, book.approachLabel].filter(Boolean).map(value => '<span class="meta-chip">' + escapeHtml(value) + '</span>').join("");
-  const confidenceLabel = best.oclcReference ? "OCLC Abridged 15 · 2012 reference" : best.libraryReference ? "Library subject list · verify before use" : best.catalogueRecord ? "Catalogue record · verify edition" : best.catalogueAnalogy ? "Catalogue analogy · review required" : best.historical ? "Historical reference · DDC 19" : options.selectedTopic ? "Selected topic" : sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
+  const confidenceLabel = best.oclcReference ? "OCLC Abridged 15 · 2012 reference" : best.libraryReference ? "Library subject list · verify before use" : best.catalogueRecord ? "Catalogue record · verify edition" : best.constructed ? "Built from author facts · verify" : best.catalogueAnalogy ? "Catalogue analogy · review required" : best.historical ? "Historical reference · DDC 19" : best.literaryForm ? "From language and work type" : best.exact === 2 ? "Exact heading match" : best.exact === 1 ? "Exact keyword match" : options.selectedTopic ? "Selected topic" : sourceNote ? "Third-party metadata" : best.score >= 5 ? "Several keyword matches" : best.score >= 3 ? "Some keyword matches" : "Limited keyword match";
   const alternativeHtml = alternatives.length
     ? '<div class="result-divider"></div><h3 class="result-subtitle">Other possible subject areas</h3><ul class="alternatives">' +
       alternatives.map(item => '<li><span>' + escapeHtml(item.heading) + '</span><strong>' + escapeHtml(item.number) + '</strong></li>').join("") + '</ul>'
@@ -170,18 +168,22 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     ? '<div class="result-divider"></div><h3 class="result-subtitle">Historical references · DDC 19 (1979)</h3><p class="result-reason">These older-edition matches may differ from current DDC. Check the cited schedule before use.</p><ul class="alternatives">' +
       options.historicalMatches.slice(0, 6).map(item => '<li><span>' + escapeHtml(item.heading) + '<br><small>' + escapeHtml(item.sources.map(source => 'Vol. ' + source.volume + ', PDF p. ' + source.page).join('; ')) + '</small></span><strong>' + escapeHtml(item.number) + '</strong></li>').join('') + '</ul>'
     : '';
+  const titleHtml = titleCandidates.length
+    ? '<div class="result-divider"></div><h3 class="result-subtitle">Recorded for a matching title</h3><ul class="alternatives">' +
+      titleCandidates.map(item => '<li><span>' + escapeHtml(item.heading) + '<br><small>' + escapeHtml([...new Set(item.catalogueEvidence.map(record => record.source + ": " + record.title))].join("; ")) + '</small></span><strong>' + escapeHtml(item.number) + '</strong></li>').join("") + '</ul>'
+    : "";
   results.innerHTML = '<article class="result-card">' +
     '<div class="result-top"><span class="result-label">Preliminary DDC suggestion</span><span class="confidence">' + confidenceLabel + '</span></div>' +
     '<div class="result-number-row"><div class="ddc-number' + (best.number.length > 10 ? ' ddc-number-long' : '') + '">' + escapeHtml(best.number) + '</div><button class="copy-button" type="button" id="copy-number">Copy DDC number</button></div>' +
     '<h2 class="ddc-heading">' + escapeHtml(best.heading) + '</h2>' +
     '<p class="result-description">' + escapeHtml(best.description) + '</p>' +
-    (best.sourceUrl ? '<p class="result-reason"><a href="' + escapeHtml(best.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + (best.oclcReference ? 'View the OCLC schedule PDF at this page' : best.libraryReference ? 'View the library subject list' : 'View the library catalogue record') + '</a></p>' : "") + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") +
+    (best.sourceUrl ? '<p class="result-reason"><a href="' + escapeHtml(best.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + (best.oclcReference ? 'View the OCLC schedule PDF at this page' : best.libraryReference ? 'View the library subject list' : best.constructed ? 'View the author facts on Wikidata' : 'View the library catalogue record') + '</a></p>' : "") + (sourceNote ? '<p class="result-reason">' + escapeHtml(sourceNote) + '</p>' : "") + (options.notice ? '<p class="result-reason">' + escapeHtml(options.notice) + '</p>' : "") +
     '<div class="result-meta">' + title + author + language + subject + isbn + contextMeta + '</div>' +
     '<details class="result-evidence"><summary>Why this was suggested</summary>' +
-    '<p class="result-reason">Matched terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. ' + (best.oclcReference ? 'Your complete subject phrase matched an explicit caption or reviewed alias in the OCLC abridged schedule. This is a schedule reference, not a catalogue record for your book.' : best.libraryReference ? 'Your complete subject phrase matched an attributed library subject list. The source does not identify the DDC edition or classify your particular book.' : best.catalogueAnalogy ? 'The linked catalogue records contain these subjects or title terms. Their assigned numbers are evidence from related works, not an exact identification of your book.' : best.historical ? 'Your complete subject phrase matched the historical DDC 19 reference index. The edition and source PDF pages are cited above.' : 'The local guide matched these terms in the title, author or subject details you supplied. This is a keyword match, not a full analysis of the book.') + '</p>' +
+    '<p class="result-reason">Matched terms: <strong>' + escapeHtml(best.matched.join(", ")) + '</strong>. ' + (best.oclcReference ? 'Your complete subject phrase matched an explicit caption or reviewed alias in the OCLC abridged schedule. This is a schedule reference, not a catalogue record for your book.' : best.libraryReference ? 'Your complete subject phrase matched an attributed library subject list. The source does not identify the DDC edition or classify your particular book.' : best.catalogueAnalogy ? 'The linked catalogue records contain these subjects or title terms. Their assigned numbers are evidence from related works, not an exact identification of your book.' : best.catalogueRecord ? 'The linked catalogue record carries this number. It describes that record, which may be another edition.' : best.constructed ? 'No catalogue checked has a number for this book. Dewey classes fiction, poetry and drama by the author’s language, country and period, so this number was built from those facts.' : best.literaryForm ? 'The language and work type you selected identify the literature and form. Your subject is kept under the other possible areas.' : best.historical ? 'Your complete subject phrase matched the historical DDC 19 reference index. The edition and source PDF pages are cited above.' : 'The local guide matched these terms in the ' + (sourceNote ? 'catalogue record' : 'title or subject you supplied') + '. This is a keyword match, not a full analysis of the book.') + '</p>' +
     '<p class="result-reason"><strong>Classification context:</strong> DDC classification depends on the work’s subject, disciplinary focus and, where relevant, its approach or form. A title alone is not enough to settle the number.</p>' +
-    '</details>' + alternativeHtml + summaryHtml + historicalHtml +
-    '<div class="decision-box"><h3 class="result-subtitle">Record your cataloguing decision</h3><p class="result-reason">Choose the number you decide to use after checking the book and your authorised DDC source.</p><label class="decision-label" for="decision-number">Final number selected</label><select id="decision-number">' + ranked.slice(0, 4).map(item => '<option value="' + escapeHtml(item.number) + '">' + escapeHtml(item.number + ' — ' + item.heading) + '</option>').join("") + '</select><label class="decision-label" for="decision-note">Cataloguer’s note <span>(optional)</span></label><textarea id="decision-note" rows="2" maxlength="500" placeholder="Why did you choose this number? Note local policy or edition details…"></textarea><button class="copy-button decision-save" type="button" id="save-decision">Save decision on this device</button><p class="field-hint">Saved locally in this browser only. No account or cloud storage.</p></div>' +
+    '</details>' + titleHtml + alternativeHtml + summaryHtml + historicalHtml +
+    '<div class="decision-box"><h3 class="result-subtitle">Record your cataloguing decision</h3><p class="result-reason">Choose the number you decide to use after checking the book and your authorised DDC source.</p><label class="decision-label" for="decision-number">Final number selected</label><select id="decision-number">' + choices.map(item => '<option value="' + escapeHtml(item.number) + '">' + escapeHtml(item.number + ' — ' + item.heading) + '</option>').join("") + '</select><label class="decision-label" for="decision-note">Cataloguer’s note <span>(optional)</span></label><textarea id="decision-note" rows="2" maxlength="500" placeholder="Why did you choose this number? Note local policy or edition details…"></textarea><button class="copy-button decision-save" type="button" id="save-decision">Save decision on this device</button><p class="field-hint">Saved locally in this browser only. No account or cloud storage.</p></div>' +
     '<div class="result-actions"><button class="copy-button" type="button" id="new-search">New search</button><button class="copy-button" type="button" id="copy-summary">Copy result summary</button></div>' +
     '<p class="result-caveat">Please verify this suggestion using an authorised DDC schedule and the actual content of the book. The tool may miss context, genre, audience and special classification instructions.</p>' +
     '</article>';
@@ -194,7 +196,7 @@ function renderResults(book, ranked, sourceNote = "", options = {}) {
     titleInput.focus();
   });
   document.querySelector("#copy-number").addEventListener("click", event => copyText(best.number, event.currentTarget, "DDC number copied"));
-  document.querySelector("#save-decision").addEventListener("click", () => saveDecision(book, ranked));
+  document.querySelector("#save-decision").addEventListener("click", () => saveDecision(book, choices));
   const oclcMatches = window.DDCOCLCReference?.search(window.DDCOCLCReference.entries, book.subject) || [];
   if(oclcMatches.length && !best.oclcReference){
     const section=document.createElement('section');section.className='oclc-reference-evidence';
@@ -251,7 +253,7 @@ function appendTopicButtons(panel, book, topics) {
 }
 
 let semanticRequest;
-async function suggestByMeaning(book, rules, excluded) {
+async function suggestByMeaning(text, book, rules, excluded) {
   const endpoint = window.DDC_SEMANTIC_API;
   if (!endpoint || !navigator.onLine) return;
   semanticRequest?.abort();
@@ -267,7 +269,7 @@ async function suggestByMeaning(book, rules, excluded) {
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ subject: book.subject }),
+      body: JSON.stringify({ subject: text }),
       signal: request.signal
     });
     if (!response.ok) throw new Error("Semantic search unavailable");
@@ -302,12 +304,17 @@ async function suggestByMeaning(book, rules, excluded) {
   }
 }
 
-function renderRelatedTopics(book, topics) {
+function renderRelatedTopics(book, topics, batch = false) {
   const detail = topics.length
     ? "Choose a related topic to see its suggested DDC number."
     : "The local guide has limited coverage. Try a broader subject, or add the exact book title and an ISBN if you have one.";
-  renderEmpty("No direct match for “" + book.subject + "”", detail, false);
+  renderEmpty("No direct match for “" + (book.subject || book.title || "ISBN " + book.isbn) + "”", detail, false);
   const panel = results.querySelector(".empty-state");
+  if (batch) {
+    // The batch table lists these as other candidates; nobody can click a topic there.
+    panel.insertAdjacentHTML("beforeend", '<ul class="alternatives">' + topics.map(rule => '<li><span>' + escapeHtml(rule.heading) + '</span><strong>' + escapeHtml(rule.number) + '</strong></li>').join("") + '</ul>');
+    return;
+  }
   if (topics.length) appendTopicButtons(panel, book, topics);
   const catalogue = document.createElement("a");
   const search = new URL("https://openlibrary.org/search");
@@ -323,6 +330,7 @@ function renderRelatedTopics(book, topics) {
 }
 
 let deweySummariesPromise;
+let deweySummaryRules = [];
 let historicalIndexPromise;
 let historicalIndexEntries = [];
 function loadHistoricalIndex() {
@@ -345,47 +353,13 @@ function loadDeweySummaries() {
         if (!response.ok) throw new Error("Could not load Dewey Summaries");
         return response.text();
       })
-      .then(DDCClassification.parseSummaryRules)
+      .then(markdown => deweySummaryRules = DDCClassification.parseSummaryRules(markdown))
       .catch(() => {
         deweySummariesPromise = undefined;
         return [];
       });
   }
   return deweySummariesPromise;
-}
-
-let catalogueDatasetPromise;
-function loadCatalogueDataset() {
-  if (!catalogueDatasetPromise) {
-    catalogueDatasetPromise = fetch("./tests/real-book-cases.json", { cache: "no-store" })
-      .then(response => response.ok ? response.json() : null)
-      .catch(() => null);
-  }
-  return catalogueDatasetPromise;
-}
-
-async function appendCatalogueEvidence(book) {
-  const panel = document.querySelector("#catalogue-evidence");
-  if (!panel) return;
-  const dataset = await loadCatalogueDataset();
-  if (!dataset || !Array.isArray(dataset.cases)) return;
-  const title = normalise(book.title);
-  const author = normalise(book.author);
-  const matches = dataset.cases.filter(item => {
-    if (normalise(item.input?.title || item.title) !== title) return false;
-    return !author || !item.input?.author || normalise(item.input.author) === author;
-  });
-  if (!matches.length) return;
-  const records = matches.flatMap(item => item.catalogue_records || []);
-  if (!records.length) return;
-  const unique = [...new Map(records.map(record => [record.library + "|" + record.ddc + "|" + record.url, record])).values()];
-  const numbers = [...new Set(unique.map(record => record.ddc))];
-  panel.innerHTML = '<h3 class="result-subtitle">What library catalogues show</h3>' +
-    '<p class="result-reason">For this exact title, the project has recorded ' + unique.length + ' public catalogue record(s). ' +
-    (numbers.length > 1 ? 'The records show different DDC numbers, so local practice is not uniform.' : 'The records currently found show the same DDC number; this is still a sample, not proof of a universal rule.') +
-    '</p><ul class="catalogue-records">' + unique.map(record => '<li><span>' + escapeHtml(record.library) + '</span><strong>' + escapeHtml(record.ddc) + '</strong><a href="' + escapeHtml(record.url) + '" target="_blank" rel="noopener noreferrer">View record</a></li>').join("") + '</ul>' +
-    '<p class="result-reason">These are observed catalogue choices, not a vote or an official ruling. Check the edition and your library’s policy before adopting one.</p>';
-  panel.hidden = false;
 }
 
 function readDecisions() {
@@ -445,7 +419,7 @@ function renderDecisionHistory() {
     const evidence = Array.isArray(record.catalogueEvidence) ? record.catalogueEvidence : [];
     const sources = evidence.length ? '<details class="decision-catalogue-sources"><summary>' + evidence.length + ' source reference(s)</summary><ul>' + evidence.map(item => {
       let url = '';
-      try { const value = new URL(item.recordUrl); if (value.protocol === 'https:' && ['openlibrary.org', 'id.lib.harvard.edu', 'd-nb.info', 'lccn.loc.gov', 'catalog.loc.gov', 'catalog.hathitrust.org', 'opac.k10plus.de', 'gnlu.ac.in', 'www.oclc.org'].includes(value.hostname)) url = value.href; } catch {}
+      try { const value = new URL(item.recordUrl); if (value.protocol === 'https:' && ['openlibrary.org', 'id.lib.harvard.edu', 'd-nb.info', 'lccn.loc.gov', 'catalog.loc.gov', 'catalog.hathitrust.org', 'opac.k10plus.de', 'gnlu.ac.in', 'www.oclc.org', 'archive.org', 'libris.kb.se'].includes(value.hostname)) url = value.href; } catch {}
       return '<li>' + escapeHtml(item.source + ': ' + item.title + ' · DDC ' + (item.number || item.raw) + ' (recorded '+item.raw+')' + (item.edition ? ' · edition ' + item.edition : '') + (item.field ? ' · '+item.field : '')) + (url ? ' <a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">View source</a>' : '') + '</li>';
     }).join('') + '</ul></details>' : '';
     return '<article class="decision-entry"><div><strong>' + escapeHtml(record.title || record.subject || 'Cataloguing decision') + '</strong><span>' + escapeHtml([record.author, record.language, dateText].filter(Boolean).join(" · ")) + '</span></div><div class="decision-number"><strong>' + escapeHtml(record.selectedNumber) + '</strong><span>' + escapeHtml(record.selectedHeading || "") + '</span></div>' +
@@ -457,8 +431,7 @@ function exportDecisions() {
   const records = readDecisions();
   if (!records.length) return;
   const columns = ["savedAt","title","author","isbn","language","subject","workType","audience","approach","suggestedNumber","selectedNumber","selectedHeading","note","catalogueEvidence"];
-  const quote = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
-  const csv = [columns.join(","), ...records.map(record => columns.map(key => quote(key === "catalogueEvidence" ? JSON.stringify(record.catalogueEvidence || []) : record[key])).join(","))].join("\r\n");
+  const csv = [columns.join(","), ...records.map(record => columns.map(key => csvCell(key === "catalogueEvidence" ? JSON.stringify(record.catalogueEvidence || []) : record[key])).join(","))].join("\r\n");
   const blob = new Blob(["﻿", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -489,157 +462,232 @@ async function copyText(text, button, successMessage) {
   }
 }
 
-const KERALA_CATALOGUES = [
-  {
-    name: "SCERT Kerala Library",
-    platform: "Koha",
-    url: "https://scert.libraryopac.in/",
-    searchUrl: "https://scert.libraryopac.in/cgi-bin/koha/opac-search.pl?q="
-  },
-  {
-    name: "Kerala State Central Library",
-    platform: "Koha",
-    url: "https://statelibrary.kerala.gov.in/cgi-bin/koha/opac-main.pl",
-    searchUrl: "https://statelibrary.kerala.gov.in/cgi-bin/koha/opac-search.pl?q="
-  },
-  {
-    name: "KALNET — Kerala Academic Library Network",
-    platform: "VuFind",
-    url: "https://kalnet.kshec.kerala.gov.in/vufind/",
-    searchUrl: "https://kalnet.kshec.kerala.gov.in/vufind/Search/Results?lookfor="
-  },
-  {
-    name: "KILA Headquarters Library",
-    platform: "Koha",
-    url: "https://opac.kila.ac.in/",
-    searchUrl: "https://opac.kila.ac.in/cgi-bin/koha/opac-search.pl?q="
-  }
-];
-
-function catalogueSearchUrl(source, book) {
-  const query = book.isbn || [book.title, book.author].filter(Boolean).join(" ");
-  if (source.platform === "VuFind") return source.searchUrl + encodeURIComponent(query) + "&type=AllFields";
-  return source.searchUrl + encodeURIComponent(query);
-}
-
-const BOOKSTORE_ISBN_SOURCES = [
-  { name: "DC Books", domain: "dcbookstore.com", note: "Publisher and bookseller catalogue; its books listing exposes ISBN and includes an ISBN search field." },
-  { name: "Mathrubhumi Books", domain: "mbibooks.com", note: "Publisher and bookseller catalogue; check the exact product edition for ISBN." },
-  { name: "Atlantic Books", domain: "atlanticbooks.com", note: "Bookseller catalogue; check the exact product edition for ISBN." }
-];
-
-function bookstoreSearchUrl(source, book) {
-  const terms = book.isbn || [book.title, book.author].filter(Boolean).join(" ");
-  return "https://www.google.com/search?q=" + encodeURIComponent("site:" + source.domain + " " + terms);
-}
-
-function renderCatalogueRecords(container, records, statuses, message) {
-  const rows = records.map(record => {
-    const number = Array.isArray(record.ddc) ? record.ddc.join(", ") : "";
-    const details = [record.title, record.author].filter(Boolean).join(" — ");
-    return '<li><div><strong>' + escapeHtml(number) + '</strong><span>' + escapeHtml(details || "Catalogue record") + '</span><small>' +
-      escapeHtml(record.library || "Library catalogue") + ' · MARC ' + escapeHtml(record.marcField || "082") +
-      (record.match ? ' · ' + escapeHtml(record.match) : '') + '</small></div><a href="' +
-      escapeHtml(record.searchUrl || record.sourceUrl || "#") + '" target="_blank" rel="noopener noreferrer">Open catalogue</a></li>';
-  }).join("");
-  const statusText = statuses.map(item => item.name + ": " + (item.status === "ok" ? item.records + " matching records" : item.message || "unavailable")).join(" · ");
-  container.innerHTML =
-    '<div class="catalogue-discovery-heading"><div><span class="section-kicker">LIBRARY CATALOGUE EVIDENCE</span><h3 class="result-subtitle">Search Kerala library catalogues</h3></div>' +
-    '<span class="catalogue-status">' + (records.length ? records.length + ' DDC record' + (records.length === 1 ? '' : 's') : 'Catalogue search') + '</span></div>' +
-    (records.length ? '<ul class="catalogue-live-records">' + rows + '</ul>' : '<p class="result-reason">' + escapeHtml(message || "No verified MARC 082 records were returned. You can still search the catalogues directly below.") + '</p>') +
-    (statusText ? '<p class="catalogue-status-detail">' + escapeHtml(statusText) + '</p>' : '') +
-    '<div class="catalogue-link-list">' + KERALA_CATALOGUES.map(source =>
-      '<a href="' + escapeHtml(catalogueSearchUrl(source, window.ddcCurrentBook || {})) + '" target="_blank" rel="noopener noreferrer">' +
-      '<span><strong>' + escapeHtml(source.name) + '</strong><small>' + escapeHtml(source.platform) + '</small></span><span>Search ↗</span></a>'
-    ).join("") + '</div>' +
-    '<p class="field-hint">Only records with a DDC value explicitly supplied in MARC 082 are shown as DDC evidence. A catalogue&#39;s generic call number is not assumed to be Dewey.</p>' +
-    '<div class="catalogue-discovery-heading bookstore-heading"><div><span class="section-kicker">ISBN DISCOVERY</span><h3 class="result-subtitle">Search Indian book catalogues</h3></div></div>' +
-    '<p class="field-hint">These searches help locate the ISBN for the exact edition. They open external search results; DDC Finder does not scrape or import bookstore pages automatically. Confirm the ISBN on the product page before using it.</p>' +
-    '<div class="catalogue-link-list bookstore-link-list">' + BOOKSTORE_ISBN_SOURCES.map(source =>
-      '<a href="' + escapeHtml(bookstoreSearchUrl(source, window.ddcCurrentBook || {})) + '" target="_blank" rel="noopener noreferrer">' +
-      '<span><strong>' + escapeHtml(source.name) + '</strong><small>' + escapeHtml(source.note) + '</small></span><span>Find ISBN ↗</span></a>'
-    ).join("") + '</div>';
-}
-
-async function appendCatalogueSearch(book) {
-  const container = document.querySelector("#catalogue-discovery");
-  if (!container || window.ddcBatchMode) return;
-  window.ddcCurrentBook = book;
-  const api = String(window.DDC_CATALOGUE_API || "").trim();
-  if (!api) {
-    renderCatalogueRecords(container, [], [], "Automated catalogue retrieval is being prepared. Until the connector is deployed, these links let you search the public catalogues directly.");
-    return;
-  }
-  container.innerHTML = '<div class="catalogue-discovery-heading"><div><span class="section-kicker">LIBRARY CATALOGUE EVIDENCE</span><h3 class="result-subtitle">Searching Kerala catalogues…</h3></div></div><p class="result-reason">Checking verified public catalogue connectors. This may take a few seconds.</p>';
-  try {
-    const endpoint = new URL(api);
-    endpoint.searchParams.set("title", book.title || "");
-    if (book.author) endpoint.searchParams.set("author", book.author);
-    if (book.isbn) endpoint.searchParams.set("isbn", book.isbn);
-    const response = await fetch(endpoint.toString(), { headers: { "Accept": "application/json" } });
-    if (!response.ok) throw new Error("Catalogue connector returned HTTP " + response.status);
-    const data = await response.json();
-    renderCatalogueRecords(container, Array.isArray(data.records) ? data.records : [], Array.isArray(data.sources) ? data.sources : [], data.message || data.note);
-  } catch (error) {
-    console.warn("Catalogue search unavailable.", error);
-    renderCatalogueRecords(container, [], [], "Automated catalogue search is temporarily unavailable. Use the direct OPAC links below.");
-  }
+// Public catalogue requests must not hold up the local result.
+function fetchJson(url) {
+  return fetch(url, { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(8000) });
 }
 
 async function lookupIsbn(isbn) {
-  const url = "https://openlibrary.org/search.json?isbn=" + encodeURIComponent(isbn) + "&fields=title,author_name,subject,dewey_decimal_class,ddc,isbn&limit=1";
-  const response = await fetch(url, { headers: { "Accept": "application/json" } });
+  const url = "https://openlibrary.org/search.json?isbn=" + encodeURIComponent(isbn) + "&fields=key,title,author_name,author_key,language,subject,dewey_decimal_class,ddc,isbn&limit=1";
+  const response = await fetchJson(url);
   if (!response.ok) throw new Error("ISBN lookup unavailable");
   const data = await response.json();
   return data.docs && data.docs.length ? data.docs[0] : null;
 }
 
+// Catalogues differ on middle names, initials, word order and accents, so "Thomas Cormen"
+// is the same author as "Cormen, Thomas H.". Every word of one name must fit the other.
+function sameAuthor(first, second) {
+  const words = name => normalise(name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")).split(/[\s.-]+/).filter(Boolean);
+  const a = words(first), b = words(second);
+  if (!a.length || !b.length) return false;
+  if (a.join("") === b.join("")) return true;
+  const fits = (name, other) => {
+    const rest = [...other];
+    let fullWord = false;
+    return [...name].sort((x, y) => y.length - x.length).every(word => {
+      let index = rest.indexOf(word);
+      if (index >= 0) fullWord = fullWord || word.length > 1;
+      else index = rest.findIndex(item => (word.length === 1 || item.length === 1) && item[0] === word[0]);
+      if (index >= 0) rest.splice(index, 1);
+      return index >= 0;
+    }) && fullWord;
+  };
+  return fits(a, b) || fits(b, a);
+}
+
+// Books a title could mean, for the user to choose from. Records for the same work
+// by the same author are merged, so their numbers and editions are checked together.
+async function findBooks(book) {
+  const search = async withAuthor => {
+    const params = new URLSearchParams({
+      title: book.title, limit: "12",
+      fields: "key,title,author_name,author_key,first_publish_year,language,subject,ddc,isbn,cover_i,edition_count,editions,editions.title"
+    });
+    if (withAuthor) params.set("author", book.author);
+    const response = await fetchJson("https://openlibrary.org/search.json?" + params);
+    if (!response.ok) throw new Error("Title search unavailable");
+    const data = await response.json();
+    return Array.isArray(data.docs) ? data.docs.filter(doc => doc.title) : [];
+  };
+  let docs = await search(Boolean(book.author)), authorMissed = false;
+  if (!docs.length && book.author) {
+    docs = await search(false);
+    authorMissed = docs.length > 0;
+  }
+  const fold = DDCLiterature.fold, wanted = fold(book.title), works = [];
+  for (const doc of docs) {
+    // A work can be filed under another title, such as the original-language one.
+    const edition = (doc.editions?.docs || []).find(item => fold(item.title) === wanted);
+    if (edition) doc.title = edition.title;
+    else doc.longer = [doc.title, doc.editions?.docs?.[0]?.title].find(title => fold(title).startsWith(wanted + " "));
+    const same = works.find(([first]) => fold(first.title) === fold(doc.title) && (
+      doc.author_key?.[0] && first.author_key?.[0] === doc.author_key[0] ||
+      doc.author_name?.[0] && first.author_name?.[0] && sameAuthor(first.author_name[0], doc.author_name[0])));
+    if (same) same.push(doc);
+    else works.push([doc]);
+  }
+  const merge = (group, field) => [...new Set(group.flatMap(doc => doc[field] || []))];
+  const choices = works.map(group => ({
+    title: group[0].title, authors: group[0].author_name || [], authorKey: group[0].author_key?.[0] || "",
+    year: Math.min(...group.map(doc => doc.first_publish_year || Infinity)), cover: group.find(doc => doc.cover_i)?.cover_i || "",
+    languages: merge(group, "language"), subjects: merge(group, "subject"), isbns: merge(group, "isbn"),
+    evidence: group.flatMap(openLibraryEvidence),
+    longer: group.find(doc => doc.longer)?.longer || "",
+    editions: Math.max(...group.map(doc => doc.edition_count || 0)),
+    // Open Library's author search also knows other spellings of a name, so trust its match.
+    exact: fold(group[0].title) === wanted && !authorMissed
+  }));
+  // A famous book can be filed under a longer title while a minor edition has the short one.
+  const best = Math.max(0, ...choices.filter(item => item.exact).map(item => item.evidence.length ? Infinity : item.editions));
+  for (const item of choices) {
+    item.main = Boolean(book.author) && !authorMissed && !item.exact && item.evidence.length > 0 &&
+      item.editions >= 20 && item.editions >= best * 10 && Boolean(item.longer);
+  }
+  // Exact matches first, and among them the records that already hold a number.
+  const rank = choice => choice.main ? 3 : Number(choice.exact) * 2 + Number(choice.evidence.length > 0 && choice.exact) * 2;
+  choices.sort((a, b) => rank(b) - rank(a));
+  return { choices: choices.slice(0, 6), authorMissed };
+}
+
+// Ask the other catalogues about the editions of a chosen book. Runs once per book.
+async function checkEditions(choice) {
+  if (choice.checked) return;
+  const isbns = [...new Set(choice.isbns.map(validIsbn).filter(Boolean))].slice(0, 10);
+  if (isbns.length) {
+    const found = await bookCatalogues.lookup({ isbns });
+    choice.evidence.push(...recordEvidence(found.records.filter(record => record.sourceId !== "openlibrary" || record.assignments.length)));
+  }
+  choice.checked = true;
+}
+
+// Batch rows cannot ask which book is meant. Use a record only when its title and author
+// both match; a title without an author is accepted, but flagged when several books share it.
+function chooseForBatch(book, { choices, authorMissed }) {
+  if (authorMissed) return { choice: null, shared: false };
+  const main = title => DDCLiterature.fold(String(title).split(/[:;(]/)[0]);
+  const exact = choices.filter(item => item.exact);
+  const choice = (choices[0]?.main && choices[0]) || exact[0] || (book.author && choices.find(item =>
+    main(item.title) === main(book.title) && item.authors.some(name => sameAuthor(name, book.author)))) || null;
+  return { choice, shared: !book.author && exact.length > 1 };
+}
+
+function batchStatus(book, number) {
+  const notes = [];
+  if (book.basis === "record") notes.push("Number from a library record — check the edition");
+  else if (book.basis === "built") notes.push(book.assumedForm ? "Built from author facts, assuming this is " + ({ fiction: "a novel or stories", poetry: "poetry", drama: "a play" })[book.assumedForm] + " — check" : "Built from author facts — verify");
+  else if (book.basis === "headings" && number) notes.push("Suggested from the book record's subject headings — review required");
+  else if (book.basis === "title" && number) notes.push("Guessed from words in the title — check carefully");
+  else notes.push(number ? "Preliminary suggestion — review required" : "No number found");
+  if (book.sharedTitle) notes.push("Several books have this title; add the author to be sure");
+  if (book.needsForm) notes.push("If this is a novel, poetry or a play, add that under workType and process again");
+  if (book.lookupFailed) notes.push("Online lookup failed; process again later");
+  return notes.join(". ");
+}
+
+function renderBookChoices(book, { choices, authorMissed }) {
+  renderEmpty("Which book is it?", authorMissed
+    ? "No book with this title lists that author. These share the title."
+    : "Choose your book to look up its number in library catalogues.", false);
+  const panel = results.querySelector(".empty-state"), list = document.createElement("div");
+  list.className = "book-choices";
+  for (const choice of choices) {
+    const button = document.createElement("button"), number = catalogueCandidates(choice.evidence, "")[0]?.number;
+    button.type = "button";
+    button.className = "book-choice";
+    if (choice.cover) {
+      const cover = document.createElement("img");
+      cover.src = "https://covers.openlibrary.org/b/id/" + Number(choice.cover) + "-S.jpg";
+      cover.alt = "";
+      cover.loading = "lazy";
+      cover.addEventListener("error", () => cover.remove());
+      button.append(cover);
+    }
+    const text = document.createElement("span"), name = document.createElement("strong"), detail = document.createElement("small");
+    name.textContent = choice.title;
+    detail.textContent = [choice.authors.slice(0, 3).join(", "), Number.isFinite(choice.year) ? choice.year : ""].filter(Boolean).join(" · ");
+    text.append(name, detail);
+    const status = document.createElement("span");
+    status.className = "book-choice-number";
+    status.textContent = number || "Look up";
+    button.append(text, status);
+    button.addEventListener("click", () => runSearch({ ...book }, { choice, back: { choices, authorMissed } }));
+    list.append(button);
+  }
+  const other = document.createElement("button");
+  other.type = "button";
+  other.className = "copy-button";
+  other.textContent = "None of these";
+  other.addEventListener("click", () => runSearch({ ...book }, { skipChoices: true }));
+  panel.append(list, other);
+  results.scrollIntoView({ block: "nearest" });
+}
+
+// Let the user go back to the list, or say that the book is a novel, poetry or a play.
+function appendBookActions(book, { choice, back, skipChoices }, askForm) {
+  const panel = results.querySelector(".empty-state, .result-card");
+  if (!panel) return;
+  const actions = document.createElement("div");
+  actions.className = "book-actions";
+  const add = (label, action) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-button";
+    button.textContent = label;
+    button.addEventListener("click", action);
+    actions.append(button);
+  };
+  if (askForm) {
+    const question = document.createElement("p");
+    question.textContent = "No library number was found. If this is a novel, poetry or a play, a number can be built from the author:";
+    actions.append(question);
+    for (const [form, label] of [["fiction", "Novel or stories"], ["poetry", "Poetry"], ["drama", "Play"]]) {
+      add(label, () => {
+        workTypeInput.value = form;
+        runSearch({ ...book, author: book.typedAuthor || book.author, workType: form, workTypeLabel: label }, { choice, back, skipChoices: skipChoices || !choice });
+      });
+    }
+  }
+  if (back) add("Choose a different book", () => renderBookChoices(book, back));
+  if (actions.childElementCount) panel.prepend(actions);
+}
+
 async function lookupTitle(book) {
   const params = new URLSearchParams({
     title: book.title,
-    fields: "title,author_name,subject,dewey_decimal_class,ddc,isbn",
+    fields: "key,title,author_name,subject,dewey_decimal_class,ddc,isbn",
     limit: "8"
   });
   if (book.author) params.set("author", book.author);
-  const response = await fetch("https://openlibrary.org/search.json?" + params.toString(), {
-    headers: { "Accept": "application/json" }
-  });
+  const response = await fetchJson("https://openlibrary.org/search.json?" + params.toString());
   if (!response.ok) throw new Error("Title search unavailable");
   const data = await response.json();
   const docs = Array.isArray(data.docs) ? data.docs : [];
   const wantedTitle = normalise(book.title);
-  const wantedAuthor = normalise(book.author);
   const exact = docs.filter(doc => normalise(doc.title || "") === wantedTitle);
   const candidates = exact.length ? exact : docs.filter(doc => {
     const candidateTitle = normalise(doc.title || "");
     return candidateTitle && (candidateTitle.includes(wantedTitle) || wantedTitle.includes(candidateTitle));
   });
   if (!candidates.length) return null;
-  const authorMatched = candidates.find(doc => {
-    if (!wantedAuthor) return true;
-    const authors = (doc.author_name || []).map(normalise);
-    return authors.some(name => name.includes(wantedAuthor) || wantedAuthor.includes(name));
+  const authorMatched = candidates.filter(doc => {
+    return !book.author || (doc.author_name || []).some(name => sameAuthor(name, book.author));
   });
-  return authorMatched || (wantedAuthor ? null : candidates[0]);
+  return authorMatched.find(doc => doc.ddc?.length || doc.dewey_decimal_class?.length) || authorMatched[0] || null;
 }
 
 async function lookupGoogleBooksByTitle(book) {
   const query = ["intitle:" + book.title, book.author ? "inauthor:" + book.author : ""].filter(Boolean).join(" ");
   const url = "https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(query) + "&maxResults=5";
-  const response = await fetch(url, { headers: { "Accept": "application/json" } });
+  const response = await fetchJson(url);
   if (!response.ok) throw new Error("Google Books title lookup unavailable");
   const data = await response.json();
   const items = Array.isArray(data.items) ? data.items : [];
   const wantedTitle = normalise(book.title);
-  const wantedAuthor = normalise(book.author);
   const matches = items.filter(item => normalise(item.volumeInfo?.title || "") === wantedTitle);
   const match = matches.find(item => {
-    if (!wantedAuthor) return true;
-    return (item.volumeInfo?.authors || []).some(author => {
-      const name = normalise(author);
-      return name.includes(wantedAuthor) || wantedAuthor.includes(name);
-    });
-  }) || (!wantedAuthor ? matches[0] : null);
+    return !book.author || (item.volumeInfo?.authors || []).some(name => sameAuthor(name, book.author));
+  });
   if (!match) return null;
   return {
     title: match.volumeInfo.title || "",
@@ -650,7 +698,7 @@ async function lookupGoogleBooksByTitle(book) {
 
 async function lookupGoogleBooks(isbn) {
   const url = "https://www.googleapis.com/books/v1/volumes?q=isbn:" + encodeURIComponent(isbn) + "&maxResults=1";
-  const response = await fetch(url, { headers: { "Accept": "application/json" } });
+  const response = await fetchJson(url);
   if (!response.ok) throw new Error("Google Books lookup unavailable");
   const data = await response.json();
   const info = data.items && data.items.length ? data.items[0].volumeInfo : null;
@@ -662,41 +710,6 @@ async function lookupGoogleBooks(isbn) {
   };
 }
 
-// Library of Congress SRU: extract Dewey only from MARC 082 $a.
-// No API key or account is required. Other classification fields are ignored.
-async function lookupLibraryOfCongressDdc(isbn) {
-  const params = new URLSearchParams({
-    version: "1.1",
-    operation: "searchRetrieve",
-    query: 'bath.isbn="' + isbn + '"',
-    maximumRecords: "5",
-    recordSchema: "marcxml"
-  });
-  const response = await fetch("https://lx2.loc.gov/sru/lcdb?" + params.toString(), {
-    headers: { "Accept": "application/xml, text/xml" }
-  });
-  if (!response.ok) throw new Error("Library of Congress SRU returned HTTP " + response.status);
-  const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
-  if (xml.querySelector("parsererror")) throw new Error("Library of Congress returned invalid MARCXML");
-  const records = [];
-  const fields = [...xml.getElementsByTagNameNS("*", "datafield")];
-  const getSubfields = (field, code) => [...field.getElementsByTagNameNS("*", "subfield")]
-    .filter(node => node.getAttribute("code") === code)
-    .map(node => (node.textContent || "").trim());
-  const recordNodes = [...xml.getElementsByTagNameNS("*", "record")];
-  for (const record of recordNodes) {
-    const ddc = [...record.getElementsByTagNameNS("*", "datafield")]
-      .filter(field => field.getAttribute("tag") === "082")
-      .flatMap(field => getSubfields(field, "a"))
-      .flatMap(value => extractValidDdcValues(value));
-    if (!ddc.length) continue;
-    const titleField = [...record.getElementsByTagNameNS("*", "datafield")].find(field => field.getAttribute("tag") === "245");
-    const title = titleField ? [...getSubfields(titleField, "a"), ...getSubfields(titleField, "b")].join(" ").trim() : "";
-    records.push({ source: "Library of Congress", title, ddc: [...new Set(ddc)] });
-  }
-  return records;
-}
-
 // Internet Archive public metadata search. Only explicitly labelled Dewey fields
 // are accepted; generic call numbers and other classification schemes are ignored.
 async function lookupInternetArchiveDdc(isbn) {
@@ -705,30 +718,25 @@ async function lookupInternetArchiveDdc(isbn) {
   searchParams.append("fl[]", "identifier");
   searchParams.set("rows", "5");
   searchParams.set("output", "json");
-  const searchResponse = await fetch("https://archive.org/advancedsearch.php?" + searchParams.toString(), {
-    headers: { "Accept": "application/json" }
-  });
+  const searchResponse = await fetchJson("https://archive.org/advancedsearch.php?" + searchParams.toString());
   if (!searchResponse.ok) throw new Error("Internet Archive search returned HTTP " + searchResponse.status);
   const searchData = await searchResponse.json();
   const docs = searchData?.response?.docs || [];
   const records = await Promise.all(docs.slice(0, 5).map(async doc => {
-    const metadataResponse = await fetch("https://archive.org/metadata/" + encodeURIComponent(doc.identifier), {
-      headers: { "Accept": "application/json" }
-    });
-    if (!metadataResponse.ok) return null;
+    const metadataResponse = await fetchJson("https://archive.org/metadata/" + encodeURIComponent(doc.identifier));
+    if (!metadataResponse.ok) return [];
     const metadata = (await metadataResponse.json())?.metadata || {};
     const raw = [
       metadata.ddc, metadata.dewey, metadata.dewey_decimal_class,
       metadata.dewey_decimal_classification
     ].flat();
-    const ddc = raw.flatMap(value => extractValidDdcValues(value));
-    return ddc.length ? {
-      source: "Internet Archive",
-      title: metadata.title || "",
-      ddc: [...new Set(ddc)]
-    } : null;
+    return extractValidDdcValues(raw).map(number => ({
+      source: "Internet Archive", title: [metadata.title].flat()[0] || "", authors: [metadata.creator].flat().filter(Boolean).join("; "),
+      recordUrl: "https://archive.org/details/" + encodeURIComponent(doc.identifier), recordLevel: "Digitised item record",
+      number, raw: number, edition: "", field: "Internet Archive Dewey field", broad: false, sourceVariant: false
+    }));
   }));
-  return records.filter(Boolean);
+  return records.flat();
 }
 
 
@@ -783,10 +791,17 @@ function batchBookType(value) {
     drama: "drama", plays: "drama", biography: "biography", autobiography: "biography",
     memoir: "biography", translation: "translation", "translated work": "translation",
     textbook: "textbook", academic: "textbook", reference: "reference",
-    "reference work": "reference", "practical guide": "practical", "how to": "practical",
+    "reference work": "reference", "practical guide": "practical", "how to": "practical", "how-to": "practical",
+    novels: "fiction", "short stories": "fiction", "short story": "fiction", poems: "poetry", play: "drama", memoirs: "biography",
     essays: "essays", essay: "essays"
   };
   return map[v] || "";
+}
+
+// Spreadsheets vary in case: accept "malayalam" as well as "Malayalam".
+function batchLanguage(value) {
+  const wanted = normalise(value);
+  return [...languageInput.options].find(option => option.value && normalise(option.value) === wanted)?.value || "";
 }
 
 async function processBatch() {
@@ -801,13 +816,15 @@ async function processBatch() {
     return;
   }
   if (form.querySelector('button[type="submit"]').disabled) {
-    status.textContent = "Wait for the ISBN lookup to finish, then process the batch.";
+    status.textContent = "Wait for the current search to finish, then process the batch.";
     return;
   }
   const source = input.value;
   const edited = [...output.querySelectorAll("input, textarea")].some(field => field.value);
   if (edited && source !== batchSource && !window.confirm("Replace this batch and its edits? Export the current batch first if you need a copy.")) return;
   const savedEdits = source === batchSource ? readBatchEdits(output) : [];
+  const needsLookup = book => !book.subject && !window.ddcSkipRemoteLookup;
+  const progress = document.querySelector("#batch-progress"), stop = document.querySelector("#stop-batch");
   const previousResults = [...results.childNodes];
   const resultsWereHidden = results.hidden;
   button.disabled = true;
@@ -815,47 +832,59 @@ async function processBatch() {
   form.closest(".search-card").inert = true;
   button.textContent = "Processing…";
   window.ddcBatchMode = true;
-
-  const original = {
-    title: titleInput.value, author: authorInput.value, subject: subjectInput.value,
-    language: languageInput.value, workType: workTypeInput.value,
-    audience: audienceInput.value, approach: approachInput.value, isbn: isbnInput.value
+  // Each row is rendered in the results panel and read back, so keep it out of sight.
+  results.style.display = "none";
+  let stopped = false;
+  stop.onclick = () => {
+    stopped = true;
+    stop.disabled = true;
+    stop.textContent = "Stopping…";
   };
+  stop.disabled = false;
+  stop.textContent = "Stop after this book";
+  stop.hidden = progress.hidden = !books.some(needsLookup);
+  progress.max = books.length;
+  progress.value = 0;
   const resultsList = [];
   try {
-    await Promise.all([loadHistoricalIndex(), window.DDCLibraryReference.load(), window.DDCOCLCReference.load()]);
+    await Promise.all([loadDeweySummaries(), loadHistoricalIndex(), window.DDCLibraryReference.load(), window.DDCOCLCReference.load()]);
     for (let index = 0; index < books.length; index++) {
-      const book = books[index];
-      titleInput.value = book.title;
-      authorInput.value = book.author;
-      subjectInput.value = book.subject;
-      languageInput.value = book.language;
-      workTypeInput.value = batchBookType(book.workType);
-      audienceInput.value = "";
-      approachInput.value = "";
-      isbnInput.value = "";
-      form.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true }));
-      const number = document.querySelector("#results .ddc-number")?.textContent.trim() || "";
-      const heading = document.querySelector("#results .ddc-heading")?.textContent.trim() || "";
-      const alternatives = [...document.querySelectorAll("#results .alternatives li strong")].map(node => node.textContent.trim());
-      const noMatch = Boolean(document.querySelector("#results .empty-state"));
-      const historical = document.querySelector("#results .confidence")?.textContent.includes("Historical reference");
+      const row = books[index], lookup = needsLookup(row);
+      if (stopped) {
+        resultsList.push({ ...row, number: "", heading: "", alternatives: [], skipped: true, status: "Not processed — stopped" });
+        continue;
+      }
+      if (lookup) status.textContent = "Looking up " + (index + 1) + " of " + books.length + ": " + row.title;
+      const book = {
+        title: row.title, author: row.author, subject: row.subject, language: batchLanguage(row.language),
+        workType: batchBookType(row.workType), audience: "", approach: "", isbn: "",
+        workTypeLabel: "", audienceLabel: "", approachLabel: ""
+      };
+      try { await classifyBook(book, { batch: true, lookup }); }
+      catch (error) {
+        console.error("Batch row failed.", error);
+        renderEmpty("The search could not finish", "", false);
+      }
+      const number = results.querySelector(".ddc-number")?.textContent.trim() || "";
+      const confidence = results.querySelector(".confidence")?.textContent || "";
       resultsList.push({
-        ...book, number, heading, alternatives,
-        status: document.querySelector('#results .confidence')?.textContent.includes('OCLC Abridged') ? "OCLC Abridged Edition 15 (2012) reference — verify current schedule" : document.querySelector('#results .confidence')?.textContent.includes('Library subject list') ? "GNLU library subject-list reference — edition not supplied; verify" : historical ? "Historical DDC 19 reference — verify current schedule" : number ? "Preliminary suggestion — review required" : noMatch ? "No local match" : "Review needed"
+        ...row, number, heading: results.querySelector(".ddc-heading")?.textContent.trim() || "",
+        alternatives: [...results.querySelectorAll(".alternatives li strong")].map(node => node.textContent.trim()),
+        matched: book.matched || "",
+        status: confidence.includes("OCLC Abridged") ? "OCLC Abridged Edition 15 (2012) reference — verify current schedule"
+          : confidence.includes("Library subject list") ? "GNLU library subject-list reference — edition not supplied; verify"
+          : confidence.includes("Historical reference") ? "Historical DDC 19 reference — verify current schedule"
+          : lookup ? batchStatus(book, number)
+          : number ? "Preliminary suggestion — review required" : "No local match"
       });
+      progress.value = index + 1;
       status.textContent = "Processed " + (index + 1) + " of " + books.length + " books…";
-      if (index < books.length - 1) await new Promise(resolve => setTimeout(resolve, 0));
+      // Let the page update, and leave the public catalogues a pause between books.
+      if (index < books.length - 1) await new Promise(resolve => setTimeout(resolve, lookup ? 300 : 0));
     }
   } finally {
-    titleInput.value = original.title;
-    authorInput.value = original.author;
-    subjectInput.value = original.subject;
-    languageInput.value = original.language;
-    workTypeInput.value = original.workType;
-    audienceInput.value = original.audience;
-    approachInput.value = original.approach;
-    isbnInput.value = original.isbn;
+    stop.hidden = progress.hidden = true;
+    results.style.display = "";
     button.disabled = false;
     input.readOnly = false;
     form.closest(".search-card").inert = false;
@@ -884,7 +913,7 @@ function renderBatch(resultsList, source, edits) {
   window.ddcBatchResults = resultsList;
   output.innerHTML = '<div class="batch-summary"><strong>' + resultsList.filter(item => item.number).length + ' of ' + resultsList.length + ' books received preliminary suggestions.</strong><button class="copy-button" type="button" id="export-batch">Export results CSV</button></div>' +
     '<div class="batch-table-wrap"><table class="batch-table"><thead><tr><th>Book</th><th>Suggested DDC</th><th>Other candidates</th><th>Your final number</th><th>Cataloguer note</th><th>Status</th></tr></thead><tbody>' +
-    resultsList.map((item, index) => '<tr><td><strong>' + escapeHtml(item.title) + '</strong>' + (item.author ? '<span>' + escapeHtml(item.author) + '</span>' : '') + '</td><td>' + (item.number ? '<strong>' + escapeHtml(item.number) + '</strong><span>' + escapeHtml(item.heading) + '</span>' : '—') + '</td><td>' + escapeHtml(item.alternatives.join(", ") || "—") + '</td><td><input class="batch-final-number" data-index="' + index + '" type="text" inputmode="decimal" maxlength="24" placeholder="Not decided" aria-label="Final DDC number for ' + escapeHtml(item.title) + '"></td><td><textarea class="batch-cataloguer-note" data-index="' + index + '" rows="2" maxlength="300" placeholder="Optional note" aria-label="Cataloguer note for ' + escapeHtml(item.title) + '"></textarea></td><td>' + escapeHtml(item.status) + '</td></tr>').join("") +
+    resultsList.map((item, index) => '<tr><td><strong>' + escapeHtml(item.title) + '</strong>' + (item.author ? '<span>' + escapeHtml(item.author) + '</span>' : '') + '</td><td>' + (item.number ? '<strong>' + escapeHtml(item.number) + '</strong><span>' + escapeHtml(item.heading) + '</span>' : '—') + (item.matched ? '<span>Record used: ' + escapeHtml(item.matched) + '</span>' : '') + '</td><td>' + escapeHtml(item.alternatives.join(", ") || "—") + '</td><td><input class="batch-final-number" data-index="' + index + '" type="text" inputmode="decimal" maxlength="24" placeholder="Not decided" aria-label="Final DDC number for ' + escapeHtml(item.title) + '"></td><td><textarea class="batch-cataloguer-note" data-index="' + index + '" rows="2" maxlength="300" placeholder="Optional note" aria-label="Cataloguer note for ' + escapeHtml(item.title) + '"></textarea></td><td>' + escapeHtml(item.status) + '</td></tr>').join("") +
     '</tbody></table></div><p class="field-hint">Use the final-number field only after checking the book and an authorised DDC source. Leaving it blank means no final decision has been recorded.</p>';
   output.hidden = false;
   output.querySelectorAll(".batch-table tbody tr").forEach((row, index) => {
@@ -895,13 +924,15 @@ function renderBatch(resultsList, source, edits) {
       field.value = edits[index]?.[column] || "";
     });
   });
+  const skipped = resultsList.filter(item => item.skipped).length;
+  const processed = resultsList.length - skipped + (skipped ? " of " + resultsList.length : "") + " books processed.";
   saveBatchDraft();
   function saveBatchDraft() {
     try {
       localStorage.setItem(batchDraftKey, JSON.stringify({ source, resultsList, edits: readBatchEdits(output) }));
-      status.textContent = resultsList.length + " books processed. Draft saved in this browser.";
+      status.textContent = processed + " Draft saved in this browser.";
     } catch (_) {
-      status.textContent = resultsList.length + " books processed. Export CSV to keep your edits.";
+      status.textContent = processed + " Export CSV to keep your edits.";
     }
   }
   output.oninput = saveBatchDraft;
@@ -921,14 +952,13 @@ try {
 function exportBatchResults() {
   const records = window.ddcBatchResults || [];
   if (!records.length) return;
-  const columns = ["row", "title", "author", "subject", "language", "workType", "suggestedNumber", "suggestedHeading", "alternatives", "finalNumber", "cataloguerNote", "status"];
-  const quote = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+  const columns = ["row", "title", "author", "subject", "language", "workType", "suggestedNumber", "suggestedHeading", "alternatives", "finalNumber", "cataloguerNote", "status", "matched"];
   const output = document.querySelector("#batch-results");
   const csv = [columns.join(","), ...records.map((record, index) => {
     const finalNumber = output.querySelector('.batch-final-number[data-index="' + index + '"]')?.value.trim() || "";
     const cataloguerNote = output.querySelector('.batch-cataloguer-note[data-index="' + index + '"]')?.value.trim() || "";
     const row = { ...record, suggestedNumber: record.number, suggestedHeading: record.heading, finalNumber, cataloguerNote };
-    return columns.map(key => quote(key === "alternatives" ? record.alternatives.join("; ") : row[key])).join(",");
+    return columns.map(key => csvCell(key === "alternatives" ? record.alternatives.join("; ") : row[key])).join(",");
   })].join("\r\n");
   const blob = new Blob(["﻿", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -943,242 +973,170 @@ function exportBatchResults() {
 
 document.querySelector("#run-batch").addEventListener("click", processBatch);
 
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  const book = {
-    title: titleInput.value.trim(),
-    author: authorInput.value.trim(),
-    subject: subjectInput.value.trim(),
-    language: languageInput.value,
-    workType: workTypeInput.value,
-    audience: audienceInput.value,
-    approach: approachInput.value,
-    workTypeLabel: workTypeInput.value ? workTypeInput.selectedOptions[0]?.textContent || "" : "",
-    audienceLabel: audienceInput.value ? audienceInput.selectedOptions[0]?.textContent || "" : "",
-    approachLabel: approachInput.value ? approachInput.selectedOptions[0]?.textContent || "" : "",
-    isbn: isbnInput.value.trim()
+// The Library of Congress does not allow browser requests; only a bridge can reach it.
+const catalogueClient = window.DDCBookCatalogues.createClient({ sources: ["dnb", "hathitrust", "libris", "harvard"], timeoutMs: 8000, minIntervalMs: 0 });
+const bookCatalogues = { lookup: input => window.DDCBookCatalogues.lookup(catalogueClient, input, window.DDC_CATALOGUE_BOOK_API, 12000) };
+const validIsbn = value => window.DDCBookCatalogues.isbn(value);
+
+// Catalogue records give a number without a caption; borrow the nearest known one.
+function headingForNumber(number) {
+  const known = [...SUBJECT_RULES, ...deweySummaryRules];
+  return (known.find(rule => rule.number === number) || known.find(rule => rule.number === number.slice(0, 3)))?.heading || "Number recorded in a catalogue";
+}
+
+// Group source evidence by number. Records often disagree, so the class (first three
+// digits) most of them share comes first, then the number with the most sources.
+function catalogueCandidates(evidence, matchedBy) {
+  const groups = new Map();
+  for (const item of evidence) {
+    if (!groups.has(item.number)) groups.set(item.number, []);
+    groups.get(item.number).push(item);
+  }
+  const sourceNames = items => [...new Set(items.map(item => item.source))];
+  // Between equal numbers of records, one a library catalogued beats Open Library's mixed index.
+  const library = items => Number(items.some(item => item.source !== "Open Library"));
+  const classSupport = number => evidence.filter(item => item.number.slice(0, 3) === number.slice(0, 3)).length;
+  return [...groups].map(([number, items]) => ({
+    number,
+    heading: headingForNumber(number),
+    score: 0,
+    matched: [matchedBy],
+    catalogueRecord: true,
+    catalogueEvidence: items,
+    sourceUrl: items[0].recordUrl,
+    description: "Recorded by " + sourceNames(items).join(", ") + " for “" + items[0].title + "”. Check the record, the edition and your library's policy before using this number."
+  })).sort((a, b) => classSupport(b.number) - classSupport(a.number) || sourceNames(b.catalogueEvidence).length - sourceNames(a.catalogueEvidence).length ||
+    library(b.catalogueEvidence) - library(a.catalogueEvidence)).slice(0, 4);
+}
+
+function openLibraryEvidence(record) {
+  return [record?.ddc, record?.dewey_decimal_class].flat()
+    .map(value => window.DDCSubjectCatalogues.ddcValue(value))
+    .filter((value, index, all) => value && all.findIndex(other => other?.number === value.number) === index)
+    .map(value => ({
+      source: "Open Library", title: record.title || "", authors: (record.author_name || []).join("; "),
+      recordUrl: "https://openlibrary.org" + (record.key || ""), recordLevel: "Work record; editions grouped",
+      number: value.number, raw: value.raw, edition: "", field: "Open Library ddc (work index)", broad: false, sourceVariant: false
+    }));
+}
+
+function recordEvidence(records) {
+  return records.flatMap(record => record.assignments
+    .filter(value => !value.broad && !value.sourceVariant)
+    .map(value => ({
+      source: record.sourceName, title: record.title, authors: record.authors.join("; "), recordUrl: record.recordUrl,
+      recordLevel: record.recordLevel, number: value.number, raw: value.raw, edition: value.edition, field: value.field,
+      broad: false, sourceVariant: false
+    })));
+}
+
+// A catalogue can spell a name its own way, so also try it as the user typed it.
+async function findAuthor(author, typedAuthor) {
+  return await DDCLiterature.authorFacts(author, fetchJson) ||
+    (typedAuthor && typedAuthor !== author.name ? await DDCLiterature.authorFacts({ name: typedAuthor }, fetchJson) : null);
+}
+
+// The number for a literature and form: the local rules first, unless they only know the
+// language as a whole and the table of literatures has the form too.
+function literaryNumber(language, form) {
+  const local = DDCClassification.literaryForm(language, form, [
+    SUBJECT_RULES, deweySummaryRules, phrase => window.DDCOCLCReference.search(window.DDCOCLCReference.entries, phrase)
+  ]);
+  const table = DDCLiterature.formNumber(language, form);
+  return table && (!local || (table.number !== local.number && table.number.startsWith(local.number))) ? table : local;
+}
+
+const buildNumbers = (facts, form, options) => DDCLiterature.build(facts, form, { ...options, base: literaryNumber });
+
+// Numbers built from the author's language, country and period, when the book is literature.
+// The form comes from the user or the record, then from Wikidata's entry for the book, and
+// last from what the author usually writes, which is marked as an assumption.
+async function literatureNumbers(book, author, subjects, workLanguages, typedAuthor = "") {
+  if (!author.name) return [];
+  const titles = [...new Set([book.typedTitle, book.title].filter(Boolean))];
+  let form = DDCLiterature.detectForm(book, subjects), work = null, assumed = false;
+  try {
+    let facts = await findAuthor(author, typedAuthor);
+    const unsettled = !book.workType && !form && !subjects.length;
+    if (unsettled || (form && !facts?.languages.length)) {
+      for (const title of titles) work ||= await DDCLiterature.findWork(title, [author.name, typedAuthor], fetchJson);
+      if (unsettled) form = work?.form || null;
+      // An entry that does not name its author must at least agree on the language.
+      if (work && !work.named && !(work.language && (!facts?.languages.length || facts.languages.includes(work.language)))) {
+        work = null;
+        if (unsettled) form = null;
+      }
+      if (work?.named && !facts) facts = await DDCLiterature.workAuthor(work, typedAuthor || author.name, fetchJson);
+    }
+    if (!form && unsettled) {
+      form = DDCLiterature.usualForm(facts, titles.join(" "));
+      assumed = Boolean(form);
+    }
+    if (!form) return [];
+    if (!facts?.languages.length && work?.language) {
+      facts = { countries: [], birth: null, start: null, ...facts, id: facts?.id || work.id, name: author.name, languages: [work.language] };
+    }
+    const built = buildNumbers(facts, form, { language: book.language || work?.language, workLanguages, assumed });
+    if (built.length && assumed) book.assumedForm = form;
+    return built;
+  } catch (error) {
+    console.warn("Author facts unavailable.", error);
+    return [];
+  }
+}
+
+// When libraries recorded different literature numbers, let the author facts decide the order.
+async function settleLiterature(candidates, book, author, subjects, workLanguages, typedAuthor) {
+  if (candidates.length < 2 || !author.name || !/^8[1-9]/.test(candidates[0].number)) return candidates;
+  try {
+    const facts = await findAuthor(author, typedAuthor), form = DDCLiterature.detectForm(book, subjects);
+    const built = (form ? [form] : ["fiction", "poetry", "drama"]).flatMap(type => buildNumbers(facts, type, { language: book.language, workLanguages }));
+    return DDCLiterature.arbitrate(candidates, built);
+  } catch (error) {
+    console.warn("Author facts unavailable; keeping the catalogue order.", error);
+    return candidates;
+  }
+}
+
+async function findIsbnEvidence(isbn) {
+  const lookups = await Promise.allSettled([lookupIsbn(isbn), bookCatalogues.lookup({ isbn }), lookupInternetArchiveDdc(isbn)]);
+  const [openLibrary, libraries, archive] = lookups.map(result => result.status === "fulfilled" ? result.value : null);
+  const records = libraries?.records || [];
+  const evidence = recordEvidence(records);
+  evidence.push(...openLibraryEvidence(openLibrary), ...(archive || []));
+  return {
+    title: openLibrary?.title || records[0]?.title || "",
+    author: (openLibrary?.author_name || records[0]?.authors || []).join(", "),
+    authorKey: openLibrary?.author_key?.[0] || "",
+    languages: openLibrary?.language || [],
+    subjects: openLibrary?.subject || [],
+    candidates: catalogueCandidates(evidence, "ISBN in catalogue record"),
+    reachable: lookups[0].status === "fulfilled" || lookups[2].status === "fulfilled" ||
+      Boolean(libraries?.sources.some(source => source.status === "ok"))
   };
-  if (!window.ddcBatchMode) window.DDCSubjectCatalogueUI?.search(book);
-  let cleanIsbn = book.isbn.replace(/[\s-]/g, "");
-  if (!window.ddcBatchMode && !book.subject) {
-    renderEmpty("Subject / Topic required", "Enter the main subject of the book.");
-    subjectInput.focus();
-    return;
-  }
-  // ISBN is optional supporting metadata. An invalid or unrecognised ISBN
-  // must never prevent the primary title + subject classification workflow.
-  if (cleanIsbn && !isValidIsbn(cleanIsbn)) {
-    console.warn("Ignoring invalid ISBN; continuing with title and subject search.");
-    if (!book.subject) {
-      renderEmpty("Check the ISBN", "Enter a valid 10- or 13-character ISBN, or search by subject.");
-      isbnInput.closest("details").open = true;
-      isbnInput.focus();
-      return;
-    }
-    cleanIsbn = "";
-  }
-  book.isbn = cleanIsbn;
-  const submitButton = form.querySelector('button[type="submit"]');
-  const originalButtonText = submitButton.innerHTML;
-  if (cleanIsbn) {
-    submitButton.disabled = true;
-    submitButton.innerHTML = "<span>Checking ISBN…</span>";
-    try {
-      let record = await lookupIsbn(cleanIsbn);
-      if (!record || !(Array.isArray(record.subject) && record.subject.length)) {
-        try {
-          const googleRecord = await lookupGoogleBooks(cleanIsbn);
-          if (googleRecord) {
-            record = {
-              ...(record || {}),
-              title: (record && record.title) || googleRecord.title,
-              author_name: (record && record.author_name) || googleRecord.author_name,
-              subject: [...((record && record.subject) || []), ...googleRecord.subject]
-            };
-          }
-        } catch (googleError) {
-          console.warn("Google Books metadata lookup unavailable.", googleError);
-        }
-      }
-      const extraDdcRecords = [];
-      const extraLookups = await Promise.allSettled([
-        lookupLibraryOfCongressDdc(cleanIsbn),
-        lookupInternetArchiveDdc(cleanIsbn)
-      ]);
-      for (const result of extraLookups) {
-        if (result.status === "fulfilled") extraDdcRecords.push(...result.value);
-        else console.warn("An additional DDC source was unavailable.", result.reason);
-      }
-      if (record) {
-        if (!book.title && record.title) book.title = record.title;
-        if (!book.author && Array.isArray(record.author_name) && record.author_name.length) book.author = record.author_name.join(", ");
-      }
-      {
-        const classes = [
-          ...extractValidDdcValues(record?.dewey_decimal_class),
-          ...extractValidDdcValues(record?.ddc),
-          ...extraDdcRecords.flatMap(item => item.ddc)
-        ].filter((value, index, all) => all.indexOf(value) === index);
-        if (classes.length && !book.subject) {
-          const candidates = classes.slice(0, 6).map((number, index) => {
-            const sources = [];
-            if (extractValidDdcValues(record?.dewey_decimal_class).includes(number) || extractValidDdcValues(record?.ddc).includes(number)) sources.push("Open Library");
-            if (extraDdcRecords.some(item => item.ddc.includes(number))) {
-              for (const item of extraDdcRecords.filter(item => item.ddc.includes(number))) sources.push(item.source);
-            }
-            return {
-              number: String(number),
-              heading: index === 0 ? "DDC value found in a source record" : "Additional DDC value",
-              score: 10 - index,
-              matched: [...new Set(sources.length ? sources : ["ISBN metadata"])],
-              description: "This Dewey number was explicitly present in the source record(s) listed. Check the record and verify the number for this edition and your library's policy."
-            };
-          });
-          const sourceNames = [...new Set(candidates.flatMap(item => item.matched))];
-          renderResults(book, candidates, "ISBN lookup: " + (record?.title || book.title || "Book record") + (Array.isArray(record?.author_name) && record.author_name.length ? " — " + record.author_name.join(", ") : "") + ". DDC evidence sources: " + sourceNames.join(", ") + ".");
-          submitButton.disabled = false;
-          submitButton.innerHTML = originalButtonText;
-          return;
-        }
-        if (!book.subject && Array.isArray(record?.subject) && record.subject.length) {
-          book.subject = record.subject.slice(0, 15).join(" ");
-        }
-        if (!book.subject && book.title) {
-          try {
-            const titleRecord = await lookupTitle(book);
-            if (titleRecord) {
-              if (!book.author && Array.isArray(titleRecord.author_name)) book.author = titleRecord.author_name.join(", ");
-              const titleClasses = [...extractValidDdcValues(titleRecord.dewey_decimal_class), ...extractValidDdcValues(titleRecord.ddc)];
-              if (titleClasses.length) {
-                const candidates = [...new Set(titleClasses)].slice(0, 4).map((number, index) => ({
-                  number: String(number),
-                  heading: index === 0 ? "DDC value in matching title record" : "Additional DDC value in matching title record",
-                  score: 10 - index,
-                  matched: ["ISBN-linked title metadata"],
-                  description: "This number is associated with a matching title record. Verify it for the exact edition and your library's policy."
-                }));
-                renderResults(book, candidates, "ISBN matched: " + book.title + (book.author ? " — " + book.author : "") + ". Classification evidence: Open Library title record.");
-                return;
-              }
-              if (Array.isArray(titleRecord.subject) && titleRecord.subject.length) {
-                book.subject = titleRecord.subject.slice(0, 20).join(" ");
-              }
-            }
-          } catch (titleError) {
-            console.warn("ISBN-linked title search unavailable.", titleError);
-          }
-        }
-      }
-    } catch (error) {
-      if (!book.subject) {
-        renderEmpty("Catalogue lookup unavailable", "Try the ISBN again or enter a subject to search the local guide.");
-        return;
-      }
-      console.warn("ISBN metadata lookup failed; using local subject guide.", error);
-    } finally {
-      submitButton.disabled = false;
-      submitButton.innerHTML = originalButtonText;
-    }
-  }
-  if (book.title && !window.ddcBatchMode && !window.ddcSkipRemoteLookup) {
-    submitButton.disabled = true;
-    submitButton.innerHTML = "<span>Searching catalogue records…</span>";
-    try {
-      let record = await lookupTitle(book);
-      if (record) {
-        const classes = Array.isArray(record.dewey_decimal_class) ? record.dewey_decimal_class : Array.isArray(record.ddc) ? record.ddc : [];
-        // A title-only catalogue match must not override an explicitly supplied
-        // subject. When a subject is supplied, let the subject matcher classify it.
-        if (classes.length && !book.subject.trim()) {
-          const candidates = classes.slice(0, 4).map((number, index) => ({
-            number: String(number),
-            heading: index === 0 ? "DDC value in Open Library record" : "Additional DDC value in Open Library record",
-            score: 10 - index,
-            matched: ["Open Library title and author record"],
-            description: "This classification is associated with a matching title record in Open Library. Check the linked catalogue context and verify the number for this edition."
-          }));
-          renderResults(book, candidates, "Matching title record: " + (record.title || book.title) + (Array.isArray(record.author_name) && record.author_name.length ? " — " + record.author_name.join(", ") : "") + ". Source: Open Library.");
-          return;
-        }
-        if (!book.subject && Array.isArray(record.subject) && record.subject.length) {
-          book.subject = record.subject.slice(0, 20).join(" ");
-        }
-      }
-      if (!record || !(Array.isArray(record.subject) && record.subject.length)) {
-        try {
-          const googleRecord = await lookupGoogleBooksByTitle(book);
-          if (googleRecord) {
-            if (!book.subject) book.subject = (googleRecord.subject || []).join(" ");
-          }
-        } catch (googleError) {
-          console.warn("Google Books title lookup unavailable.", googleError);
-        }
-      }
-    } catch (titleError) {
-      console.warn("Title metadata lookup unavailable; using the local subject guide.", titleError);
-    } finally {
-      submitButton.disabled = false;
-      submitButton.innerHTML = originalButtonText;
-    }
-  }
-  const languageHints = [];
-  // Language/work-type hints are fallback evidence only. They must never
-  // override or contaminate a subject explicitly supplied by the librarian.
-  if (!book.subject) {
-    const classificationContext = normalise([book.title, book.workType].filter(Boolean).join(" "));
-    if (book.language === "Malayalam") {
-      if (book.workType === "translation" || /\b(translat(?:ion|ed)|translated from)\b|വിവർത്തന/u.test(classificationContext)) {
-        languageHints.push("malayalam literature");
-      } else if (book.workType === "biography" || /\b(autobiography|biography|memoir)\b|ആത്മകഥ|ജീവചരിത്രം/u.test(classificationContext)) languageHints.push("malayalam autobiography");
-      else if (book.workType === "fiction" || /\b(novel|fiction|short stor(y|ies))\b|നോവൽ|കഥകൾ/u.test(classificationContext)) languageHints.push("malayalam fiction");
-      else if (book.workType === "poetry" || /\b(poetry|poem|poems)\b|കവിത/u.test(classificationContext)) languageHints.push("malayalam poetry");
-      else if (book.workType === "drama" || /\b(drama|play|plays)\b|നാടകം/u.test(classificationContext)) languageHints.push("malayalam drama");
-      else if (book.workType === "essays" || /\b(essay|essays)\b|ലേഖന/u.test(classificationContext)) languageHints.push("malayalam essays");
-      else if (/\bliterature\b|സാഹിത്യം/u.test(classificationContext)) languageHints.push("malayalam literature");
-    }
-    if (book.language === "English" && book.workType === "fiction") languageHints.push("english fiction");
-    if (book.language === "English" && book.workType === "poetry") languageHints.push("poetry");
-    if (book.language === "English" && book.workType === "biography") languageHints.push("biography");
-    if (book.language === "Tamil" && (book.workType || /\b(literature|fiction|poetry|novel|drama|essays?)\b|தமிழ்/u.test(classificationContext))) languageHints.push("tamil literature");
-    if (book.language === "Hindi" && (book.workType === "essays" || /\b(essay|essays)\b/u.test(classificationContext))) languageHints.push("hindi essays");
-    else if (book.language === "Hindi" && (book.workType || /\b(literature|fiction|poetry|novel|drama)\b|हिंदी/u.test(classificationContext))) languageHints.push("hindi literature");
-    if (book.language === "Bengali" && (book.workType || /\b(literature|fiction|poetry|novel|drama|essays?)\b|বাংলা/u.test(classificationContext))) languageHints.push("bengali literature");
-  }
-  // Keep bibliographic identity separate from subject evidence. When the
-  // librarian supplies a subject, title and author must not influence ranking.
-  const classificationInput = {
-    subject: book.subject,
-    fallbackText: book.subject ? "" : book.title,
-    hints: languageHints
-  };
-  if (!book.title && !book.subject) {
-    titleInput.focus();
-    return;
-  }
-  const agnichirakukalMatch = !book.subject && normalise(book.title).includes("agnichirakukal") &&
-    /\b(kalam|abdul)\b/.test(normalise(book.author));
-  if (agnichirakukalMatch) {
-    renderResults(book, [{
+}
+
+// Titles with a documented local catalogue practice. Used only when no subject is given.
+function documentedTitle(book, isbn) {
+  const title = normalise(book.title);
+  const byKalam = /\b(kalam|abdul)\b/.test(normalise(book.author));
+  if (byKalam && title.includes("agnichirakukal")) {
+    return { note: "Catalogue evidence: KILA Headquarters Library. Check the exact edition and your library's policy.", ranked: [{
       number: "894.81296",
       heading: "Malayalam literature — catalogue-specific classification",
       score: 10,
       matched: ["Agnichirakukal", "A. P. J. Abdul Kalam"],
       description: "The KILA Headquarters Library catalogue assigns 894.81296 to its record for this Malayalam edition. Treat this as a documented local catalogue example, not a universal rule for Malayalam biographies or translations."
-    }], "Catalogue evidence: KILA Headquarters Library. Check the exact edition and your library's policy.");
-    return;
+    }] };
   }
-
-  const wingsMatch = normalise(book.title).includes("wings of fire") &&
-    /\b(kalam|abdul)\b/.test(normalise(book.author));
-  if (!book.subject && book.language !== "Malayalam" && (wingsMatch || cleanIsbn === "9788173711466" || cleanIsbn === "8173711461")) {
-    const special = {
+  if (book.language !== "Malayalam" && ((byKalam && title.includes("wings of fire")) || isbn === "9788173711466")) {
+    return { note: "", ranked: [{
       number: "509.2",
       heading: "Scientists — biography",
       score: 10,
       matched: ["Wings of Fire", "A. P. J. Abdul Kalam"],
       description: "This book is catalogued by several libraries as a biography of a scientist. The number 509.2 is one documented library practice for this title; other catalogues use different numbers depending on their classification policy."
-    };
-    renderResults(book, [special, {
+    }, {
       number: "925",
       heading: "Scientists",
       score: 2,
@@ -1196,64 +1154,285 @@ form.addEventListener("submit", async event => {
       score: 1,
       matched: ["Kerala State Central Library catalogue"],
       description: "A more specific number used by the Kerala State Central Library catalogue for its record of this title."
-    }]);
+    }] };
+  }
+  return null;
+}
+
+// Language and form hints for records that arrive without a subject.
+function languageHints(book) {
+  const hints = [];
+  const context = normalise([book.title, book.workType].filter(Boolean).join(" "));
+  if (book.language === "Malayalam") {
+    if (book.workType === "translation" || /\b(translat(?:ion|ed)|translated from)\b|വിവർത്തന/u.test(context)) hints.push("malayalam literature");
+    else if (book.workType === "biography" || /\b(autobiography|biography|memoir)\b|ആത്മകഥ|ജീവചരിത്രം/u.test(context)) hints.push("malayalam autobiography");
+    else if (book.workType === "fiction" || /\b(novel|fiction|short stor(y|ies))\b|നോവൽ|കഥകൾ/u.test(context)) hints.push("malayalam fiction");
+    else if (book.workType === "poetry" || /\b(poetry|poem|poems)\b|കവിത/u.test(context)) hints.push("malayalam poetry");
+    else if (book.workType === "drama" || /\b(drama|play|plays)\b|നാടകം/u.test(context)) hints.push("malayalam drama");
+    else if (book.workType === "essays" || /\b(essay|essays)\b|ലേഖന/u.test(context)) hints.push("malayalam essays");
+    else if (/\bliterature\b|സാഹിത്യം/u.test(context)) hints.push("malayalam literature");
+  }
+  if (book.language === "English" && book.workType === "biography") hints.push("biography");
+  if (book.language === "Tamil" && (book.workType || /\b(literature|fiction|poetry|novel|drama|essays?)\b|தமிழ்/u.test(context))) hints.push("tamil literature");
+  if (book.language === "Hindi" && (book.workType === "essays" || /\b(essay|essays)\b/u.test(context))) hints.push("hindi essays");
+  else if (book.language === "Hindi" && (book.workType || /\b(literature|fiction|poetry|novel|drama)\b|हिंदी/u.test(context))) hints.push("hindi literature");
+  if (book.language === "Bengali" && (book.workType || /\b(literature|fiction|poetry|novel|drama|essays?)\b|বাংলা/u.test(context))) hints.push("bengali literature");
+  return hints;
+}
+
+// Batch rows with a subject are classified locally (lookup = false); the rest are looked up.
+// book.basis, needsForm, sharedTitle and lookupFailed tell the batch table what happened.
+async function classifyBook(book, { batch = false, lookup = !batch, setProgress = () => {}, choice = null, back = null, skipChoices = false } = {}) {
+  const enteredIsbn = book.isbn.replace(/[\s-]/g, "").toUpperCase();
+  const isbn = enteredIsbn ? validIsbn(enteredIsbn) : "";
+  book.isbn = isbn ? enteredIsbn : "";
+  if (!book.subject && !book.title && !isbn) {
+    if (enteredIsbn) {
+      renderEmpty("Check the ISBN", "Enter a valid 10- or 13-character ISBN, or search by subject or title.");
+      isbnInput.closest("details").open = true;
+      isbnInput.focus();
+    } else {
+      renderEmpty("Enter a subject, title or ISBN", "A title with its author, or an ISBN, finds the book in library catalogues.");
+      titleInput.focus();
+    }
+    return;
+  }
+  const notice = enteredIsbn && !isbn ? "The ISBN entered is not valid, so it was ignored." : "";
+
+  if (!batch) {
+    await Promise.all([loadDeweySummaries(), loadHistoricalIndex(), window.DDCLibraryReference.load(), window.DDCOCLCReference.load()]);
+  }
+
+  const documented = !book.subject && !choice && documentedTitle(book, isbn);
+  if (documented) {
+    renderResults(book, documented.ranked, documented.note, { notice });
     return;
   }
 
-  const ranked = DDCClassification.rankRules(SUBJECT_RULES, classificationInput);
-  let summaries = [], historicalIndex = historicalIndexEntries;
-  if (!window.ddcBatchMode) {
-    [summaries, historicalIndex] = await Promise.all([
-      book.subject ? loadDeweySummaries() : [],
-      book.subject ? loadHistoricalIndex() : [],
-      book.subject ? window.DDCLibraryReference.load() : [],
-      book.subject ? window.DDCOCLCReference.load() : []
-    ]);
-  }
-  const historicalMatches = DDCHistorical.search(historicalIndex, book.subject);
-  const summaryMatches = DDCClassification.rankSummaryRules(summaries, book.subject).slice(0, 3);
-  const oclcMatches = window.DDCOCLCReference.search(window.DDCOCLCReference.entries, book.subject);
-  const oclcRefinesBroadRule=ranked.length && !ranked.some(rule=>DDCClassification.normalize(rule.heading)===DDCClassification.normalize(book.subject)) && oclcMatches.length && oclcMatches.every(item=>item.number.startsWith(ranked[0].number+(ranked[0].number.includes('.')?'':'.')) || (ranked[0].number==='340' && item.number.startsWith('34')));
-  if((!ranked.length || oclcRefinesBroadRule) && oclcMatches.length && !summaryMatches.some(rule=>DDCClassification.normalize(rule.heading)===DDCClassification.normalize(book.subject))){
-    renderResults(book,oclcMatches);
-    if(!window.ddcBatchMode)suggestByMeaning(book,[...SUBJECT_RULES,...summaries],oclcMatches);
-    return;
-  }
-  const libraryMatches = window.DDCLibraryReference.search(window.DDCLibraryReference.entries, book.subject);
-  const refinesBroadRule = ranked.length && !ranked.some(rule => DDCClassification.normalize(rule.heading) === DDCClassification.normalize(book.subject)) && libraryMatches.length && libraryMatches.every(item => item.number.startsWith(ranked[0].number + (ranked[0].number.includes('.') ? '' : '.')) || (ranked[0].number === '340' && item.number.startsWith('34')));
-  if ((!ranked.length || refinesBroadRule) && libraryMatches.length && !summaryMatches.some(rule => DDCClassification.normalize(rule.heading) === DDCClassification.normalize(book.subject))) {
-    renderResults(book, libraryMatches);
-    return;
-  }
-  if (!ranked.length && historicalMatches.length &&
-      !summaryMatches.some(rule => DDCClassification.normalize(rule.heading) === DDCClassification.normalize(book.subject))) {
-    renderResults(book, historicalMatches);
-    return;
-  }
-  if (!ranked.length && !summaryMatches.length && window.ddcBatchMode) {
-    renderEmpty("No local match", "Review this subject.");
-    return;
-  }
-  if (!ranked.length && !window.ddcBatchMode) {
-    const direct = summaryMatches.some(rule =>
-      DDCClassification.normalize(rule.heading) === DDCClassification.normalize(book.subject)
-    );
-    if (!direct) {
-      const related = DDCClassification.relatedTopics([...SUBJECT_RULES, ...summaries], book.subject);
-      if (!summaryMatches.length || related.length > 1) {
-        renderRelatedTopics(book, related);
-        suggestByMeaning(book, [...SUBJECT_RULES, ...summaries], related);
+  let isbnCandidates = [], titleCandidates = [], recordSubjects = [], lookupFailed = false;
+  const online = lookup && !window.ddcSkipRemoteLookup;
+  const author = { name: book.author.split(/;|,(?=.*,)/)[0].trim(), key: "" };
+  const typedAuthor = author.name;
+  let workLanguages = [], askForm = false;
+
+  // A title alone: find the book first, then ask catalogues about all its editions.
+  if (online && !isbn && !book.subject && !choice && !skipChoices) {
+    setProgress("Finding the book…");
+    try {
+      const found = await findBooks(book);
+      if (batch) {
+        const match = chooseForBatch(book, found);
+        choice = match.choice;
+        book.sharedTitle = match.shared;
+      } else if (found.choices.length === 1 && found.choices[0].exact) choice = found.choices[0];
+      else if (found.choices.length) {
+        renderBookChoices(book, found);
         return;
+      }
+    } catch (error) {
+      book.lookupFailed = true;
+      console.warn("Title search unavailable; trying the other sources.", error);
+    }
+  }
+  if (choice) {
+    setProgress("Checking library catalogues…");
+    await checkEditions(choice).catch(error => console.warn("Edition lookup unavailable.", error));
+    book.matched = [choice.title, choice.authors.slice(0, 3).join(", ")].filter(Boolean).join(" — ") +
+      (Number.isFinite(choice.year) ? " (" + choice.year + ")" : "");
+    book.typedTitle = book.title;
+    book.typedAuthor = book.author;
+    book.title = choice.title;
+    book.author = choice.authors.join(", ") || book.author;
+    author.name = choice.authors[0] || author.name;
+    author.key = choice.authorKey;
+    workLanguages = choice.languages;
+    recordSubjects = choice.subjects;
+    titleCandidates = catalogueCandidates(choice.evidence, "Title and author in catalogue record");
+  } else if (online) {
+    if (isbn) {
+      setProgress("Checking ISBN…");
+      const found = await findIsbnEvidence(isbn);
+      book.title ||= found.title;
+      book.author ||= found.author;
+      isbnCandidates = found.candidates;
+      recordSubjects = found.subjects;
+      author.name ||= found.author.split(", ")[0];
+      author.key = found.authorKey;
+      workLanguages = found.languages;
+      lookupFailed = !found.reachable;
+    }
+    if (book.title && !isbnCandidates.length && !skipChoices) {
+      setProgress("Searching catalogue records…");
+      try {
+        if (!book.subject && !isbn) {
+          // Open Library does not have it; try the libraries' own title indexes.
+          const found = await bookCatalogues.lookup({ title: book.title.slice(0, 180), author: book.author });
+          titleCandidates = catalogueCandidates(recordEvidence(found.records), "Title and author in catalogue record");
+        }
+        const record = titleCandidates.length ? null : await lookupTitle(book);
+        if (!titleCandidates.length) titleCandidates = catalogueCandidates(openLibraryEvidence(record), "Title and author in catalogue record");
+        if (!recordSubjects.length) recordSubjects = record?.subject || [];
+      } catch (error) {
+        console.warn("Title metadata lookup unavailable; using the local subject guide.", error);
+      }
+    }
+    if (!book.subject && !isbnCandidates.length && !titleCandidates.length && !recordSubjects.length) {
+      try {
+        const record = book.title ? await lookupGoogleBooksByTitle(book) : await lookupGoogleBooks(isbn);
+        if (record) {
+          book.title ||= record.title;
+          book.author ||= record.author_name.join(", ");
+          recordSubjects = record.subject;
+        }
+      } catch (error) {
+        console.warn("Google Books metadata lookup unavailable.", error);
       }
     }
   }
-  renderResults(book, ranked.length ? ranked : summaryMatches, "", {
-    summaryMatches: ranked.length ? summaryMatches : [],
+
+  if ((online || choice) && !book.subject && !isbnCandidates.length && !titleCandidates.length) {
+    setProgress("Checking the author…");
+    const built = await literatureNumbers(book, author, recordSubjects, workLanguages, typedAuthor);
+    if (built.length) {
+      book.basis = "built";
+      renderResults(book, built, "", { notice });
+      // An assumed form can be corrected with the same buttons.
+      appendBookActions(book, { choice, back, skipChoices }, Boolean(book.assumedForm));
+      return;
+    }
+    askForm = Boolean(author.name) && !book.workType;
+    book.needsForm = askForm;
+  }
+  if ((online || choice) && !book.subject) {
+    if (isbnCandidates.length) isbnCandidates = await settleLiterature(isbnCandidates, book, author, recordSubjects, workLanguages, typedAuthor);
+    else titleCandidates = await settleLiterature(titleCandidates, book, author, recordSubjects, workLanguages, typedAuthor);
+  }
+
+  // A supplied subject always wins over subjects copied from a catalogue record.
+  const subject = book.subject || recordSubjects.slice(0, 20).join(" ");
+  const { ranked, summaryMatches } = DDCClassification.classify(SUBJECT_RULES, deweySummaryRules, {
+    subject,
+    fallbackText: subject ? "" : book.title,
+    hints: book.subject ? [] : languageHints(book),
+    form: literaryNumber(book.language, book.workType)
+  });
+  const allRules = [...SUBJECT_RULES, ...deweySummaryRules];
+  const relateByMeaning = excluded => {
+    const text = (book.subject || subject || book.title).slice(0, 300);
+    if (!batch && text) suggestByMeaning(text, book, allRules, excluded);
+  };
+
+  // An exact ISBN identifies the book itself, so its recorded numbers lead.
+  if (isbnCandidates.length) {
+    const numbers = new Set(isbnCandidates.map(item => item.number));
+    const fromSubject = book.subject ? ranked.filter(item => !numbers.has(item.number)) : [];
+    renderResults(book, [...isbnCandidates, ...fromSubject], "Found by ISBN. These numbers come from catalogue records, not from the local subject guide.", { notice });
+    return;
+  }
+  if (!book.subject && titleCandidates.length) {
+    book.basis = "record";
+    renderResults(book, titleCandidates, choice ? "Numbers that libraries recorded for this book, across its editions." : "Matching title record. Confirm that it is the same work and edition.", { notice });
+    appendBookActions(book, { choice, back });
+    return;
+  }
+
+  book.basis = book.subject ? "subject" : recordSubjects.length ? "headings" : "title";
+  const addActions = () => appendBookActions(book, { choice, back, skipChoices }, askForm);
+  const options = { notice, titleCandidates };
+  const isHeading = rule => DDCClassification.sameConcept(rule.heading, subject);
+  const known = ranked.some(isHeading) || summaryMatches.some(isHeading) || ranked[0]?.literaryForm;
+  const refines = matches => ranked.length && matches.every(item =>
+    item.number.startsWith(ranked[0].number + (ranked[0].number.includes(".") ? "" : ".")) ||
+    (ranked[0].number === "340" && item.number.startsWith("34")));
+
+  const oclcMatches = window.DDCOCLCReference.search(window.DDCOCLCReference.entries, subject);
+  if (!known && oclcMatches.length && (!ranked.length || refines(oclcMatches))) {
+    renderResults(book, oclcMatches, "", options);
+    addActions();
+    relateByMeaning(oclcMatches);
+    return;
+  }
+  const libraryMatches = window.DDCLibraryReference.search(window.DDCLibraryReference.entries, subject);
+  if (!known && libraryMatches.length && (!ranked.length || refines(libraryMatches))) {
+    renderResults(book, libraryMatches, "", options);
+    addActions();
+    return;
+  }
+  const historicalMatches = DDCHistorical.search(historicalIndexEntries, subject);
+  if (!known && !ranked.length && historicalMatches.length) {
+    renderResults(book, historicalMatches, "", options);
+    addActions();
+    return;
+  }
+
+  if (!ranked.length) {
+    if (titleCandidates.length) {
+      renderResults(book, titleCandidates, "The local guide has no match for this subject. These numbers are recorded for a matching title.", { notice });
+      return;
+    }
+    const related = DDCClassification.relatedTopics(allRules, subject || book.title);
+    // A heading shared by several classes still lists each of them.
+    if (!summaryMatches.length || (related.length > 1 && !summaryMatches.some(isHeading))) {
+      if (lookupFailed && !subject && !book.title) {
+        renderEmpty("Catalogue lookup unavailable", "Try the ISBN again or enter a subject to search the local guide.");
+        return;
+      }
+      renderRelatedTopics(book, related, batch);
+      addActions();
+      relateByMeaning(related);
+      return;
+    }
+  }
+  const borrowed = !book.subject && recordSubjects.length
+    ? "You did not enter a subject, so this uses subject headings from a catalogue record. Add a subject for a better suggestion." : "";
+  renderResults(book, ranked.length ? ranked : summaryMatches, borrowed, {
+    ...options,
+    summaryMatches: ranked.length ? summaryMatches.filter(rule => !ranked.slice(0, 4).some(item => item.number === rule.number)) : [],
     historicalMatches
   });
-  if (!window.ddcBatchMode) {
-    suggestByMeaning(book, [...SUBJECT_RULES, ...summaries], [...ranked, ...summaryMatches]);
+  addActions();
+  relateByMeaning([...ranked, ...summaryMatches]);
+}
+
+let searchBusy = false;
+async function runSearch(book, options = {}) {
+  if (searchBusy || window.ddcBatchMode) return;
+  searchBusy = true;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalButton = submitButton.innerHTML;
+  submitButton.disabled = true;
+  results.setAttribute("aria-busy", "true");
+  window.DDCSubjectCatalogueUI?.search(book);
+  try {
+    await classifyBook(book, { ...options, setProgress: text => { submitButton.textContent = text; } });
+  } catch (error) {
+    console.error("Search failed.", error);
+    renderEmpty("The search could not finish", "Please try again. If it keeps failing, reload the page.");
+  } finally {
+    results.removeAttribute("aria-busy");
+    submitButton.innerHTML = originalButton;
+    submitButton.disabled = false;
+    searchBusy = false;
   }
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const selectedLabel = select => select.value ? select.selectedOptions[0]?.textContent || "" : "";
+  const book = {
+    title: titleInput.value.trim(),
+    author: authorInput.value.trim(),
+    subject: subjectInput.value.trim(),
+    language: languageInput.value,
+    workType: workTypeInput.value,
+    audience: audienceInput.value,
+    approach: approachInput.value,
+    workTypeLabel: selectedLabel(workTypeInput),
+    audienceLabel: selectedLabel(audienceInput),
+    approachLabel: selectedLabel(approachInput),
+    isbn: isbnInput.value.trim()
+  };
+  runSearch(book);
 });
 
 document.querySelector('.top-link[href="#about"]').addEventListener("click", () => {
@@ -1576,7 +1755,9 @@ async function startScanner() {
           if (attempt !== scannerAttempt) return;
           if (barcodes && barcodes.length > 0) {
             const rawVal = barcodes[0].rawValue.replace(/[\s-]/g, "");
-            if (rawVal) {
+            if (!validIsbn(rawVal)) {
+              if (scannerStatus) scannerStatus.textContent = "That barcode is not an ISBN. Try the one starting with 978 or 979.";
+            } else {
               playScanBeep();
               isbnInput.value = rawVal;
               stopScanner();
