@@ -1,9 +1,8 @@
 /**
- * Optional DDC Finder catalogue connector configuration.
- * Set this to the deployed Cloudflare Worker URL ending in /search.
- * Leave blank until the Worker is deployed and at least one SRU endpoint is verified.
+ * DDC Finder catalogue connector configuration.
+ * DDC_CATALOGUE_BOOK_API: optional deployed Worker URL ending in /book-search.
+ * Leave blank to query the public APIs that allow browser requests.
  */
-window.DDC_CATALOGUE_API = "";
 window.DDC_CATALOGUE_BOOK_API = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
   ? "/api/catalogue/book" : "";
 

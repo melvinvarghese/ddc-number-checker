@@ -2,30 +2,22 @@
   "use strict";
   const api = root.DDCBookCatalogues, form = document.querySelector("#catalogue-book-form");
   if (!api || !form) return;
-  const client = api.createClient(), output = document.querySelector("#catalogue-book-output"), batchOutput = document.querySelector("#catalogue-batch-output");
+  // The Library of Congress does not allow browser requests; only a bridge can reach it.
+  const client = api.createClient({ sources: api.SOURCES.map(source => source.id).filter(id => id !== "loc") }), output = document.querySelector("#catalogue-book-output"), batchOutput = document.querySelector("#catalogue-batch-output");
   const start = document.querySelector("#catalogue-batch-start"), stop = document.querySelector("#catalogue-batch-stop"), exportButton = document.querySelector("#catalogue-batch-export");
   let generation = 0, stopped = false, rows = [], busy = false;
   const node = (tag,text,className) => { const element = document.createElement(tag); element.textContent=text || ""; if(className) element.className=className; return element; };
   function link(url,label) {
     try {
       const target = new URL(url);
-      if (target.protocol !== "https:" || !["openlibrary.org","d-nb.info","opac.k10plus.de","catalog.loc.gov","lccn.loc.gov","catalog.hathitrust.org"].includes(target.hostname)) return node("span",label);
+      if (target.protocol !== "https:" || !["openlibrary.org","d-nb.info","opac.k10plus.de","catalog.loc.gov","lccn.loc.gov","catalog.hathitrust.org","id.lib.harvard.edu","libris.kb.se"].includes(target.hostname)) return node("span",label);
       const anchor=node("a",label); anchor.href=target.href; anchor.target="_blank"; anchor.rel="noopener noreferrer"; return anchor;
     } catch { return node("span",label); }
   }
   async function search(input) {
     const q=api.query(input);
     if (!navigator.onLine) throw new Error("Catalogue lookup needs an internet connection. Local subject search remains available.");
-    if (root.DDC_CATALOGUE_BOOK_API) {
-      const response = await fetch(root.DDC_CATALOGUE_BOOK_API+"?"+new URLSearchParams(q),{signal:AbortSignal.timeout(65000),cache:"no-store"});
-      if (![404,405].includes(response.status)) {
-        if(!response.ok) throw new Error("The catalogue bridge is unavailable. Try again later.");
-        const data=await response.json();
-        if(!Array.isArray(data.records) || !Array.isArray(data.sources) || !data.query)throw new Error("The catalogue bridge returned an unreadable response.");
-        return data;
-      }
-    }
-    return client.search(q);
+    return api.lookup(client,q,root.DDC_CATALOGUE_BOOK_API);
   }
   function status(data) {
     const count = data.records.filter(record=>record.assignments.length).length;

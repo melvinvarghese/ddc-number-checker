@@ -28,6 +28,25 @@
       .map(token => EQUIVALENTS[token] || token);
   }
 
+  // Order-independent identity of a phrase: "essays in Hindi" equals "Hindi essay".
+  function conceptKey(value) {
+    const words = new Set(tokens(value));
+    // A closing "A" is a label ("Vitamin A"), not an article.
+    if (/\sa$/u.test(normalize(value))) words.add("a");
+    return [...words].sort().join(" ");
+  }
+
+  function sameConcept(left, right) {
+    const key = conceptKey(left);
+    return Boolean(key) && key === conceptKey(right);
+  }
+
+  // 2: the text is the rule's heading. 1: it is one of the keywords. 0: partial at best.
+  function exactLevel(rule, text) {
+    if (sameConcept(rule.heading, text)) return 2;
+    return (rule.keywords || []).some(keyword => sameConcept(keyword, text)) ? 1 : 0;
+  }
+
   function scoreRule(rule, text) {
     const normalizedText = normalize(text);
     const queryTokens = new Set(tokens(text));
@@ -60,9 +79,13 @@
     const searchText = [primaryText, ...hints].join(" ").trim();
     if (!searchText) return [];
 
-    return rules.map(rule => scoreRule(rule, searchText))
+    return rules.map(rule => {
+      const scored = scoreRule(rule, searchText), exact = exactLevel(rule, primaryText);
+      // A heading need not be repeated in the keyword list to be found.
+      return exact === 2 && !scored.matched.length ? { ...scored, exact, score: 4, matched: [rule.heading] } : { ...scored, exact };
+    })
       .filter(rule => rule.score > 0)
-      .sort((a, b) => b.score - a.score || String(a.number).localeCompare(String(b.number), undefined, { numeric: true }));
+      .sort((a, b) => b.exact - a.exact || b.score - a.score || String(a.number).localeCompare(String(b.number), undefined, { numeric: true }));
   }
 
   function parseSummaryRules(markdown) {
@@ -92,6 +115,47 @@
     return rankRules(rules, { subject }).filter(rule =>
       rule.matched.some(term => new Set(tokens(term)).size >= minimumMatch)
     );
+  }
+
+  const LITERARY_FORMS = ["fiction", "poetry", "drama"];
+  const LITERATURE_NAMES = { Greek: "Modern Greek" };
+
+  // Find the class for a literary form in a language, e.g. Hindi + fiction.
+  // Sources are searched in order; each is a rule list or a phrase lookup. No
+  // number is built here: unknown combinations fall back to "<language> literature".
+  function literaryForm(language, workType, sources) {
+    if (!language || !LITERARY_FORMS.includes(workType)) return null;
+    const name = LITERATURE_NAMES[language] || language;
+    for (const phrase of [name + " " + workType, name + " literature"]) {
+      for (const source of sources) {
+        const found = typeof source === "function" ? source(phrase) : source.filter(rule => sameConcept(rule.heading, phrase));
+        if (!found.length) continue;
+        return { ...found[0], score: 4, matched: [language, workType], literaryForm: true,
+          description: "Novels, poems and plays are classed by literature and form, not by what they are about. This number is for " + phrase +
+            ". If the book is a translation, use the language it was first written in. " + (found[0].description || "") };
+      }
+    }
+    return null;
+  }
+
+  function classify(rules, summaries, input = {}) {
+    const subject = String(input.subject || "").trim(), form = input.form;
+    let ranked = rankRules(rules, input);
+    const summaryMatches = subject ? rankSummaryRules(summaries, subject).slice(0, 3) : [];
+    const promote = rule => { ranked = [rule, ...ranked.filter(item => item.number !== rule.number)]; };
+
+    // A complete summary heading beats a partial keyword match. Headings shared by
+    // several classes ("Organizations & management") are too ambiguous to promote.
+    if (subject && !ranked[0]?.exact) {
+      const headings = summaries.filter(rule => sameConcept(rule.heading, subject));
+      if (headings.length === 1) promote({ ...headings[0], exact: 2, score: 4, matched: [headings[0].heading] });
+    }
+    if (form) {
+      const top = ranked[0];
+      const subjectIsLiterature = top?.exact && top.number.startsWith("8") && !form.number.startsWith(top.number);
+      if (!subjectIsLiterature) promote(form);
+    }
+    return { ranked, summaryMatches };
   }
 
   // Allow a single missing, extra or substituted character in longer words.
@@ -129,7 +193,7 @@
       .slice(0, 5).map(candidate => candidate.rule);
   }
 
-  const api = { relatedTopics, normalize, tokens, scoreRule, rankRules, parseSummaryRules, rankSummaryRules };
+  const api = { classify, literaryForm, sameConcept, relatedTopics, normalize, tokens, scoreRule, rankRules, parseSummaryRules, rankSummaryRules };
   root.DDCClassification = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

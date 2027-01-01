@@ -15,9 +15,9 @@ The DDC Finder website is static GitHub Pages. Browsers cannot reliably call eve
 1. Install Node.js on your computer if it is not already installed.
 2. From the repository folder, run `npx wrangler login` and complete Cloudflare's browser sign-in.
 3. Run `npx wrangler deploy`. The included [wrangler.toml](../wrangler.toml) deploys `catalogue/worker.js` as `ddc-finder-catalogue`.
-4. For the legacy title/ISBN SRU connector, replace `CATALOGUE_SOURCES` with a JSON array of reviewed sources (see below). `ALLOWED_ORIGINS` must include the frontend's actual origin; the supplied configuration includes the GitHub and custom DDC Finder origins.
-5. Copy the Worker URL, e.g. `https://ddc-finder-catalogue.<your-subdomain>.workers.dev/search`.
-6. Set `window.DDC_CATALOGUE_API` in `catalogue-config.js` to that URL. For subject search, use `window.DDC_CATALOGUE_SUBJECT_API` with the `/subject-search` URL instead. Save locally for review; publishing remains the site owner's decision.
+4. Optional: for the legacy title/ISBN SRU connector, replace `CATALOGUE_SOURCES` with a JSON array of reviewed sources (see below). `ALLOWED_ORIGINS` must include the frontend's actual origin; the supplied configuration includes the GitHub and custom DDC Finder origins.
+5. Copy the Worker address that the command prints, e.g. `https://ddc-finder-catalogue.<your-subdomain>.workers.dev`.
+6. In `catalogue-config.js`, put the address plus `/book-search` in the empty quotes of `window.DDC_CATALOGUE_BOOK_API`, and the address plus `/subject-search` in those of `window.DDC_CATALOGUE_SUBJECT_API`. If the Worker is ever unavailable, title and ISBN searches fall back to the catalogues that browsers can reach. The site has no panel for the legacy `/search` route; it was hidden in November 2026 and its unused front-end code has been removed. Save locally for review; publishing remains the site owner's decision.
 
 Do not put API secrets in `catalogue-config.js`. This connector only needs public SRU endpoints.
 
@@ -68,9 +68,9 @@ The Kerala State Central Library OPAC is publicly searchable, but its SRU endpoi
 
 ## Indian bookstore ISBN discovery
 
-The result panel also provides user-initiated searches for DC Books, Mathrubhumi Books and Atlantic Books. These are ISBN discovery sources, not DDC authorities. DC Books' public books listing visibly displays ISBNs and includes an ISBN search field. Mathrubhumi Books and Atlantic Books expose searchable product catalogues; the ISBN must be confirmed on the individual product page for the exact edition.
+DC Books, Mathrubhumi Books and Atlantic Books can be searched by hand for an ISBN. The links that the result panel once had were removed with the hidden panel. These stores are ISBN discovery sources, not DDC authorities. DC Books' public books listing visibly displays ISBNs and includes an ISBN search field. Mathrubhumi Books and Atlantic Books expose searchable product catalogues; the ISBN must be confirmed on the individual product page for the exact edition.
 
-At present these links open domain-restricted search results. DDC Finder does **not** scrape these stores, claim their pages are APIs, or automatically import ISBNs. Once a user verifies an ISBN, the existing Open Library and Google Books lookups can use it to retrieve matching bibliographic metadata. A future automated connector should only be added if a documented public API, product feed, or explicit permission is available.
+DDC Finder does **not** scrape these stores, claim their pages are APIs, or automatically import ISBNs. Once a user verifies an ISBN, the existing Open Library and Google Books lookups can use it to retrieve matching bibliographic metadata. A future automated connector should only be added if a documented public API, product feed, or explicit permission is available.
 
 ## Data and safety policy
 

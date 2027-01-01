@@ -36,6 +36,30 @@ test('queries stay at reviewed endpoints and HathiTrust is ISBN-only',()=>{
  assert.match(api.url('loc',api.query({title:'A "book"'})),/^https:\/\/lx2\.loc\.gov/);
  assert.equal(new URL(api.url('loc',api.query({title:'The old man and the sea',author:'Hemingway'}))).searchParams.get('query'),'dc.title="The old man and the sea" and dc.creator="Hemingway"');
 });
+test('sibling editions are looked up in one request per catalogue and matched by any ISBN',()=>{
+ const q=api.query({isbns:'0743273567, 9780141439518, bad, 9780743273565'});
+ assert.deepEqual(q.isbns,['9780743273565','9780141439518']);assert.throws(()=>api.query({isbns:'bad'}));
+ assert.equal(new URL(api.url('loc',q)).searchParams.get('query'),'bath.isbn="9780743273565" or bath.isbn="9780141439518"');
+ assert.match(api.url('hathitrust',q),/\/full\/json\/isbn:9780743273565\|isbn:9780141439518$/);
+ const body=JSON.stringify({'isbn:9780743273565':{records:{'000578050':{'marc-xml':marc(),isbns:[]}}},'isbn:9780141439518':{records:[]}});
+ const found=api.parse('hathitrust',body);assert.equal(found.length,1);assert.equal(api.match(found[0],q),'ISBN of an edition of this work');
+ assert.equal(api.match({isbn:['9780030110405'],authors:[]},q),null);
+});
+test('Swedish and Harvard records keep their own links and field labels',()=>{
+ const swedish=api.parse('libris',marc().replace('20758319','8slrt2z54wdqkrj'))[0];
+ assert.equal(swedish.recordUrl,'https://libris.kb.se/bib/8slrt2z54wdqkrj');assert.equal(swedish.assignments[0].number,'813.52');
+ assert.equal(new URL(api.url('libris',api.query({title:'Silent: (spring)',author:'Carson'}))).searchParams.get('query'),'tit:(Silent spring) AND förf:(Carson)');
+});
+test('the lookup uses the bridge and falls back to direct requests when it fails',async()=>{
+ const original=globalThis.fetch;const client={search:async q=>({query:q,records:[],sources:[],direct:true})};
+ try{
+  globalThis.fetch=async()=>new Response(JSON.stringify({query:{},records:[],sources:[]}));
+  assert.equal((await api.lookup(client,{isbn:'0743273567'},'https://bridge.test/book-search')).direct,undefined);
+  globalThis.fetch=async()=>new Response('',{status:503});
+  assert.equal((await api.lookup(client,{isbn:'0743273567'},'https://bridge.test/book-search')).direct,true);
+  assert.equal((await api.lookup(client,{isbn:'0743273567'},'')).direct,true);
+ }finally{globalThis.fetch=original;}
+});
 test('batch CSV keeps conflicting numbers, raw evidence, status and formula-safe cells',()=>{
  const record=api.parse('loc',marc())[0];record.title='=HYPERLINK("evil")';record.assignments.push({...record.assignments[0],number:'810',raw:'810'});
  const csv=api.csv([{raw:'0743273567',isbn:'9780743273565',status:'found',data:{records:[record]}},{raw:'bad',status:'Invalid ISBN'}]);

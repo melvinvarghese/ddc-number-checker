@@ -17,7 +17,7 @@ DDC Finder is an open web application designed for librarians, cataloguers, arch
 ### Key Capabilities
 
 1. **Single Book Classification Discovery:**
-   - Evaluates book titles and mandatory Subject/Topic descriptions against ~90 curated DDC subject rules spanning classes 000 through 999.
+   - Accepts a Subject/Topic, a book title or an ISBN, and compares subjects with 260+ curated DDC subject rules spanning classes 000 through 999.
    - Provides taxonomic hierarchy drill-downs (Class > Division > Section > Specific).
    - Shows transparent reasoning for why a number was suggested.
 
@@ -36,7 +36,7 @@ DDC Finder is an open web application designed for librarians, cataloguers, arch
 
 4. **Accession List Batch Processing (CSV/TSV):**
    - Processes up to 25 books in a single batch directly in the browser.
-   - Expected columns: `title,author,subject,language,workType`.
+   - Expected columns: `title,author,subject,language,workType`. Only `title` is required; rows without a subject are looked up in library catalogues by title and author.
    - Generates an interactive tabular review with 1-click CSV export.
 
 5. **In-Browser Local Decision Log:**

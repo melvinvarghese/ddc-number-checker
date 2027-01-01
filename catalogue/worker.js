@@ -9,8 +9,10 @@
 import "./subject-search.js";
 import "./book-search.js";
 
-const subjectClient = globalThis.DDCSubjectCatalogues.createClient();
-const bookClient = globalThis.DDCBookCatalogues.createClient();
+// Cloudflare does not let one visitor's request wait on another's, so each request gets
+// its own client. Only plain data is shared: finished results, and which catalogues to rest.
+const shared = () => ({ minIntervalMs: 0, cache: new Map(), cooldowns: new Map() });
+const bookOptions = shared(), subjectOptions = shared();
 const MAX_RESPONSE_BYTES = 1_000_000;
 const MAX_RECORDS_PER_SOURCE = 5;
 const REQUEST_TIMEOUT_MS = 8000;
@@ -189,7 +191,7 @@ export default {
       let input;
       try { input = globalThis.DDCBookCatalogues.query(Object.fromEntries(url.searchParams)); }
       catch(error) { return json({error:error.message},400,origin,allowedOrigins); }
-      try { return json(await bookClient.search(input),200,origin,allowedOrigins); }
+      try { return json(await globalThis.DDCBookCatalogues.createClient(bookOptions).search(input),200,origin,allowedOrigins); }
       catch { return json({error:"Catalogue lookup temporarily unavailable."},503,origin,allowedOrigins); }
     }
     if (request.method === "GET" && url.pathname === "/subject-search") {
@@ -204,7 +206,7 @@ export default {
       const cached = cache ? await cache.match(key) : null;
       if (cached) return cached;
       let data;
-      try { data = await subjectClient.search(subject); }
+      try { data = await globalThis.DDCSubjectCatalogues.createClient(subjectOptions).search(subject); }
       catch (error) { return json({ error: "Catalogue search is temporarily busy." }, error.status || 503, origin, allowedOrigins); }
       const ttl = data.sources.every(source => source.status === "ok") ? 900 : 30;
       const response = json(data, 200, origin, allowedOrigins, { "Cache-Control": "public, max-age=" + ttl });

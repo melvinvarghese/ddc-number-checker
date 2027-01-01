@@ -6,7 +6,7 @@ This folder contains a small benchmark built from publicly visible library catal
 
 After GitHub Pages has deployed, open:
 
-`https://melvinvarghese.github.io/ddc-number-checker/tests/`
+`https://ddcfinder.melvinvarghese.in/tests/`
 
 The page loads the main DDC Finder in a hidden same-origin frame, submits each fixture using the local subject guide, and compares the displayed suggestion with the DDC numbers found in the linked catalogues.
 
@@ -34,4 +34,12 @@ Add a new object to the `cases` array in `real-book-cases.json`. Include the edi
 Prefer records that show ISBN, language/edition, and the DDC field together. Keep translated editions as separate cases when their language or literary classification differs. Broad literary-language rules should be added only after finding catalogue records for that language.
 
 
-The main app also reads this fixture file to show catalogue comparisons on exact-title result pages. It displays the linked library, observed DDC number and a direct record link; differences are presented as local catalogue practice, not as a consensus or correctness score.
+## Automated tests
+
+CI runs these on every push and pull request to `main`:
+
+```sh
+node --test tests/*.test.*
+python -m unittest discover -s tests -p 'test_*.py'
+node tests/validate-data.mjs
+```

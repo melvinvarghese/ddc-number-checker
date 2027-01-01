@@ -9,8 +9,17 @@ const safe = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 })[char]);
 
+// The first search also loads the reference indexes, so a fixed delay is not enough.
+async function search(doc) {
+  doc.querySelector("#results").replaceChildren();
+  doc.querySelector("#search-form").requestSubmit();
+  for (let waited = 0; waited < 15000; waited += 25) {
+    await wait(25);
+    if (doc.querySelector("#results").childElementCount && !doc.querySelector('#search-form button[type="submit"]').disabled) return;
+  }
+}
+
 async function runCase(test, doc) {
-  const form = doc.querySelector("#search-form");
   const input = test.input;
   doc.querySelector("#book-title").value = input.title;
   doc.querySelector("#book-author").value = input.author;
@@ -24,8 +33,7 @@ async function runCase(test, doc) {
   const approachField = doc.querySelector("#book-approach");
   if (approachField) approachField.value = input.approach || "";
   doc.querySelector("#book-isbn").value = "";
-  form.requestSubmit();
-  await wait(80);
+  await search(doc);
   const number = doc.querySelector("#results .ddc-number")?.textContent.trim() || "";
   const noMatch = Boolean(doc.querySelector("#results .empty-state"));
   const catalogue = test.observed_catalogue_numbers || [];
@@ -52,7 +60,6 @@ async function run() {
     const results = [];
     doc.defaultView.ddcSkipRemoteLookup = true;
     for (const test of dataset.cases) results.push(await runCase(test, doc));
-    doc.defaultView.ddcSkipRemoteLookup = false;
     const titleField = doc.querySelector("#book-title");
     const authorField = doc.querySelector("#book-author");
     const subjectField = doc.querySelector("#book-subject");
@@ -63,12 +70,12 @@ async function run() {
     subjectField.value = "";
     languageField.value = "";
     isbnField.value = "";
-    const form = doc.querySelector("#search-form");
-    const missingSubjectRejected = !form.checkValidity() && subjectField.validity.valueMissing;
+    doc.querySelector("#work-type").value = "";
+    await search(doc);
+    const emptyFormRejected = Boolean(doc.querySelector("#results .empty-state"));
     subjectField.value = "Malayalam fiction";
-    form.requestSubmit();
-    await wait(120);
-    const subjectPassed = missingSubjectRejected &&
+    await search(doc);
+    const subjectPassed = emptyFormRejected &&
       doc.querySelector("#results .ddc-number")?.textContent.trim() === "894.8123";
     doc.defaultView.ddcSkipRemoteLookup = true;
     const batchInput = doc.querySelector("#batch-input");
@@ -81,7 +88,7 @@ async function run() {
       "Uyarnna Pratheekshakal,Charles Dickens,,Malayalam,translation"
     ].join("\n");
     batchButton.click();
-    await wait(150);
+    for (let waited = 0; waited < 15000 && (waited === 0 || batchButton.disabled); waited += 25) await wait(25);
     const batchRows = [...doc.querySelectorAll("#batch-results tbody tr")];
     const batchExpected = ["894.8123", "894.812092", "894.812"];
     const batchPassed = batchRows.length === batchExpected.length && batchRows.every((row, index) =>
